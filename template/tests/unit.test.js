@@ -67,6 +67,12 @@ test('the camera keeps everything inside the area and the card covers nothing', 
   fits(cam, area)
   for (const e of els) { const b = box(e, cam.k); expect(b.x1 * cam.s + cam.x < corner.x + 180 && b.x2 * cam.s + cam.x > corner.x && b.y1 * cam.s + cam.y < corner.y + 100 && b.y2 * cam.s + cam.y > corner.y).toBe(false) }
 })
+test('with no free corner, the card gets a strip and still covers nothing', () => {
+  const els = [[0, 0], [100, 0], [0, 100], [100, 100]].map((at) => ({ shape: 'block', at, label: 'a' })), area = { x: 0, y: 0, w: 300, h: 600 }, card = { w: 200, h: 140 }
+  const { cam, corner } = arrange(els, area, card)
+  expect(cam.s).toBe(camera(els, area).s) // tall stage: the strip goes below and costs no scale
+  for (const e of els) { const b = box(e, cam.k); expect(b.x1 * cam.s + cam.x < corner.x + card.w && b.x2 * cam.s + cam.x > corner.x && b.y1 * cam.s + cam.y < corner.y + card.h && b.y2 * cam.s + cam.y > corner.y).toBe(false) }
+})
 test('elements too close together draw no link', () => expect(linkPath({ shape: 'block', at: [50, 50] }, { shape: 'block', at: [52, 50] })).toBeNull())
 
 test('marking of the three question types', () => {

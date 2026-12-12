@@ -9,22 +9,22 @@ const OPS = { '+': ['green', 'added'], '~': ['ochre', 'changed'], '-': ['red', '
 
 export function Note({ type, text }) {
   const t = useT(), [tone, I] = NOTES[type]
-  return <aside className={`tone-${tone} mt-3 flex gap-2.5 rounded-lg bg-[var(--tf)] p-3`} data-note={type}><I size={19} className="tone-text mt-0.5 shrink-0" aria-hidden="true" /><div><p className="tone-text font-title font-semibold">{t.notes[type]}</p><p className="text-[14.5px] leading-[1.5]"><RichText>{text}</RichText></p></div></aside>
+  return <aside className={`tone-${tone} mt-3.5 flex gap-2.5 rounded-lg bg-[var(--tf)] p-3.5`} data-note={type}><I size={19} className="tone-text mt-0.5 shrink-0" aria-hidden="true" /><div><p className="tone-text font-title text-[15.5px] font-semibold">{t.notes[type]}</p><p className="text-[15px] leading-[1.55]"><RichText>{text}</RichText></p></div></aside>
 }
 
 export function Guide({ course, p, n, total }) {
   const t = useT()
   return (
     <>
-      <header className="mb-2 flex items-center justify-between"><span className="text-[14px] text-soft tabular-nums">{t.step(n + 1, total)}</span><span className={`badge tone-${TYPE_TONE[p.type]}`} data-type={p.type}>{t.types[p.type]}</span></header>
-      <div className="scroll-area min-h-0 flex-1" tabIndex={0} role="region" aria-label={p.title} key={n}>
-        <div className="animate-in duration-300 fade-in">
-          <h2 lang={course.language} className="mb-2 text-[21px] leading-[1.2] font-bold">{p.title}</h2>
-          <div className="space-y-2.5 leading-[1.6]">{p.text.map((x, i) => typeof x === 'string' ? <p key={i}><RichText>{x}</RichText></p> : <ul key={i} className="space-y-1.5 pl-4">{x.list.map((l, j) => <li key={j} className="list-disc marker:text-[var(--blue-3)]"><RichText>{l}</RichText></li>)}</ul>)}</div>
+      <header className="mb-2.5 flex items-center justify-between"><span className="text-[14px] text-soft tabular-nums">{t.step(n + 1, total)}</span><span className={`badge tone-${TYPE_TONE[p.type]}`} data-type={p.type}>{t.types[p.type]}</span></header>
+      <div className="scroll-area min-h-0 flex-1 pr-1" tabIndex={0} role="region" aria-label={p.title} key={n}>
+        <div className="animate-in duration-300 fade-in max-w-[62ch]">
+          <h2 lang={course.language} className="mb-2.5 text-[23px] leading-[1.22] font-bold">{p.title}</h2>
+          <div className="space-y-3 text-[16px] leading-[1.65]">{p.text.map((x, i) => typeof x === 'string' ? <p key={i}><RichText>{x}</RichText></p> : <ul key={i} className="space-y-1.5 pl-4">{x.list.map((l, j) => <li key={j} className="list-disc marker:text-[var(--blue-3)]"><RichText>{l}</RichText></li>)}</ul>)}</div>
           {p.note && <Note {...p.note} />}
           {p.uncertain && <Note type="uncertain" text={p.uncertain} />}
-          {p.changes && <section className="mt-4"><h3 className="text-[14px] font-semibold text-soft">{t.whatChanged}</h3><ul className="mt-1 space-y-1">{p.changes.map((m, i) => <li key={i} className={`tone-${OPS[m.op][0]} flex gap-2`}><span className="tone-fill mt-0.5 grid size-5 shrink-0 place-items-center rounded font-bold" role="img" aria-label={t[OPS[m.op][1]]}>{m.op === '-' ? '−' : m.op}</span>{m.text}</li>)}</ul></section>}
-          {p.sources.length > 0 && <p className="mt-4 border-t border-line pt-2 pb-1 text-[13px] text-soft">{t.sources}: {p.sources.map((f, i) => { const s = course.sources.find((x) => x.id === f); return <span key={f}>{i > 0 && '; '}{s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">{s.author}<span className="sr-only"> ({t.newTab})</span></a> : s.author}</span> })}</p>}
+          {p.changes && <section className="mt-4"><h3 className="text-[14px] font-semibold text-soft">{t.whatChanged}</h3><ul className="mt-1.5 space-y-1 text-[15px]">{p.changes.map((m, i) => <li key={i} className={`tone-${OPS[m.op][0]} flex gap-2`}><span className="tone-fill mt-0.5 grid size-5 shrink-0 place-items-center rounded font-bold" role="img" aria-label={t[OPS[m.op][1]]}>{m.op === '-' ? '−' : m.op}</span>{m.text}</li>)}</ul></section>}
+          {p.sources.length > 0 && <p className="mt-4 border-t border-line pt-2.5 pb-1 text-[13.5px] text-soft">{t.sources}: {p.sources.map((f, i) => { const s = course.sources.find((x) => x.id === f); return <span key={f}>{i > 0 && '; '}{s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">{s.author}<span className="sr-only"> ({t.newTab})</span></a> : s.author}</span> })}</p>}
         </div>
       </div>
     </>
@@ -49,9 +49,9 @@ export function Shortcuts() {
 export function Objectives({ course, lesson, step }) {
   const t = useT()
   return (
-    <section className="panel p-4">
+    <section className="panel px-5 py-3.5">
       <h2 className="subtitle mb-2">{t.youWillLearn}</h2>
-      <ul className="space-y-1.5">{lesson.objectives.map((o, i) => { const ok = step + 1 >= o.step; return <li key={i} data-done={ok} className={`flex gap-2 text-[14.5px] leading-snug ${ok ? '' : 'text-soft'}`}><Checkmark ok={ok} /><span lang={course.language}>{o.text}</span></li> })}</ul>
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-2">{lesson.objectives.map((o, i) => { const ok = step + 1 >= o.step; return <li key={i} data-done={ok} className={`flex items-start gap-2 text-[14px] leading-snug ${ok ? '' : 'text-soft'}`}><Checkmark ok={ok} /><span lang={course.language}>{o.text}</span></li> })}</ul>
     </section>
   )
 }

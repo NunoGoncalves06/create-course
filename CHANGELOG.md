@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- Links in the diagrams show which way information moves, with running dashes and pulses; new ones stand out. Pause and reduced motion stop them.
+- The text panel of a lesson is wider (up to 600px) with larger type, and the diagram is more compact.
+- With more than six points, "In this lesson" takes two rows, and "You will learn" takes two columns.
+- The diagram card goes below the diagram, not beside it, when that leaves the diagram larger.
+
 ## [0.3.0] - 2026-12-12
 
 Everything is now in English: the name of the skill, the course files and the code.
