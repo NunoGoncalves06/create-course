@@ -1,50 +1,48 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/gabarito";
-@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/schibsted-grotesk";
 
 @custom-variant dark (&:is([data-theme="dark"] *));
 @custom-variant desktop (@media (width >= 1200px));
 
-/* Azulejo palette: cobalt on white glaze, with ochre, copper green and manganese. */
+/* Neutral gray and white, with one coral accent in the interface. Strong colour is left to the content. */
 :root {
   color-scheme: light;
-  --ground: #e8eef6; --surface: #fbfcfe; --stage: #f3f7fb; --glaze: #ffffff;
-  --ink: #14295c; --soft: #4a5d88; --line: #c5d2e5; --outline: #14295c;
-  --active: #ffd766; --active-ink: #14295c; --primary: #1f4fa8; --primary-ink: #ffffff; --primary-strong: #173f8a; --focus: #1f4fa8;
-  --glow: #ffe9a8; --skin: #f0c9a4; --wood: #a9774c; --clay: #d98b5f;
-  --p1: #ffffff; --p2: #e2e9f3; --p3: #c3cfe2; --e1: #5b6c96; --e2: #34477a; --e3: #22335f;
-  --blue-1: #cfe0f8; --blue-2: #8fb5ec; --blue-3: #4f82cf; --blue-f: #e3edfb; --blue-c: #1c4a9c;
-  --ochre-1: #ffedb8; --ochre-2: #fbcf5a; --ochre-3: #dda126; --ochre-f: #fff3cf; --ochre-c: #7a5200;
-  --green-1: #cdeccf; --green-2: #86cd92; --green-3: #46995c; --green-f: #e0f3e2; --green-c: #1f6236;
-  --purple-1: #e2d6f2; --purple-2: #b79adb; --purple-3: #8460b3; --purple-f: #efe8f8; --purple-c: #5b3a8c;
-  --orange-1: #ffdcc2; --orange-2: #f7a872; --orange-3: #d2733a; --orange-f: #ffeadb; --orange-c: #8c3f0f;
-  --turquoise-1: #c8ecec; --turquoise-2: #7bcccd; --turquoise-3: #38969a; --turquoise-f: #dcf3f3; --turquoise-c: #14595d;
-  --pink-1: #fbd6e3; --pink-2: #ee9bb9; --pink-3: #c55f86; --pink-f: #fce6ee; --pink-c: #8f2552;
-  --red-1: #fbcfcb; --red-2: #ee8279; --red-3: #bf423a; --red-f: #fde5e2; --red-c: #98221b;
-  --gray-1: #e6ebf3; --gray-2: #bcc8da; --gray-3: #8796b3; --gray-f: #e9eef5; --gray-c: #3d4f78;
+  --ground: #f5f5f6; --surface: #ffffff; --stage: #fbfbfc; --glaze: #ffffff;
+  --ink: #1c1b1f; --soft: #5c5a63; --line: #e4e3e7; --outline: #2b2a31;
+  --active: #ffe3db; --active-ink: #8a2410; --primary: #c4432a; --primary-ink: #ffffff; --primary-strong: #a43620; --focus: #c4432a;
+  --glow: #ffd8cc; --skin: #f0c9a4; --wood: #a9774c; --clay: #d98b5f;
+  --p1: #ffffff; --p2: #ececef; --p3: #d3d2d8; --e1: #77757f; --e2: #4a4852; --e3: #34323b;
+  --blue-1: #dde1ee; --blue-2: #a9b3d3; --blue-3: #6573a5; --blue-f: #eaecf5; --blue-c: #36426e;
+  --ochre-1: #f3e4cf; --ochre-2: #ddb987; --ochre-3: #ac7d3c; --ochre-f: #f6ecde; --ochre-c: #6f4a14;
+  --green-1: #cfead9; --green-2: #8ac9a6; --green-3: #418b66; --green-f: #e3f2e9; --green-c: #1d5c3e;
+  --purple-1: #e4d9ee; --purple-2: #b9a0d4; --purple-3: #7f62a6; --purple-f: #f0eaf6; --purple-c: #553a80;
+  --orange-1: #ffdcc9; --orange-2: #f6a283; --orange-3: #cc6540; --orange-f: #ffebe2; --orange-c: #8a3517;
+  --turquoise-1: #cdeae9; --turquoise-2: #83c4c3; --turquoise-3: #38878a; --turquoise-f: #e1f2f2; --turquoise-c: #155456;
+  --pink-1: #f8d7e2; --pink-2: #e79db6; --pink-3: #b95d80; --pink-f: #fbe8ee; --pink-c: #872651;
+  --red-1: #f9d0cd; --red-2: #e8857d; --red-3: #b63f38; --red-f: #fce6e4; --red-c: #94201a;
+  --gray-1: #e9e8ec; --gray-2: #c5c3cc; --gray-3: #918f9a; --gray-f: #efeef1; --gray-c: #45434d;
 }
-/* Dark theme: the violet-brown of manganese. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --ground: #171221; --surface: #211a2f; --stage: #1b1527; --glaze: #f6f3fb;
-  --ink: #f0ebf8; --soft: #b8abcf; --line: #43375c; --outline: #100b1a;
-  --active: #f2c14e; --active-ink: #1d1430; --primary: #f2c14e; --primary-ink: #1d1430; --primary-strong: #ffd877; --focus: #ffd877;
-  --e1: #7a88ad; --e2: #505f8c; --e3: #35426c;
-  --blue-f: #24345a; --blue-c: #b5d0ff; --ochre-f: #47371a; --ochre-c: #ffdc86; --green-f: #203e2c; --green-c: #a5e3b2;
-  --purple-f: #3a2c57; --purple-c: #d8c2f7; --orange-f: #4c2e1c; --orange-c: #ffc29c; --turquoise-f: #1b3d42; --turquoise-c: #9fe3e4;
-  --pink-f: #4a2438; --pink-c: #ffb9d1; --red-f: #512522; --red-c: #ffb5ae; --gray-f: #332a45; --gray-c: #d3c9e4;
+  --ground: #121214; --surface: #1b1b1e; --stage: #161619; --glaze: #f5f4f7;
+  --ink: #f1f0f3; --soft: #b1afb9; --line: #323138; --outline: #0c0c0e;
+  --active: #48231b; --active-ink: #ffbcab; --primary: #ff7d60; --primary-ink: #2a0d06; --primary-strong: #ff9a83; --focus: #ff7d60;
+  --e1: #8b8994; --e2: #5f5d68; --e3: #43414b;
+  --blue-f: #292e44; --blue-c: #c4ccee; --ochre-f: #3d3022; --ochre-c: #eccd9d; --green-f: #1f3a2c; --green-c: #a6dfbe;
+  --purple-f: #362b4a; --purple-c: #d6c4ee; --orange-f: #482a1f; --orange-c: #ffc0a8; --turquoise-f: #1c3a3c; --turquoise-c: #a2dfdf;
+  --pink-f: #452536; --pink-c: #fabbd0; --red-f: #4d2422; --red-c: #ffb6b0; --gray-f: #29282e; --gray-c: #d5d3db;
 }
 
 @theme inline {
-  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
-  --font-title: "Gabarito Variable", system-ui, sans-serif;
+  --font-sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --font-title: "Schibsted Grotesk Variable", system-ui, sans-serif;
   --color-ground: var(--ground); --color-surface: var(--surface); --color-stage: var(--stage); --color-ink: var(--ink); --color-soft: var(--soft); --color-line: var(--line);
   --color-active: var(--active); --color-active-ink: var(--active-ink);
   /* names used by the shadcn/ui components */
   --color-background: var(--ground); --color-foreground: var(--ink); --color-card: var(--surface); --color-popover: var(--surface); --color-popover-foreground: var(--ink);
   --color-primary: var(--primary); --color-primary-foreground: var(--primary-ink); --color-secondary: var(--gray-f); --color-secondary-foreground: var(--ink);
-  --color-muted: var(--gray-f); --color-muted-foreground: var(--soft); --color-accent: var(--blue-f); --color-accent-foreground: var(--ink);
+  --color-muted: var(--gray-f); --color-muted-foreground: var(--soft); --color-accent: var(--gray-f); --color-accent-foreground: var(--ink);
   --color-destructive: var(--red-c); --color-border: var(--line); --color-input: var(--soft); --color-ring: var(--focus);
   --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 14px;
 }
@@ -53,7 +51,8 @@
   * { border-color: var(--line); }
   html { -webkit-text-size-adjust: 100%; }
   body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.45; }
-  h1, h2, h3 { font-family: var(--font-title); text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-title); text-wrap: balance; letter-spacing: -0.015em; }
+  ::selection { background: var(--active); color: var(--active-ink); }
   button, a, [role="menuitem"] { touch-action: manipulation; }
   button:not(:disabled) { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -68,8 +67,6 @@
   .badge { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 7px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--tf); color: var(--tc); }
   .tone-fill { background: var(--tf); color: var(--tc); }
   .tone-text { color: var(--tc); }
-  .frieze { height: 10px; background-size: 10px 10px; border-block: 1px solid var(--line);
-    background-image: radial-gradient(circle at 0 0, var(--blue-3) 3px, transparent 3.4px), radial-gradient(circle at 10px 0, var(--blue-3) 3px, transparent 3.4px), radial-gradient(circle at 0 10px, var(--blue-3) 3px, transparent 3.4px), radial-gradient(circle at 10px 10px, var(--blue-3) 3px, transparent 3.4px), radial-gradient(circle at 5px 5px, var(--ochre-2) 1.8px, transparent 2.2px); background-color: var(--surface); }
 }
 
 /* A tone gives its user the whole palette: --t1 to --t3 for drawings, --tf soft fill, --tc text. */
@@ -89,8 +86,12 @@
 .glide { transition: transform .65s cubic-bezier(.3, .7, .2, 1); }
 .pop-in { animation: pop-in .5s cubic-bezier(.2, .9, .3, 1.15) backwards; transform-box: fill-box; transform-origin: 50% 90%; }
 .pop-in-line { animation: fade-in-only .5s .25s backwards; }
+.flow-current { animation: flow-current 1.5s linear infinite; }
+.flow-reverse { animation-direction: reverse; }
+[data-paused="true"] .flow-current { animation-play-state: paused !important; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-14px) scale(.9); } }
 @keyframes fade-in-only { from { opacity: 0; } }
+@keyframes flow-current { to { stroke-dashoffset: -22; } }
 .floor { mask-image: radial-gradient(ellipse 62% 62% at 50% 52%, #000 25%, transparent 100%); }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

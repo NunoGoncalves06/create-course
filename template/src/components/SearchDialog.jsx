@@ -46,7 +46,7 @@ export function SearchDialog({ isOpen, setIsOpen, course, lessons }) {
   const open = (h) => { close(false); go(h) }
   const recent = e.recent.filter((x) => x.course === course.id && lessons[x.lesson]?.steps[x.step]).slice(0, 3)
   const moduleOf = (id) => course.modules.find((m) => m.lessons.includes(id))
-  const item = 'items-start gap-3 rounded-md px-3 py-2.5 text-[15px] data-[selected=true]:bg-[var(--blue-f)]'
+  const item = 'items-start gap-3 rounded-md px-3 py-2.5 text-[15px] data-[selected=true]:bg-accent'
   const lessonItem = (a, key, sub, h) => <CommandItem key={key} value={key} onSelect={() => open(h)} className={item}><span className={`tone-${moduleOf(a.id).color} mt-0.5`}><FileText className="size-5" style={{ color: 'var(--tc)' }} /></span><span className="min-w-0 flex-1"><strong className="block font-title font-semibold"><Highlight text={a.title} terms={r.terms} /></strong><span className="block text-[14px] text-soft">{sub ?? <Highlight text={a.summary} terms={r.terms} />}</span></span><span className="text-[13px] whitespace-nowrap text-soft">{t.steps(a.steps.length)}</span></CommandItem>
   const total = r.lessons.length + r.totalSteps
   const heading = (x, y) => <span className="flex justify-between text-[13.5px] font-semibold text-soft"><span>{x}</span><span className="font-normal">{y}</span></span>

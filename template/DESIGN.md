@@ -1,31 +1,27 @@
-# Sebenta's visual identity
+# Create Course: visual identity
 
-Starting point: Miro's visual system, because it is a diagram product with blue and yellow on a light background. What stayed is the logic (light surfaces, colour with a job, outlined drawings). Colours, typefaces, name, text and drawings are its own. The layout follows `references/ui-inventory.md` in the skill.
-
-**Idea:** the Portuguese *azulejo* tile. Each course gets a tile drawn from its `id`, and the floor of the diagrams is tiled.
+A white, quiet classroom: neutral surfaces, near-black text and a single coral accent. Colour belongs to the content.
 
 ## Colours
 
-The values live in `src/index.css`. What they are for:
+The values live in `src/index.css`.
 
-| Name | Purpose |
+| Name | What for |
 |---|---|
-| `--ink` (dark cobalt) | text and outlines |
-| `--ground`, `--surface`, `--stage` | three light surfaces, no shadows |
-| `--active` (ochre) | where I am: current tab, lesson and step. Used for nothing else |
-| `--primary` (cobalt) | the main action, one per view |
-| nine tones (`blue` to `gray`) | content. Each has five grades: `1` `2` `3` for drawings, `f` for tag backgrounds, `c` for text |
+| `--ink`, `--soft` | text |
+| `--ground`, `--surface`, `--stage` | three neutral planes, no shadows |
+| `--primary` (coral) | the main action and the current step |
+| `--active` (light coral) | where you are: the current tab and lesson |
+| nine tones (`blue` to `gray`) | diagram content, never the interface |
 
-The dark theme uses the violet-brown of manganese glaze. Text has a contrast of at least 4.5:1 in both themes.
+The dark theme is graphite. Text keeps at least 4.5:1 contrast in both themes.
 
-## Typefaces
+## Type
 
-- **Gabarito**: titles and values.
-- **Atkinson Hyperlegible Next**: everything else. It was designed to be easy to read.
+Schibsted Grotesk throughout.
 
 ## Rules
 
-- The diagram is the strong element. Everything around it is calm: thin lines, 7 to 10 px corners.
-- Capitals only at the start of a sentence. No decorative labels above titles.
-- Motion explains a change (something comes in, a token moves). With reduced motion on, it starts paused.
-- Everything works with a keyboard, and the focus is always visible.
+- No decorative patterns. The diagram floor is a faint grid of dots.
+- The mark is three steps of a lesson; the widths come from the course `id`.
+- Motion explains a change. With reduced motion it starts paused.

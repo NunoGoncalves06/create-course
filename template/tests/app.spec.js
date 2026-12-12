@@ -127,7 +127,7 @@ test.describe('desktop', () => {
     for (const f of C.sources) if (f.url) await expect(page.getByRole('link', { name: f.title })).toHaveAttribute('href', f.url)
     await tabs.getByRole('link', { name: 'Learn' }).click(); await onStep(page, A, 1)
     await tabs.getByRole('link', { name: 'Courses' }).click()
-    await page.getByRole('link', { name: 'Sebenta, back to the last lesson' }).click(); await onStep(page, A, 1)
+    await page.getByRole('link', { name: 'Create Course, back to the last lesson' }).click(); await onStep(page, A, 1)
   })
 
   test('theme and language change and are remembered', async ({ page }) => {
@@ -255,7 +255,7 @@ test.describe('desktop', () => {
     await courseCard.getByRole('button', { name: /^Start over/ }).click(); await page.getByRole('button', { name: 'Delete progress' }).click(); await expect(courseCard).toContainText(`0/${C.order.length}`)
     const input = page.locator('input[type=file]'), bad = (buffer) => input.setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(buffer) })
     await bad('{'); await expect(page.getByText('That file is not valid JSON')).toBeVisible()
-    await bad('{"a":1}'); await expect(page.getByText('That file is not Sebenta progress')).toBeVisible()
+    await bad('{"a":1}'); await expect(page.getByText('That file is not Create Course progress')).toBeVisible()
     await input.setInputFiles({ name: 'p.json', mimeType: 'application/json', buffer: readFileSync(file) }); await expect(courseCard).toContainText(done)
     await page.reload(); await expect(courseCard).toContainText(done)
   })

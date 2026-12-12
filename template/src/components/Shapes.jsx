@@ -32,7 +32,6 @@ const LeafShape = ({ t }) => <g transform={t}><path d="M0 0C-26 -14 -26 -44 0 -6
 
 const D = {
   tile: ({ icon, text }) => <><Poly f={T[2]} pts={['44,-4', '52,-9', '52,-105', '44,-100']} /><Poly f={T[0]} pts={['-44,-100', '-36,-106', '52,-106', '44,-100']} /><rect x="-44" y="-100" width="88" height="96" fill={T[1]} /><rect x="-36" y="-92" width="72" height="80" fill="var(--glaze)" strokeWidth="1.4" />
-    {[[-36, -92, 0], [36, -92, 90], [36, -12, 180], [-36, -12, 270]].map(([x, y, r]) => <path key={r} transform={`translate(${x} ${y}) rotate(${r})`} d="M0 0H15A15 15 0 0 1 0 15Z" fill={T[1]} strokeWidth="1.4" />)}
     <Front name={icon} y={text ? -62 : -52} t={text ? 30 : 40} /><Lettering y={icon ? -32 : -52} t={icon ? 15 : 22}>{text}</Lettering></>,
   block: ({ icon }) => <><Box w={62} d={62} h={44} /><OnTop name={icon} z={44} /></>,
   slab: ({ icon }) => <><Box w={74} d={74} h={12} /><OnTop name={icon} z={12} t={46} /></>,

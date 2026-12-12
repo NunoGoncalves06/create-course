@@ -1,4 +1,4 @@
-# Sebenta
+# Create Course
 
 A study platform with step-by-step lessons, diagrams and quizzes. *Sebenta* is what Portuguese students call their shared lecture notes.
 

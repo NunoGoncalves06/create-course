@@ -5,7 +5,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { isFinished, isCorrect, shuffle, progressOf, saveAttempt, newAttempt, score, submitAnswer, currentAttempt, useAppState } from '@/lib/state'
 import { useT } from '@/lib/strings'
-import { Tile } from './Tile'
+import { Logo } from './Logo'
 import { RichText } from './RichText'
 
 const Mark = ({ correct }) => {
@@ -104,7 +104,7 @@ export function Quiz({ course, lesson, shown, setShown }) {
   const wrong = attempt.list.filter((i) => !isCorrect(qs[i], attempt.answers[i]))
   return (
     <section className="mx-auto w-full max-w-[560px] text-center" aria-label={t.result}>
-      <div className="mx-auto grid w-fit grid-cols-2 overflow-hidden rounded-md">{[0, 1, 2, 3].map((i) => <Tile key={i} id={course.id} className="size-16" />)}</div>
+      <Logo id={course.id} className="mx-auto size-32 shrink-0" />
       <h2 className="mt-4 text-[34px] leading-tight font-bold" data-testid="score">{t.scoreText(score(qs, attempt), attempt.list.length)}</h2>
       <p className="mt-1 text-soft">{attempt.practice ? t.practice : record?.total && `${t.best(record.best, record.total)} (${t.attempts(record.attempts)})`}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-2">

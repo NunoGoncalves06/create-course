@@ -5,7 +5,7 @@ import { Progress } from '@/components/ui/progress'
 import { progressOf, update, useAppState } from '@/lib/state'
 import { lessonUrl } from '@/lib/route'
 import { useT } from '@/lib/strings'
-import { Tile } from './Tile'
+import { Logo } from './Logo'
 import { Checkmark } from './Guide'
 
 export const count = (course, done) => { const lessons = course.modules.flatMap((m) => m.lessons); return { total: lessons.length, done: lessons.filter((a) => done[a]).length } }
@@ -18,7 +18,7 @@ export function Sidebar({ course, lessonId, onPick, close }) {
   useEffect(() => { if (currentModule) setOpenId(currentModule) }, [currentModule, lessonId])
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <div className="flex items-center gap-2.5 px-2 pt-1"><Tile id={course.id} className="size-8 shrink-0 rounded" /><div className="min-w-0 flex-1"><p className="truncate font-title leading-tight font-semibold">{course.title}</p><p className="text-[13px] text-soft">{t.lessons(totals.total)}</p></div>{close}</div>
+      <div className="flex items-center gap-2.5 px-2 pt-1"><Logo id={course.id} className="size-8 shrink-0 rounded" /><div className="min-w-0 flex-1"><p className="truncate font-title leading-tight font-semibold">{course.title}</p><p className="text-[13px] text-soft">{t.lessons(totals.total)}</p></div>{close}</div>
       <nav aria-label={course.title} className="scroll-area min-h-0 flex-1 pr-1">
         {course.modules.map((m, i) => {
           const doneInside = m.lessons.filter((a) => done[a]).length, isOpen = openId === m.id, P = isOpen ? FolderOpen : Folder

@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Changed
+
+- The platform is now called Create Course, with a new look: neutral surfaces, one coral accent, a new mark and typeface, and no tile patterns. The default folder is `create-course/`. Saved progress is kept.
+- Links in the diagrams show which way information moves, with pulses, and running highlights on solid links; new ones stand out. Pause and reduced motion stop them.
+- The text panel of a lesson grows with the screen (320px to 600px) with larger type, and the diagram is more compact.
+- With more than six points, "In this lesson" takes two rows where one does not fit, and "You will learn" takes two columns where there is room.
+- The diagram card goes below the diagram, not beside it, when that leaves the diagram larger.
+
+### Fixed
+
+- In a short diagram, the card no longer covers an element.
+
 ## [0.3.0] - 2026-12-12
 
 Everything is now in English: the name of the skill, the course files and the code.

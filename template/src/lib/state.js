@@ -1,7 +1,7 @@
 // Progress and preferences, stored only in this browser (localStorage). No accounts, no server.
 import { useSyncExternalStore } from 'react'
 
-const KEY = 'sebenta:v2'
+const KEY = 'sebenta:v2' // the old name stays, so saved progress is not lost
 // With no saved choice, the interface follows the browser language: Portuguese or, for all others, English.
 const browserLanguage = () => (/^pt\b/i.test(globalThis.navigator?.language ?? '') ? 'pt' : 'en')
 const empty = () => ({ theme: 'light', language: browserLanguage(), progressOpen: false, last: null, recent: [], courses: {} })

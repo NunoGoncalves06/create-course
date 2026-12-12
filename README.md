@@ -12,7 +12,7 @@ The skill writes courses in the language you speak to it. *Também funciona em p
 
 ## Features
 
-- **Lessons in short steps**, each with a diagram that changes to show the idea.
+- **Lessons in short steps**, each with a diagram that changes to show the idea and links that show which way information moves.
 - **Quizzes** with single choice, multiple choice and ordering, and an explanation for every answer.
 - **Visible sources**: each step cites where its claims come from, and anything uncertain is marked.
 - **Progress without an account**, saved in the browser, with export and import.
@@ -63,10 +63,10 @@ Turn these notes into a course: ./notes/networks.pdf
 Add a lesson on DNS to the networks course.
 ```
 
-Claude collects the sources, shows you a plan of modules and lessons, and only after your yes writes, validates and tests the course. The result is in the `sebenta/` folder. To open it:
+Claude collects the sources, shows you a plan of modules and lessons, and only after your yes writes, validates and tests the course. The result is in the `create-course/` folder. To open it:
 
 ```bash
-cd sebenta
+cd create-course
 npm start
 ```
 

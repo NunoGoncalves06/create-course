@@ -8,7 +8,7 @@ import { Progress } from '@/components/ui/progress'
 import { progressOf, merge, parseFile, update, getState, toFile, resetCourse, useAppState } from '@/lib/state'
 import { go, lessonUrl } from '@/lib/route'
 import { useT } from '@/lib/strings'
-import { Tile } from './Tile'
+import { Logo } from './Logo'
 import { count } from './Sidebar'
 import { Note } from './Guide'
 
@@ -25,7 +25,7 @@ export function Courses() {
   const exportProgress = () => {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([toFile(getState())], { type: 'application/json' }))
-    a.download = `sebenta-progress-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `create-course-progress-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(a.href)
     toast.success(t.exported)
@@ -49,7 +49,7 @@ export function Courses() {
         const r = e.recent.find((x) => x.course === c.id && c.lessonSummaries[x.lesson])
         return (
           <li key={c.id} data-course={c.id} className="flex gap-5 py-5">
-            <div className="grid size-24 shrink-0 grid-cols-2 overflow-hidden rounded-md">{[0, 1, 2, 3].map((i) => <Tile key={i} id={c.id} />)}</div>
+            <Logo id={c.id} className="size-24 shrink-0" />
             <div className="min-w-0 flex-1">
               <h2 className="text-[21px] leading-tight font-bold">{c.title}</h2><p className="mt-1 max-w-[65ch] leading-[1.5]">{c.description}</p>
               <p className="mt-2 flex flex-wrap gap-2"><span className="badge tone-green">{t.levels[c.level]}</span><span className="badge tone-purple">{t.lessons(s.total)}</span><span className="badge tone-ochre">{t.min(Object.values(c.lessonSummaries).reduce((x, a) => x + a.minutes, 0))}</span></p>
@@ -102,7 +102,7 @@ export function Sources({ course, lessons }) {
   const t = useT()
   const steps = course.modules.flatMap((m) => m.lessons).flatMap((id) => lessons[id].steps.map((p, i) => ({ a: lessons[id], p, i })))
   const uncertainPoints = steps.filter(({ p }) => p.uncertain)
-  const stepLink = ({ a, p, i }) => <a href={lessonUrl(course.id, a.id, i)} className="underline underline-offset-2 hover:text-[var(--blue-c)]">{a.title}: {p.title}</a>
+  const stepLink = ({ a, p, i }) => <a href={lessonUrl(course.id, a.id, i)} className="underline underline-offset-2 hover:text-primary">{a.title}: {p.title}</a>
   return (
     <Page title={t.sources} intro={t.sourcesIntro}>
       <ul className={`mt-6 ${list}`}>{course.sources.map((f) => {
@@ -111,7 +111,7 @@ export function Sources({ course, lessons }) {
           <li key={f.id} className="py-4">
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1">
-                <h2 className="text-[17px] leading-snug font-semibold">{f.url ? <a href={f.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[var(--blue-c)]">{f.title}<ExternalLink size={14} className="ml-1.5 inline" aria-hidden="true" /><span className="sr-only"> ({t.newTab})</span></a> : f.title}</h2>
+                <h2 className="text-[17px] leading-snug font-semibold">{f.url ? <a href={f.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-primary">{f.title}<ExternalLink size={14} className="ml-1.5 inline" aria-hidden="true" /><span className="sr-only"> ({t.newTab})</span></a> : f.title}</h2>
                 <p className="text-[14.5px] text-soft">{f.author}{f.accessed && `, ${t.accessed(f.accessed)}`}</p>
               </div>
               <span className={`badge tone-${f.type === 'provided' ? 'blue' : 'green'}`}>{t[f.type]}</span>
