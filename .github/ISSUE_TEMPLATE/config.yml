@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Dúvidas e cursos para partilhar
+    url: https://github.com/NunoGoncalves06/criar-curso/discussions
+    about: Perguntas sobre como usar a skill e cursos que criaste.
+  - name: Vulnerabilidade de segurança
+    url: https://github.com/NunoGoncalves06/criar-curso/security/advisories/new
+    about: Reporta em privado. Não abras uma issue pública.

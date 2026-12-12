@@ -1,0 +1,44 @@
+name: Erro
+description: Algo não funciona como devia
+labels: [bug]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que aconteceu
+      description: O que fizeste, o que esperavas e o que viste. Junta a mensagem de erro ou uma captura.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como repetir
+      placeholder: |
+        1. Pedi "cria um curso sobre…"
+        2. Corri `npm start`
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: parte
+    attributes:
+      label: Onde
+      options:
+        - Skill (o Claude não seguiu o processo)
+        - Conteúdo de um curso
+        - Aplicação (interface, diagramas, questionários)
+        - Validação ou testes
+        - Documentação
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Versão da skill, sistema operativo, versão do Node e browser.
+      placeholder: v0.1.0, Windows 11, Node 24, Chrome
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Antes de enviar, retira dados pessoais, chaves e o conteúdo privado dos teus apontamentos.

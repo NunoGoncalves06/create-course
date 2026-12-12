@@ -1,0 +1,21 @@
+name: Sugestão
+description: Uma ideia para melhorar a skill ou a aplicação
+labels: [enhancement]
+body:
+  - type: textarea
+    id: necessidade
+    attributes:
+      label: Que problema resolve
+      description: O que querias fazer e não conseguiste.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: O que propões
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas que consideraste
