@@ -2,116 +2,118 @@
 
 [![CI](https://github.com/NunoGoncalves06/criar-curso/actions/workflows/ci.yml/badge.svg)](https://github.com/NunoGoncalves06/criar-curso/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/NunoGoncalves06/criar-curso)](https://github.com/NunoGoncalves06/criar-curso/releases)
-[![Licença MIT](https://img.shields.io/github/license/NunoGoncalves06/criar-curso)](LICENSE)
+[![MIT license](https://img.shields.io/github/license/NunoGoncalves06/criar-curso)](LICENSE)
 
-Uma skill para o [Claude Code](https://code.claude.com/docs/en/overview) que transforma um tema, ou os teus apontamentos, num curso completo. Pedes "cria um curso sobre X" e recebes uma aplicação web com aulas passo a passo, diagramas animados e questionários explicados, sem tocar no código.
+A [Claude Code](https://code.claude.com/docs/en/overview) skill that turns a topic, or your own notes, into a complete course. Ask for "a course on X" and you get a web app with step-by-step lessons, animated diagrams and explained quizzes, without touching any code.
 
-> **In English:** a Claude Code skill that turns any topic, or your own notes, into a ready-to-use learning app with step-by-step lessons, animated diagrams and explained quizzes. The docs and generated courses are in European Portuguese by default. Ask for another language and the course is written in it; the app interface itself is available in Portuguese and English.
+*Criar curso* is Portuguese for "create a course". The skill writes courses in the language you speak to it. *Também funciona em português: pede "cria um curso sobre X".*
 
-![Uma aula: painel lateral, diagrama, linha de passos e explicação](docs/aula.png)
+![A lesson: sidebar, diagram, step timeline and explanation](docs/lesson.png)
 
-## Funcionalidades
+## Features
 
-- **Aulas em passos curtos**, cada um com um diagrama que muda para mostrar a ideia.
-- **Questionários** de escolha única, múltipla e ordenar, com explicação de todas as respostas.
-- **Fontes à vista**: cada passo cita de onde vem o que afirma, e o que é incerto aparece marcado.
-- **Progresso sem conta**, guardado no browser, com exportação e importação.
-- **Vários cursos** na mesma aplicação, pesquisa, atalhos de teclado e temas claro e escuro.
-- **Conteúdo separado do código**: um curso são ficheiros JSON validados por um esquema. Um curso com erros não compila, e a mensagem diz onde está o problema.
+- **Lessons in short steps**, each with a diagram that changes to show the idea.
+- **Quizzes** with single choice, multiple choice and ordering, and an explanation for every answer.
+- **Visible sources**: each step cites where its claims come from, and anything uncertain is marked.
+- **Progress without an account**, saved in the browser, with export and import.
+- **Several courses** in the same app, with search, keyboard shortcuts and light and dark themes.
+- **English and Portuguese interface**, following your browser. Courses can be in any left-to-right language.
+- **Content separate from code**: a course is a set of JSON files checked against a schema. A course with errors does not build, and the message says where the problem is.
 
-| Questionário | Tema escuro |
+| Quiz | Dark theme |
 |---|---|
-| ![Questionário com a explicação de cada resposta](docs/questionario.png) | ![Aula no tema escuro](docs/tema-escuro.png) |
+| ![A quiz with an explanation for each answer](docs/quiz.png) | ![A lesson in the dark theme](docs/dark-theme.png) |
 
-## Pré-requisitos
+## Requirements
 
 - [Claude Code](https://code.claude.com/docs/en/overview)
-- [Node.js](https://nodejs.org/) 22.12 ou mais recente
+- [Node.js](https://nodejs.org/) 22.12 or later
 - [Git](https://git-scm.com/)
-- Google Chrome, só para os testes e as capturas. Para usar o Edge, define `PW_CHANNEL=msedge`.
+- Google Chrome, only for the tests and screenshots. To use Edge, set `PW_CHANNEL=msedge`.
 
-## Instalação
+## Installation
 
-Funciona igual em PowerShell, macOS e Linux:
+The same command works in PowerShell, macOS and Linux:
 
 ```bash
 git clone https://github.com/NunoGoncalves06/criar-curso.git "$HOME/.claude/skills/criar-curso"
 ```
 
-Abre uma nova sessão do Claude Code e escreve `/criar-curso` para confirmar que aparece. Para instalar só num projeto, clona para `.claude/skills/criar-curso` dentro dele.
+Open a new Claude Code session and type `/criar-curso` to check that it shows up. To install it in a single project, clone it into `.claude/skills/criar-curso` inside that project.
 
-Para atualizar:
+To update:
 
 ```bash
 git -C "$HOME/.claude/skills/criar-curso" pull
 ```
 
-## Utilização
+## Usage
 
-Fala com o Claude normalmente:
+Just talk to Claude:
 
 ```text
-Cria um curso sobre a Revolução Industrial, nível intermédio.
+Create a course on the Industrial Revolution, intermediate level.
 ```
 
 ```text
-Transforma estes apontamentos num curso: ./apontamentos/redes.pdf
+Turn these notes into a course: ./notes/networks.pdf
 ```
 
 ```text
-Acrescenta ao curso de redes uma aula sobre DNS.
+Add a lesson on DNS to the networks course.
 ```
 
-O Claude recolhe as fontes, mostra-te o plano de módulos e aulas, e só depois do teu sim escreve, valida e testa o curso. O resultado fica na pasta `sebenta/`. Para o abrir:
+Claude collects the sources, shows you a plan of modules and lessons, and only after your yes writes, validates and tests the course. The result is in the `sebenta/` folder. To open it:
 
 ```bash
 cd sebenta
 npm start
 ```
 
-O [README da plataforma](template/README.md) explica como a publicar na Vercel.
+The [platform README](template/README.md) explains how to publish it to Vercel.
 
-### Ver os exemplos sem o Claude
+### See the examples without Claude
 
-O repositório traz dois cursos: [Fotossíntese](exemplos/fotossintese/curso.json) e [25 de Abril](exemplos/25-de-abril/curso.json).
+The repository comes with two courses: [Photosynthesis](examples/photosynthesis/curso.json) in English and [25 de Abril](examples/25-de-abril/curso.json), on Portugal's Carnation Revolution, in Portuguese.
 
 ```bash
 git clone https://github.com/NunoGoncalves06/criar-curso.git
 cd criar-curso
-cp -r exemplos/* template/cursos/
+cp -r examples/* template/cursos/
 cd template
 npm start
 ```
 
-## Estrutura do projeto
+## Project structure
 
 ```text
-SKILL.md        instruções que o Claude segue
-references/     esquema dos dados, regras pedagógicas e inventário da interface
-exemplos/       dois cursos completos
-template/       a aplicação (React e Vite), copiada para cada plataforma nova
-  cursos/       vazia: é aqui que entram os cursos
-  schema/       esquema e validador dos dados
+SKILL.md        instructions Claude follows
+references/     data schema, teaching rules and interface inventory
+examples/       two complete courses
+template/       the app (React and Vite), copied for each new platform
+  cursos/       empty: this is where courses go
+  schema/       data schema and validator
   src/          interface
-  tests/        testes de lógica e no browser
-scripts/        verificação da estrutura deste repositório
+  tests/        logic and browser tests
+scripts/        structure check for this repository
 ```
 
-## Limites conhecidos
+## Known limits
 
-- A interface foi feita para computador, a partir de 960 px de largura. Num telemóvel aparece a mesma página, reduzida.
-- O conteúdo é escrito por um modelo de linguagem. A skill obriga a citar fontes e a conferir factos, mas revê um curso antes de o usares para ensinar ou para um exame.
+- The interface is made for computers, from 960 px wide. A phone shows the same page, scaled down.
+- The content is written by a language model. The skill requires sources and a fact check, but review a course before you teach with it or study from it for an exam.
+- Field names in the course files are in Portuguese. [The schema](references/schema.md) explains each one in English.
 
-## Contribuir
+## Contributing
 
-Erros, ideias e cursos de exemplo são bem-vindos. Começa pelo [guia de contribuição](CONTRIBUTING.md) e pelo [código de conduta](CODE_OF_CONDUCT.md). Para dúvidas, usa as [Discussions](https://github.com/NunoGoncalves06/criar-curso/discussions). Para vulnerabilidades, segue a [política de segurança](SECURITY.md).
+Bug reports, ideas and example courses are welcome. Start with the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). For questions, use [Discussions](https://github.com/NunoGoncalves06/criar-curso/discussions). For vulnerabilities, follow the [security policy](SECURITY.md).
 
-As alterações de cada versão estão no [CHANGELOG](CHANGELOG.md).
+Changes in each version are in the [changelog](CHANGELOG.md).
 
-## Licença e créditos
+## License and credits
 
-Distribuído com a [licença MIT](LICENSE).
+Released under the [MIT license](LICENSE).
 
-- A forma de navegar inspira-se no [Well-Kept Secrets](https://well-kept-secrets.vercel.app/). O código, os textos, os desenhos e a identidade visual deste projeto são originais, e os dois projetos não têm ligação.
-- Os componentes em `template/src/components/ui/` vêm do [shadcn/ui](https://ui.shadcn.com/), com [licença MIT própria](template/src/components/ui/LICENSE.md).
-- As fontes dos cursos de exemplo estão listadas em cada `curso.json` e na vista *Fontes* da aplicação.
+- The way you navigate is inspired by [Well-Kept Secrets](https://well-kept-secrets.vercel.app/). The code, text, drawings and visual identity of this project are original, and the two projects are not affiliated.
+- The components in `template/src/components/ui/` come from [shadcn/ui](https://ui.shadcn.com/), under [their own MIT license](template/src/components/ui/LICENSE.md).
+- The sources of the example courses are listed in each `curso.json` and in the app's *Sources* view.

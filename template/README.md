@@ -1,15 +1,17 @@
 # Sebenta
 
-Plataforma de estudo com aulas passo a passo, diagramas e questionários.
+A study platform with step-by-step lessons, diagrams and quizzes. *Sebenta* is what Portuguese students call their shared lecture notes.
 
-**Abrir:** `npm start` (instala o que faltar e abre o browser). Precisa do Node 22.12 ou mais recente.
+**Open:** `npm start` (installs what is missing and opens the browser). Needs Node 22.12 or later.
 
-**Cursos:** cada pasta em `cursos/` é um curso, só com ficheiros JSON. Para criar ou mudar cursos, pede ao Claude com a skill `criar-curso`. `npm run validar` diz o que está mal num curso.
+**Courses:** each folder in `cursos/` is a course, made only of JSON files. To create or change courses, ask Claude with the `criar-curso` skill. `npm run validate` says what is wrong with a course.
 
-**Ecrã:** feita para computador, a partir de 960 px de largura. Num telemóvel aparece a mesma página, reduzida.
+**Language:** the interface is in English or Portuguese. It follows the browser, and you can change it in the top bar. Courses stay in the language they were written in.
 
-**Progresso:** fica guardado neste browser, sem conta. Em *Cursos* podes exportá-lo para um ficheiro e importá-lo noutro dispositivo. Importar junta os dois: fica a melhor nota de cada questionário.
+**Screen:** made for computers, from 960 px wide. A phone shows the same page, scaled down.
 
-**Publicar na Vercel:** põe esta pasta num repositório e importa-o em vercel.com/new, ou corre `npx vercel` aqui dentro. A Vercel reconhece o Vite sozinha: não há nada para configurar. O site fica público para quem tiver o endereço.
+**Progress:** saved in this browser, with no account. In *Courses* you can export it to a file and import it on another device. Importing merges both: the best score of each quiz is kept.
 
-**Testar:** `npm test` compila e percorre tudo num Chrome real. `npm run fotos` grava uma imagem de cada passo em `fotos/`.
+**Publish to Vercel:** put this folder in a repository and import it at vercel.com/new, or run `npx vercel` in here. Vercel recognises Vite by itself: there is nothing to configure. The site is public to anyone with the address.
+
+**Test:** `npm test` builds the app and walks through everything in a real Chrome. `npm run screenshots` saves an image of every step to `screenshots/`.

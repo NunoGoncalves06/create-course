@@ -1,44 +1,44 @@
-name: Erro
-description: Algo não funciona como devia
+name: Bug
+description: Something does not work as it should
 labels: [bug]
 body:
   - type: textarea
-    id: problema
+    id: problem
     attributes:
-      label: O que aconteceu
-      description: O que fizeste, o que esperavas e o que viste. Junta a mensagem de erro ou uma captura.
+      label: What happened
+      description: What you did, what you expected and what you saw. Add the error message or a screenshot.
     validations:
       required: true
   - type: textarea
-    id: passos
+    id: steps
     attributes:
-      label: Como repetir
+      label: How to reproduce it
       placeholder: |
-        1. Pedi "cria um curso sobre…"
-        2. Corri `npm start`
+        1. I asked "create a course on…"
+        2. I ran `npm start`
         3. …
     validations:
       required: true
   - type: dropdown
-    id: parte
+    id: area
     attributes:
-      label: Onde
+      label: Where
       options:
-        - Skill (o Claude não seguiu o processo)
-        - Conteúdo de um curso
-        - Aplicação (interface, diagramas, questionários)
-        - Validação ou testes
-        - Documentação
+        - Skill (Claude did not follow the process)
+        - Content of a course
+        - App (interface, diagrams, quizzes)
+        - Validation or tests
+        - Documentation
     validations:
       required: true
   - type: input
-    id: ambiente
+    id: environment
     attributes:
-      label: Ambiente
-      description: Versão da skill, sistema operativo, versão do Node e browser.
-      placeholder: v0.1.0, Windows 11, Node 24, Chrome
+      label: Environment
+      description: Skill version, operating system, Node version and browser.
+      placeholder: v0.2.0, Windows 11, Node 24, Chrome
     validations:
       required: true
   - type: markdown
     attributes:
-      value: Antes de enviar, retira dados pessoais, chaves e o conteúdo privado dos teus apontamentos.
+      value: Before you submit, remove personal data, keys and any private content from your notes.

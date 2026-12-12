@@ -1,14 +1,14 @@
-# O que muda e porquê
+# What changes and why
 
-<!-- Uma ou duas frases. Se resolve uma issue, escreve "Closes #123" fora deste comentário: o GitHub fecha-a sozinho. -->
+<!-- One or two sentences. If it resolves an issue, write "Closes #123" outside this comment: GitHub closes it for you. -->
 
-## Como verificaste
+## How you checked it
 
-<!-- Comandos que correste e o que viste. Se mexe na interface, junta uma captura. -->
+<!-- Commands you ran and what you saw. If it touches the interface, add a screenshot. -->
 
-## Lista
+## Checklist
 
-- [ ] `npm run lint` e `npm run verificar` passam na raiz
-- [ ] `npm run validar` e `npm test` passam em `template/`
-- [ ] Atualizei a documentação e o `CHANGELOG.md`, se a mudança se nota para quem usa a skill
-- [ ] Não há segredos nem dados pessoais nos ficheiros
+- [ ] `npm run lint` and `npm run check` pass at the root
+- [ ] `npm run validate` and `npm test` pass in `template/`
+- [ ] I updated the documentation and `CHANGELOG.md`, if people who use the skill will notice the change
+- [ ] There are no secrets or personal data in the files
