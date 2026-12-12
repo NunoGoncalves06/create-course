@@ -3,7 +3,7 @@ dist/
 test-results/
 playwright-report/
 .vercel/
-fotos/
+screenshots/
 *.log
 .DS_Store
 Thumbs.db
@@ -11,6 +11,6 @@ Thumbs.db
 .vscode/
 .env*
 
-# O modelo é distribuído sem cursos. Podes copiar os exemplos para aqui ao testar.
+# The template ships without courses. You can copy the examples here while testing.
 template/cursos/*
 !template/cursos/.gitkeep

@@ -17,7 +17,7 @@ function cursos() {
       if (!id.startsWith('\0' + PRE)) return
       const lidos = lerCursos()
       const erros = lidos.flatMap((c) => c.erros.map((e) => `cursos/${c.pasta}/${e}`))
-      if (erros.length) this.error(`Há cursos com erros:\n${erros.join('\n')}`)
+      if (erros.length) this.error(`Some courses have errors:\n${erros.join('\n')}`)
       if (id === `\0${PRE}s`) {
         const metas = lidos.map(({ curso, aulas }) => ({ ...curso, resumoAulas: Object.fromEntries(Object.values(aulas).map((a) => [a.id, { titulo: a.titulo, minutos: a.minutos, perguntas: a.questionario.length }])) }))
         const icones = iconesUsados(lidos)
