@@ -103,7 +103,8 @@ export function arrange(elements, area, card) {
   if (free) return { cam, corner: free }
   const right = { cam: camera(elements, { ...area, w: Math.max(120, area.w - card.w - 18) }), corner: corners[0] }
   const bottom = { cam: camera(elements, { ...area, h: Math.max(120, area.h - card.h - 18) }), corner: corners[0] }
-  return bottom.cam.s >= right.cam.s ? bottom : right
+  // the bottom strip only counts if the diagram really has the 120px the camera assumes
+  return area.h - card.h - 18 >= 120 && bottom.cam.s >= right.cam.s ? bottom : right
 }
 
 // Start and end points of a link, clipped around both elements.

@@ -108,3 +108,10 @@ test('on small stages the label of a link goes away when it would cover an eleme
   expect(fittingLabels(scene, 1)).toHaveLength(1)
   expect(fittingLabels(scene, 3)).toHaveLength(0)
 })
+
+test('on a short stage the card goes to the side and covers no element', () => {
+  const els = [{ id: 'a', shape: 'block', at: [20, 50] }, { id: 'b', shape: 'block', at: [55, 50] }]
+  const card = { w: 232, h: 162 }, area = { x: 28, y: 60, w: 534, h: 167 }
+  const { cam, corner } = arrange(els, area, card)
+  for (const e of els) { const b = box(e, cam.k); expect(b.x2 * cam.s + cam.x).toBeLessThanOrEqual(corner.x) }
+})

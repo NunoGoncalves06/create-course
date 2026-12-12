@@ -10,7 +10,7 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 export function Card({ card: c, className = '', ...p }) {
   const max = c.bars && Math.max(...c.bars.map((b) => b.value), 1)
   return (
-    <figure {...p} className={`rounded-lg border-2 border-[var(--blue-3)] bg-surface p-2.5 text-[12.5px] ${className}`}>
+    <figure {...p} className={`rounded-lg border-2 border-line bg-surface p-2.5 text-[12.5px] ${className}`}>
       <figcaption className="mb-1.5 flex items-center gap-2 border-b border-line pb-1 font-title text-[13.5px] font-semibold"><Icon name={c.icon} size={15} />{c.title}</figcaption>
       {c.lines && <ul className="space-y-0.5">{c.lines.map((l, i) => <li key={i} className={l.tone ? `tone-${l.tone} tone-fill rounded px-1.5 font-semibold` : 'px-1.5'}>{l.text}</li>)}</ul>}
       {c.table && <table className="w-full"><tbody>{c.table.map((l, i) => <tr key={i} className="border-line not-first:border-t"><th scope="row" className="py-1 pr-4 text-left font-normal"><span className="flex items-center gap-2"><Icon name={l.icon} size={14} className="shrink-0" />{l.label}</span></th><td className={`tone-${l.tone} py-1 text-right`}><span className="tone-fill inline-block rounded px-2 font-semibold whitespace-nowrap">{l.value}</span></td></tr>)}</tbody></table>}
@@ -37,7 +37,7 @@ function SceneLink({ l, els, k }) {
   const forward = `M${t.x1} ${t.y1}L${t.x2} ${t.y2}`, backward = `M${t.x2} ${t.y2}L${t.x1} ${t.y1}`, dur = Math.max(1.8, Math.hypot(t.x2 - t.x1, t.y2 - t.y1) / 90)
   const arrowhead = (x, y, dx, dy) => { const a = (Math.atan2(dy, dx) * 180) / Math.PI; return <path d="M0 0L-12 -6V6Z" transform={`translate(${x} ${y}) rotate(${a})`} fill="var(--link)" /> }
   const active = Boolean(l.fresh || els[l.from]?.fresh || els[l.to]?.fresh)
-  const flowColor = l.tone === 'gray' ? 'var(--blue-3)' : 'var(--t2)'
+  const flowColor = l.tone === 'gray' ? 'var(--soft)' : 'var(--t2)'
   const pulse = (path, delay, r, fill) => (
     <circle r={r} fill={fill} stroke="var(--outline)" strokeWidth="1.2" opacity={active ? 0.95 : 0.72}>
       <animateMotion dur={`${dur}s`} begin={`${delay}s`} repeatCount="indefinite" path={path} />
@@ -51,7 +51,7 @@ function SceneLink({ l, els, k }) {
       {arrowhead(t.x2, t.y2, t.x2 - t.x1, t.y2 - t.y1)}{l.both && arrowhead(t.x1, t.y1, t.x1 - t.x2, t.y1 - t.y2)}
       {!l.flow && (
         <g data-flow-comm>
-          {pulse(forward, 0, active ? 4.4 : 3.2, active ? 'var(--ochre-2)' : flowColor)}
+          {pulse(forward, 0, active ? 4.4 : 3.2, active ? 'var(--primary)' : flowColor)}
           {active && !l.both && pulse(forward, -dur * 0.5, 3.4, flowColor)}
           {l.both && pulse(backward, -dur * 0.5, active ? 4.2 : 3.2, flowColor)}
         </g>
@@ -135,14 +135,14 @@ export function Stage({ lesson, step, commands }) {
     <div ref={boxRef} data-testid="stage" data-paused={paused ? 'true' : undefined} className={`@container relative h-full min-h-0 overflow-hidden ${dragging ? 'dragging cursor-grabbing' : zoom.k > 1 ? 'cursor-grab' : ''}`} onPointerDown={onDown} onPointerMove={move} onPointerUp={onUp} onPointerCancel={onUp}>
       {cam && (
         <svg className="floor absolute inset-0 size-full" aria-hidden="true">
-          <defs><pattern id="floor-tiles" width="104" height="60" patternUnits="userSpaceOnUse"><path d="M52 0L104 30L52 60L0 30Z" fill="none" stroke="var(--line)" strokeWidth="1.2" /><path d="M52 22L66 30L52 38L38 30Z" fill="var(--blue-f)" /><path d="M0 -8L14 0L0 8L-14 0ZM104 -8L118 0L104 8L90 0ZM0 52L14 60L0 68L-14 60ZM104 52L118 60L104 68L90 60Z" fill="var(--blue-f)" /></pattern></defs>
+          <defs><pattern id="floor-tiles" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="1.4" fill="var(--line)" /></pattern></defs>
           <g className="camera" style={{ transform: trans }}><rect x="-4000" y="-3000" width="9000" height="7000" fill="url(#floor-tiles)" /></g>
         </svg>
       )}
       <svg ref={svgRef} className="absolute inset-0 size-full select-none" role="img" aria-label={`${t.diagram}: ${scene.elements.map((e) => [e.label ?? e.text, e.tag?.text].filter(Boolean).join(', ')).filter(Boolean).join('; ')}`}>
         {cam && (
           <g className="camera" style={{ transform: trans }}>
-            {byDepth.map((e) => { const c = box(e), r = c.w / 2 + 12; return <g key={e.id} className="glide" style={pos(e)}><g transform={`translate(0 ${-c.foot})`}><ellipse cx="6" cy="4" rx={c.w / 2 + 2} ry={c.w / 5} fill="var(--ink)" opacity=".1" />{e.fresh && <path d={`M0 ${-r * 0.5}L${r} 0L0 ${r * 0.5}L${-r} 0Z`} fill="none" stroke="var(--ochre-3)" strokeWidth="3" strokeLinejoin="round" strokeDasharray="2 7" strokeLinecap="round" />}</g></g> })}
+            {byDepth.map((e) => { const c = box(e), r = c.w / 2 + 12; return <g key={e.id} className="glide" style={pos(e)}><g transform={`translate(0 ${-c.foot})`}><ellipse cx="6" cy="4" rx={c.w / 2 + 2} ry={c.w / 5} fill="var(--ink)" opacity=".1" />{e.fresh && <path d={`M0 ${-r * 0.5}L${r} 0L0 ${r * 0.5}L${-r} 0Z`} fill="none" stroke="var(--primary)" strokeWidth="3" strokeLinejoin="round" strokeDasharray="2 7" strokeLinecap="round" />}</g></g> })}
             {scene.links.map((l) => <SceneLink key={l.id} l={l} els={els} k={cam.k} />)}
             {byDepth.map((e) => <g key={e.id} className="glide" style={pos(e)}><g data-element={e.id} data-new={e.fresh || undefined} className="pop-in"><g className={`tone-${e.tone}`} transform={`translate(0 ${-box(e).foot}) scale(${e.scale ?? 1})`}><Shape {...e} /></g></g></g>)}
             {byDepth.map((e) => <g key={e.id} className="glide" style={pos(e)}>{e.label && <g transform="translate(0 14)"><g className="pop-in"><Pill text={e.label} icon={e.icon} k={cam.k} /></g></g>}{e.tag && <g transform={`translate(0 ${-box(e).h})`}><Pill {...e.tag} k={cam.k} y={-30} /></g>}</g>)}

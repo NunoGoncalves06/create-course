@@ -28,10 +28,10 @@ Show the user a table with modules, lessons, what each lesson teaches and its so
 
 - **One already exists** (a folder with `schema/course.js` and `courses/`): use it. Learners' progress is tied to the `id` of the course and its lessons, so keep the existing ones.
 - **An older one exists** (a folder with `schema/curso.js` and `cursos/`): use it as it is. Its folders and field names are Portuguese: take them from its own `schema/curso.js` and existing courses, and its commands from its `package.json`. The rest of this skill still applies.
-- **None yet**: copy the template to a new folder, by default `sebenta/` in the current folder. If `sebenta/` exists and is not a platform, choose another name.
+- **None yet**: copy the template to a new folder, by default `create-course/` in the current folder. If `create-course/` exists and is not a platform, choose another name.
 
 ```bash
-cp -r "$SKILL/template" ./sebenta && cd sebenta && npm install --no-audit --no-fund
+cp -r "$SKILL/template" ./create-course && cd create-course && npm install --no-audit --no-fund
 ```
 
 ## 4. Write the content

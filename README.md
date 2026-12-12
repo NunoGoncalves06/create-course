@@ -63,10 +63,10 @@ Turn these notes into a course: ./notes/networks.pdf
 Add a lesson on DNS to the networks course.
 ```
 
-Claude collects the sources, shows you a plan of modules and lessons, and only after your yes writes, validates and tests the course. The result is in the `sebenta/` folder. To open it:
+Claude collects the sources, shows you a plan of modules and lessons, and only after your yes writes, validates and tests the course. The result is in the `create-course/` folder. To open it:
 
 ```bash
-cd sebenta
+cd create-course
 npm start
 ```
 

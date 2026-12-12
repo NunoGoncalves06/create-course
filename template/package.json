@@ -1,5 +1,5 @@
 {
-  "name": "sebenta",
+  "name": "create-course",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -16,8 +16,7 @@
     "screenshots": "node tests/screenshots.js"
   },
   "dependencies": {
-    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
-    "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",

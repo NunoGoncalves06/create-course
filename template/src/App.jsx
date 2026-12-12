@@ -96,7 +96,7 @@ export function App() {
     else if (step !== 'quiz') visit(course.id, lessonId, step, step === lesson.steps.length - 1)
   }, [lesson, route.view, isRequested, step, lessonId, course])
   const viewName = { courses: t.courses, quizzes: t.quizzes, sources: t.sources }[route.view]
-  useEffect(() => { document.title = [viewName ?? lesson?.title, 'Sebenta'].filter(Boolean).join(' | ') }, [viewName, lesson])
+  useEffect(() => { document.title = [viewName ?? lesson?.title, 'Create Course'].filter(Boolean).join(' | ') }, [viewName, lesson])
 
   const keyHandler = useRef(null)
   keyHandler.current = (ev) => {
