@@ -2,9 +2,9 @@
   "globs": ["**/*.md"],
   "ignores": ["**/node_modules/**", "CODE_OF_CONDUCT.md", "template/src/components/ui/LICENSE.md"],
   "config": {
-    "MD013": false, // parágrafos numa só linha
-    "MD024": { "siblings_only": true }, // o changelog repete "Adicionado" em cada versão
-    "MD033": false, // imagens com largura no README
-    "MD060": false // separadores de tabela compactos
+    "MD013": false, // one line per paragraph
+    "MD024": { "siblings_only": true }, // the changelog repeats "Added" in every version
+    "MD033": false, // images with a set width
+    "MD060": false // compact table separators
   }
 }
