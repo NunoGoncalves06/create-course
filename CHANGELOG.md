@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-12
+
+Everything is now in English: the name of the skill, the course files and the code.
+
+### Changed
+
+- **Breaking:** the skill is called `create-course` (it was `criar-curso`), and so is the repository. GitHub redirects the old address. To update an installed copy, delete `~/.claude/skills/criar-curso` and follow the [installation steps](README.md#installation).
+- **Breaking:** course files use English names. The folder is `courses/`, the main file is `course.json`, and every field, type, shape, tone and level has an English name, listed in [the schema](references/schema.md). Courses written for an earlier version do not validate in the new template.
+- **Breaking:** progress saved or exported by an earlier version is not read by the new template.
+- Names, comments and tests in the app code are in English.
+- A course with no `language` is now taken as English.
+
+Platforms you already have keep working as they are, and the skill can still add courses to them.
+
 ## [0.2.0] - 2026-12-12
 
 The project is now in English, for a wider audience. Portuguese still works.
@@ -39,6 +53,7 @@ First public version.
 - Two example courses: Photosynthesis and 25 de Abril.
 - Logic and browser tests.
 
-[Unreleased]: https://github.com/NunoGoncalves06/criar-curso/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/NunoGoncalves06/criar-curso/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/NunoGoncalves06/criar-curso/releases/tag/v0.1.0
+[Unreleased]: https://github.com/NunoGoncalves06/create-course/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/NunoGoncalves06/create-course/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/NunoGoncalves06/create-course/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/NunoGoncalves06/create-course/releases/tag/v0.1.0

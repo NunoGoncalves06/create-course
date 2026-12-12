@@ -36,7 +36,7 @@ body:
     attributes:
       label: Environment
       description: Skill version, operating system, Node version and browser.
-      placeholder: v0.2.0, Windows 11, Node 24, Chrome
+      placeholder: v0.3.0, Windows 11, Node 24, Chrome
     validations:
       required: true
   - type: markdown

@@ -4,14 +4,14 @@
 
 | Version | Supported |
 |---|---|
-| 0.2.x | Yes |
+| 0.3.x | Yes |
 | Earlier | No |
 
 Only the latest version gets security fixes.
 
 ## Reporting a vulnerability
 
-**Do not open a public issue.** Use [GitHub's private form](https://github.com/NunoGoncalves06/criar-curso/security/advisories/new). Only you and the maintainer can see the report. You can write in English or Portuguese.
+**Do not open a public issue.** Use [GitHub's private form](https://github.com/NunoGoncalves06/create-course/security/advisories/new). Only you and the maintainer can see the report. You can write in English or Portuguese.
 
 If you can, include:
 

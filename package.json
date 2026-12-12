@@ -1,7 +1,7 @@
 {
-  "name": "criar-curso",
+  "name": "create-course",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Maintenance tools for this repository. The skill does not need them to work.",
   "license": "MIT",
   "type": "module",
