@@ -38,7 +38,7 @@ cp -r "$SKILL/template" ./create-course && cd create-course && npm install --no-
 
 First read [references/pedagogy.md](references/pedagogy.md) (how to teach) and [references/schema.md](references/schema.md) (the fields, the shapes and how to lay out the diagram). Also open a lesson from `$SKILL/examples/` as a model of tone and density. The examples are not copied to the user's platform.
 
-Write `courses/<id>/course.json` and then one `courses/<id>/<lesson>.json` per lesson, one at a time, and validate after each one:
+Write `courses/<id>/course.json`, including its `glossary` of acronyms and course-specific concepts, and then one `courses/<id>/<lesson>.json` per lesson, one at a time, and validate after each one:
 
 ```bash
 npm run validate

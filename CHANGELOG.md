@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- Courses can have a `glossary`. Each step explains below its text the terms that appear in it, and a new *Glossary* tab, between *Quizzes* and *Courses*, lists them all with the steps where they appear. The validator warns about a term that never appears.
+
 ### Changed
 
 - The platform is now called Create Course, with a new look: neutral surfaces, one coral accent, a new mark and typeface, and no tile patterns. The default folder is `create-course/`. Saved progress is kept.

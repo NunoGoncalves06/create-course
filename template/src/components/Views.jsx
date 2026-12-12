@@ -11,6 +11,8 @@ import { useT } from '@/lib/strings'
 import { Logo } from './Logo'
 import { count } from './Sidebar'
 import { Note } from './Guide'
+import { RichText } from './RichText'
+import { termsInStep } from '@/lib/glossary'
 
 const Page = ({ title, intro, children }) => (
   <div className="panel scroll-area h-full p-8"><div className="mx-auto max-w-[860px]">
@@ -98,11 +100,34 @@ export function Quizzes({ course }) {
   )
 }
 
+const stepsOf = (course, lessons) => course.modules.flatMap((m) => m.lessons).flatMap((id) => lessons[id].steps.map((p, i) => ({ a: lessons[id], p, i })))
+const StepLink = ({ course, a, p, i }) => <a href={lessonUrl(course.id, a.id, i)} lang={course.language} className="underline underline-offset-2 hover:text-primary">{a.title}: {p.title}</a>
+
+export function Glossary({ course, lessons }) {
+  const t = useT()
+  const steps = stepsOf(course, lessons).map((x) => ({ ...x, terms: termsInStep(course.glossary, x.p) }))
+  const terms = [...course.glossary].sort((a, b) => a.term.localeCompare(b.term, course.language))
+  return (
+    <Page title={t.glossary} intro={terms.length ? t.glossaryIntro : t.noGlossary}>
+      <ul className={`mt-6 ${list}`}>{terms.map((g) => {
+        const where = steps.filter((x) => x.terms.includes(g))
+        return (
+          <li key={g.term} className="py-4">
+            <h2 lang={course.language} className="text-[17px] leading-snug font-semibold">{g.term}</h2>
+            <p lang={course.language} className="max-w-[70ch] text-[15px] leading-[1.55]"><RichText>{g.definition}</RichText></p>
+            {where.length > 0 && <details className="mt-1 text-[14.5px]"><summary className="min-h-8 cursor-pointer py-1 font-semibold text-soft">{t.appearsIn(where.length)}</summary><ul className="space-y-1 pl-4">{where.map((x) => <li key={x.a.id + x.i}><StepLink course={course} {...x} /></li>)}</ul></details>}
+          </li>
+        )
+      })}</ul>
+    </Page>
+  )
+}
+
 export function Sources({ course, lessons }) {
   const t = useT()
-  const steps = course.modules.flatMap((m) => m.lessons).flatMap((id) => lessons[id].steps.map((p, i) => ({ a: lessons[id], p, i })))
+  const steps = stepsOf(course, lessons)
   const uncertainPoints = steps.filter(({ p }) => p.uncertain)
-  const stepLink = ({ a, p, i }) => <a href={lessonUrl(course.id, a.id, i)} className="underline underline-offset-2 hover:text-primary">{a.title}: {p.title}</a>
+  const stepLink = (x) => <StepLink course={course} {...x} />
   return (
     <Page title={t.sources} intro={t.sourcesIntro}>
       <ul className={`mt-6 ${list}`}>{course.sources.map((f) => {

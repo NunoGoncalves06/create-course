@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test as base } from '@playwright/test'
 import { readCourses } from '../schema/read.js'
+import { termsInStep } from '../src/lib/glossary.js'
 
 const courses = readCourses().map(({ course, lessons }) => ({ ...course, lessons, order: course.modules.flatMap((m) => m.lessons) }))
 if (!courses.length) throw new Error('There are no courses in courses/ to test.')
@@ -119,7 +120,7 @@ test.describe('desktop', () => {
   test('the top tabs and the logo open each view', async ({ page }) => {
     await page.goto(lessonUrl(C, A, 2)); await onStep(page, A, 1)
     const tabs = page.getByRole('navigation', { name: 'Sections' })
-    for (const name of ['Quizzes', 'Courses', 'Sources']) {
+    for (const name of ['Quizzes', 'Glossary', 'Courses', 'Sources']) {
       await tabs.getByRole('link', { name }).click()
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
       await expect(tabs.locator('[aria-current=page]')).toHaveText(name)
@@ -128,6 +129,16 @@ test.describe('desktop', () => {
     await tabs.getByRole('link', { name: 'Learn' }).click(); await onStep(page, A, 1)
     await tabs.getByRole('link', { name: 'Courses' }).click()
     await page.getByRole('link', { name: 'Create Course, back to the last lesson' }).click(); await onStep(page, A, 1)
+  })
+
+  test('glossary terms show under the step and in the glossary view', async ({ page }) => {
+    for (const c of courses.filter((c) => c.glossary.length)) {
+      const found = c.order.flatMap((id) => c.lessons[id].steps.map((p, i) => ({ a: c.lessons[id], i, terms: termsInStep(c.glossary, p) }))).find((x) => x.terms.length)
+      await page.goto(lessonUrl(c, found.a, found.i + 1))
+      await expect(page.locator('[data-terms] dt')).toHaveText(found.terms.map((g) => `${g.term}:`))
+      await page.goto(`/#/${c.id}/glossary`)
+      await expect(page.getByRole('heading', { level: 2 })).toHaveCount(c.glossary.length)
+    }
   })
 
   test('theme and language change and are remembered', async ({ page }) => {
@@ -297,7 +308,7 @@ test.describe('narrower window', () => {
   })
 
   test('no view needs sideways scrolling', async ({ page }) => {
-    const views = ['/#/courses', ...courses.flatMap((c) => [`/#/${c.id}/quizzes`, `/#/${c.id}/sources`, ...c.order.flatMap((a) => [1, 'quiz'].map((p) => lessonUrl(c, c.lessons[a], p)))])]
+    const views = ['/#/courses', ...courses.flatMap((c) => [`/#/${c.id}/quizzes`, `/#/${c.id}/glossary`, `/#/${c.id}/sources`, ...c.order.flatMap((a) => [1, 'quiz'].map((p) => lessonUrl(c, c.lessons[a], p)))])]
     for (const v of views) { await page.goto(v); await expect(page.getByRole('heading', { level: 1 })).toBeVisible(); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), v).toBeLessThanOrEqual(0) }
   })
 })

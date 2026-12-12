@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { SHAPES, TONES, STAGE, box, sceneAt, textWidth, linkPath } from '../src/lib/scene.js'
+import { termsInStep } from '../src/lib/glossary.js'
 
 const iconExists = (n) => existsSync(new URL('../node_modules/lucide-react/dist/esm/icons/' + n + '.mjs', import.meta.url))
 export const coursesFolder = fileURLToPath(new URL('../courses/', import.meta.url))
@@ -22,6 +23,8 @@ export const Course = obj({
     url: z.url({ protocol: /^https?$/ }).optional(), accessed: z.iso.date().optional(),
   }).refine((f) => f.type === 'provided' || f.url, 'a source of type "verified" needs a url')).min(1),
   searches: z.array(text).max(8).default([]),
+  // Each step lists, below its text, the terms of this glossary that appear in it. The Glossary view lists them all.
+  glossary: z.array(obj({ term: text.max(40), definition: text.max(240), aliases: z.array(text.max(40)).min(1) })).default([]),
 })
 
 const Tag = obj({ text: text.max(28), icon: icon.optional(), tone: tone.default('gray') })
@@ -69,7 +72,7 @@ const Question = z.discriminatedUnion('type', [
 ])
 
 export const Lesson = obj({
-  id: id.refine((v) => !['quizzes', 'sources'].includes(v), 'this id is reserved'), title: text.max(48), summary: text.max(170), minutes: z.int().min(1).max(60), level,
+  id: id.refine((v) => !['quizzes', 'glossary', 'sources'].includes(v), 'this id is reserved'), title: text.max(48), summary: text.max(170), minutes: z.int().min(1).max(60), level,
   objectives: z.array(obj({ text: text.max(70), step: z.int().min(1) })).min(3).max(5),
   indicators: z.array(obj({ id, label: text.max(22), icon })).max(3).default([]),
   legend: z.array(obj({ text: text.max(24), icon: icon.optional(), tone })).max(5).default([]),
@@ -135,6 +138,12 @@ export function validateCourse({ course: raw, lessons: rawLessons }) {
     a.quiz.forEach((q, i) => cite(`quiz[${i}].sources`, q.sources))
     const correctPositions = a.quiz.filter((q) => q.type === 'single').map((q) => q.options.findIndex((o) => o.correct))
     if (correctPositions.length > 2 && new Set(correctPositions).size === 1) warn('quiz', 'the correct answer is always in the same position')
+  }
+  for (const r of repeated(course.glossary.map((g) => g.term))) errors.push(`course.json › glossary: repeated term "${r}"`)
+  const steps = Object.values(lessons).flatMap((a) => a.steps)
+  if (steps.length) {
+    const seen = new Set(steps.flatMap((p) => termsInStep(course.glossary, p)))
+    for (const g of course.glossary) if (!seen.has(g)) warnings.push(`course.json › glossary: "${g.term}" never appears in a step`)
   }
   for (const f of sources) if (!used.has(f)) warnings.push(`course.json › sources: "${f}" is never cited`)
   return { course, lessons, errors, warnings: [...new Set(warnings)] }

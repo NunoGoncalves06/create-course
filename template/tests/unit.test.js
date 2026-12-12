@@ -5,6 +5,7 @@ import { SHAPES, arrange, box, camera, sceneAt, fittingLabels, linkPath } from '
 import { isFinished, isCorrect, shuffle, merge, parseFile, sanitize, newAttempt, toFile, score } from '../src/lib/state.js'
 import { parseRoute, lessonUrl } from '../src/lib/route.js'
 import { DRAWN_SHAPES } from '../src/components/Shapes.jsx'
+import { termsInStep } from '../src/lib/glossary.js'
 
 const step = (type, extra) => ({ short: 'Step', type, title: 'A title', text: ['Text.'], sources: ['f'], ...extra })
 const options = (correct) => [0, 1, 2].map((i) => ({ text: `Option ${i}`, correct: i === correct, why: 'Because.' }))
@@ -114,4 +115,11 @@ test('on a short stage the card goes to the side and covers no element', () => {
   const card = { w: 232, h: 162 }, area = { x: 28, y: 60, w: 534, h: 167 }
   const { cam, corner } = arrange(els, area, card)
   for (const e of els) { const b = box(e, cam.k); expect(b.x2 * cam.s + cam.x).toBeLessThanOrEqual(corner.x) }
+})
+
+test('lists under a step only the glossary terms that appear in it, in order', () => {
+  const g = (term, ...aliases) => ({ term, definition: 'd', aliases })
+  const glossary = [g('ATP', 'ATP'), g('Stroma', 'stroma'), g('DNA', 'DNA')]
+  const p = { title: 'T', text: ['In the **Stroma**, atp.', { list: ['dna', 'DNAse'] }], card: { title: 'C', table: [{ label: 'x', value: 'ATP = 3' }] } }
+  expect(termsInStep(glossary, p).map((x) => x.term)).toEqual(['Stroma', 'ATP'])
 })
