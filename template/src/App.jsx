@@ -47,7 +47,7 @@ function Lesson({ course, lessons, lesson, step, commands }) {
         <header className="px-1.5">
           <p className="text-[14px] text-soft">{module.title}<span aria-hidden="true" className="px-2">/</span>{t.lessonOf(module.lessons.indexOf(lesson.id) + 1, module.lessons.length)}</p>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <h1 lang={course.language} className="text-[26px] leading-[1.15] font-bold desktop:text-[28px]">{lesson.title}</h1>
+            <h1 lang={course.language} className="text-[30px] leading-[1.15] font-bold">{lesson.title}</h1>
             <p className="flex gap-1.5"><span className="badge tone-ochre"><Clock size={14} aria-hidden="true" />{t.min(lesson.minutes)}</span><span className="badge tone-green"><ChartNoAxesColumnIncreasing size={14} aria-hidden="true" />{t.levels[lesson.level]}</span><span className="badge tone-purple"><ListOrdered size={14} aria-hidden="true" />{t.steps(n)}</span></p>
           </div>
           <p lang={course.language} className="mt-1 text-soft truncate" title={lesson.summary}>{lesson.summary}</p>
@@ -57,7 +57,7 @@ function Lesson({ course, lessons, lesson, step, commands }) {
         <Timeline lesson={lesson} pos={pos} go={goTo} />
       </div>
       <div className="flex min-w-0 flex-col gap-3 min-h-0">
-        <section className="panel flex flex-col p-5 min-h-0 flex-1" aria-label={quiz ? t.quiz : t.step(pos + 1, n)}>
+        <section className="panel flex flex-col p-4 min-h-0 flex-1" aria-label={quiz ? t.quiz : t.step(pos + 1, n)}>
           {quiz ? <QuizGuide course={course} lesson={lesson} shown={shown} setShown={setShown} /> : <Guide course={course} p={p} n={step} total={n} />}
           <Navigation previous={previous} next={advance} label={label} isEnd={quiz && !next} className="mt-3" />
           <Shortcuts />
@@ -132,7 +132,7 @@ export function App() {
         <TopBar view={route.view} courseId={course.id} openMenu={() => setMenu(true)} openSearch={ready ? () => setSearchOpen(true) : undefined} />
         <div className="grid min-w-0 min-h-0 flex-1 gap-4 p-4 desktop:grid-cols-[250px_minmax(0,1fr)]">
           <aside className="hidden min-h-0 desktop:block"><Sidebar {...sidebarProps} /></aside>
-          <main id="content" tabIndex={-1} className={`min-w-0 min-h-0 ${route.view === 'lesson' && lesson ? 'grid grid-cols-[minmax(0,1fr)_min(600px,52%)] desktop:grid-cols-[minmax(0,1fr)_min(600px,54%)] gap-4' : ''}`}><CourseLanguageContext value={course?.language}>{content}</CourseLanguageContext></main>
+          <main id="content" tabIndex={-1} className={`min-w-0 min-h-0 ${route.view === 'lesson' && lesson ? 'grid grid-cols-[minmax(0,1fr)_300px] gap-4' : ''}`}><CourseLanguageContext value={course?.language}>{content}</CourseLanguageContext></main>
         </div>
       </div>
       <Sheet open={menu} onOpenChange={setMenu}>

@@ -13,7 +13,6 @@ The skill writes courses in the language you speak to it. *Também funciona em p
 ## Features
 
 - **Lessons in short steps**, each with a diagram that changes to show the idea.
-- **Animated diagrams**: continuous directional flow and communication pulses on links, with Pause/Space, Repeat/R shortcuts and `prefers-reduced-motion` support.
 - **Quizzes** with single choice, multiple choice and ordering, and an explanation for every answer.
 - **Visible sources**: each step cites where its claims come from, and anything uncertain is marked.
 - **Progress without an account**, saved in the browser, with export and import.
