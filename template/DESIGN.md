@@ -1,31 +1,31 @@
-# Identidade da Sebenta
+# Sebenta's visual identity
 
-Ponto de partida: o sistema visual do Miro, por ser um produto de diagramas com azul e amarelo sobre fundo claro. Ficaram a lógica (superfícies claras, cor com função, desenhos com contorno). Cores, letras, nome, textos e desenhos são próprios. A disposição segue `references/inventario.md` da skill.
+Starting point: Miro's visual system, because it is a diagram product with blue and yellow on a light background. What stayed is the logic (light surfaces, colour with a job, outlined drawings). Colours, typefaces, name, text and drawings are its own. The layout follows `references/ui-inventory.md` in the skill.
 
-**Ideia:** o azulejo português. Cada curso recebe um azulejo desenhado a partir do seu `id`, e o chão dos diagramas é um ladrilho.
+**Idea:** the Portuguese *azulejo* tile. Each course gets a tile drawn from its `id`, and the floor of the diagrams is tiled.
 
-## Cores
+## Colours
 
-Os valores vivem em `src/index.css`. As funções:
+The values live in `src/index.css`. What they are for:
 
-| Nome | Para quê |
+| Name | Purpose |
 |---|---|
-| `--tinta` (cobalto escuro) | texto e contornos |
-| `--fundo`, `--cartao`, `--palco` | três planos claros, sem sombras |
-| `--ativo` (ocre) | onde estou: separador, aula e passo atuais. Não se usa para mais nada |
-| `--primario` (cobalto) | a ação principal, uma por vista |
-| nove tons (`azul` a `cinza`) | conteúdo. Cada um tem cinco graus: `1` `2` `3` para desenhos, `f` para fundo de etiqueta, `c` para texto |
+| `--tinta` (dark cobalt) | text and outlines |
+| `--fundo`, `--cartao`, `--palco` | three light surfaces, no shadows |
+| `--ativo` (ochre) | where I am: current tab, lesson and step. Used for nothing else |
+| `--primario` (cobalt) | the main action, one per view |
+| nine tones (`azul` to `cinza`) | content. Each has five grades: `1` `2` `3` for drawings, `f` for tag backgrounds, `c` for text |
 
-O tema escuro usa o castanho-violeta do manganês. Texto com contraste mínimo de 4,5:1 nos dois temas.
+The dark theme uses the violet-brown of manganese glaze. Text has a contrast of at least 4.5:1 in both themes.
 
-## Letras
+## Typefaces
 
-- **Gabarito**: títulos e valores.
-- **Atkinson Hyperlegible Next**: todo o resto. Foi desenhada para leitura fácil.
+- **Gabarito**: titles and values.
+- **Atkinson Hyperlegible Next**: everything else. It was designed to be easy to read.
 
-## Regras
+## Rules
 
-- O diagrama é o elemento forte. À volta dele tudo é calmo: linhas finas, cantos de 7 a 10 px.
-- Maiúsculas só no início da frase. Sem etiquetas decorativas por cima dos títulos.
-- O movimento explica uma mudança (algo entra, uma ficha circula). Com movimento reduzido no sistema, começa parado.
-- Tudo funciona com teclado e o foco vê-se sempre.
+- The diagram is the strong element. Everything around it is calm: thin lines, 7 to 10 px corners.
+- Capitals only at the start of a sentence. No decorative labels above titles.
+- Motion explains a change (something comes in, a token moves). With reduced motion on, it starts paused.
+- Everything works with a keyboard, and the focus is always visible.

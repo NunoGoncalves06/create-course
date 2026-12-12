@@ -1,60 +1,63 @@
-# Contribuir
+# Contributing
 
-Obrigado pelo interesse. Podes contribuir com correções, melhorias à aplicação, regras pedagógicas ou cursos de exemplo. Ao participar, aceitas o [código de conduta](CODE_OF_CONDUCT.md).
+Thanks for your interest. You can contribute fixes, app improvements, teaching rules or example courses. By taking part, you accept the [code of conduct](CODE_OF_CONDUCT.md).
 
-## Antes de começar
+Issues and pull requests are welcome in English or Portuguese.
 
-- **Erro:** abre uma [issue](https://github.com/NunoGoncalves06/criar-curso/issues/new/choose) com os passos para o repetir.
-- **Mudança grande:** abre primeiro uma issue, para combinarmos o caminho antes de escreveres código.
-- **Vulnerabilidade:** não abras uma issue. Segue a [política de segurança](SECURITY.md).
+## Before you start
 
-## Preparar o ambiente
+- **Bug:** open an [issue](https://github.com/NunoGoncalves06/criar-curso/issues/new/choose) with the steps to reproduce it.
+- **Big change:** open an issue first, so we can agree on the approach before you write code.
+- **Vulnerability:** do not open an issue. Follow the [security policy](SECURITY.md).
 
-Precisas do Node.js 22.12 ou mais recente e do Google Chrome.
+## Set up
+
+You need Node.js 22.12 or later and Google Chrome.
 
 ```bash
 git clone https://github.com/NunoGoncalves06/criar-curso.git
 cd criar-curso
 npm ci
-cp -r exemplos/* template/cursos/
+cp -r examples/* template/cursos/
 cd template
 npm ci
 npm run dev
 ```
 
-Os cursos copiados para `template/cursos/` são ignorados pelo Git: o modelo é distribuído vazio.
+Git ignores the courses you copy into `template/cursos/`: the template ships empty.
 
-## Verificar a alteração
+## Check your change
 
-Na raiz:
+At the root:
 
 ```bash
 npm run lint
-npm run verificar
+npm run check
 ```
 
-Em `template/`:
+In `template/`:
 
 ```bash
-npm run validar
+npm run validate
 npm test
 ```
 
-O CI corre exatamente estes comandos em cada pull request.
+CI runs exactly these commands on every pull request.
 
-## Regras do projeto
+## Project rules
 
-- **Um curso é só dados.** Um curso novo nunca deve exigir mudanças em `template/src/` ou `template/schema/`.
-- **Mudaste o esquema?** Atualiza também [references/esquema.md](references/esquema.md) e os exemplos.
-- **Curso de exemplo novo:** segue as [regras pedagógicas](references/pedagogia.md), cita fontes verificáveis e escreve com palavras tuas.
-- **Interface:** tem de funcionar com teclado, nos dois temas, e ter texto em português e inglês em `template/src/lib/textos.js`.
-- **Lógica nova** traz um teste.
+- **A course is only data.** A new course must never need changes in `template/src/` or `template/schema/`.
+- **Names in the code are Portuguese**, and so are the fields in the course files. Follow the code around you. [references/schema.md](references/schema.md) works as a glossary.
+- **Did you change the schema?** Update [references/schema.md](references/schema.md) and the examples too.
+- **New example course:** follow the [teaching rules](references/pedagogy.md), cite verifiable sources and write in your own words.
+- **Interface:** it must work with a keyboard, in both themes, and have its text in English and Portuguese in `template/src/lib/textos.js`.
+- **New logic** comes with a test.
 
-## Commits e pull requests
+## Commits and pull requests
 
-1. Cria um ramo a partir de `main`.
-2. Usa [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), no imperativo: `feat: adiciona perguntas de associação`.
-3. Acrescenta uma linha em "Por lançar" no [CHANGELOG](CHANGELOG.md), se a mudança se notar para quem usa a skill.
-4. Abre o pull request e preenche o modelo. Só entra com o CI verde.
+1. Create a branch from `main`.
+2. Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), in the imperative: `feat: add matching questions`.
+3. Add a line under "Unreleased" in the [changelog](CHANGELOG.md) if people who use the skill will notice the change.
+4. Open the pull request and fill in the template. It can only be merged with green CI.
 
-As contribuições ficam com a [licença MIT](LICENSE) do projeto.
+Contributions are released under the project's [MIT license](LICENSE).

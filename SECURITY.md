@@ -1,30 +1,30 @@
-# Política de segurança
+# Security policy
 
-## Versões suportadas
+## Supported versions
 
-| Versão | Suportada |
+| Version | Supported |
 |---|---|
-| 0.1.x | Sim |
-| Anteriores | Não |
+| 0.2.x | Yes |
+| Earlier | No |
 
-Só a versão mais recente recebe correções de segurança.
+Only the latest version gets security fixes.
 
-## Reportar uma vulnerabilidade
+## Reporting a vulnerability
 
-**Não abras uma issue pública.** Usa o [formulário privado do GitHub](https://github.com/NunoGoncalves06/criar-curso/security/advisories/new). Só tu e quem mantém o projeto veem o relatório.
+**Do not open a public issue.** Use [GitHub's private form](https://github.com/NunoGoncalves06/criar-curso/security/advisories/new). Only you and the maintainer can see the report. You can write in English or Portuguese.
 
-Inclui, se puderes:
+If you can, include:
 
-- a versão ou o commit;
-- os passos para repetir o problema;
-- o impacto que lhe vês.
+- the version or commit;
+- the steps to reproduce the problem;
+- the impact you see.
 
-O objetivo é responder em 7 dias e combinar contigo a data de divulgação. O projeto é mantido em tempo livre, por isso não há prazo garantido. Se quiseres, ficas com o crédito na nota de segurança.
+The aim is to reply within 7 days and agree on a disclosure date with you. The project is maintained in spare time, so there is no guaranteed deadline. If you want, you will be credited in the advisory.
 
-## O que está no âmbito
+## What is in scope
 
-- A aplicação em `template/`: por exemplo, um curso ou um ficheiro de progresso importado que consiga executar código.
-- As instruções em `SKILL.md` e `references/`: por exemplo, uma fonte com instruções escondidas que leve o agente a agir fora do pedido.
-- Os workflows deste repositório.
+- The app in `template/`: for example, a course or an imported progress file that manages to run code.
+- The instructions in `SKILL.md` and `references/`: for example, a source with hidden instructions that leads the agent to act outside the request.
+- The workflows in this repository.
 
-Problemas no Claude Code ou numa dependência devem ir para os respetivos projetos. Avisa-nos também se esta skill os agravar.
+Problems in Claude Code or in a dependency should go to those projects. Tell us too if this skill makes them worse.
