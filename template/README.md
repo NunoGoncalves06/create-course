@@ -4,7 +4,7 @@ A study platform with step-by-step lessons, diagrams and quizzes. *Sebenta* is w
 
 **Open:** `npm start` (installs what is missing and opens the browser). Needs Node 22.12 or later.
 
-**Courses:** each folder in `cursos/` is a course, made only of JSON files. To create or change courses, ask Claude with the `criar-curso` skill. `npm run validate` says what is wrong with a course.
+**Courses:** each folder in `courses/` is a course, made only of JSON files. To create or change courses, ask Claude with the `create-course` skill. `npm run validate` says what is wrong with a course.
 
 **Language:** the interface is in English or Portuguese. It follows the browser, and you can change it in the top bar. Courses stay in the language they were written in.
 

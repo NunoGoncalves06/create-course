@@ -10,11 +10,11 @@ The values live in `src/index.css`. What they are for:
 
 | Name | Purpose |
 |---|---|
-| `--tinta` (dark cobalt) | text and outlines |
-| `--fundo`, `--cartao`, `--palco` | three light surfaces, no shadows |
-| `--ativo` (ochre) | where I am: current tab, lesson and step. Used for nothing else |
-| `--primario` (cobalt) | the main action, one per view |
-| nine tones (`azul` to `cinza`) | content. Each has five grades: `1` `2` `3` for drawings, `f` for tag backgrounds, `c` for text |
+| `--ink` (dark cobalt) | text and outlines |
+| `--ground`, `--surface`, `--stage` | three light surfaces, no shadows |
+| `--active` (ochre) | where I am: current tab, lesson and step. Used for nothing else |
+| `--primary` (cobalt) | the main action, one per view |
+| nine tones (`blue` to `gray`) | content. Each has five grades: `1` `2` `3` for drawings, `f` for tag backgrounds, `c` for text |
 
 The dark theme uses the violet-brown of manganese glaze. Text has a contrast of at least 4.5:1 in both themes.
 

@@ -1,200 +1,200 @@
 {
   "id": "calvin-cycle",
-  "titulo": "The Calvin cycle",
-  "resumo": "In the stroma, ATP and NADPH are spent to trap carbon from the air and build sugar.",
-  "minutos": 8,
-  "nivel": "Intermédio",
-  "objetivos": [
-    { "texto": "Where CO₂ becomes living matter", "passo": 2 },
-    { "texto": "The three phases of the cycle", "passo": 4 },
-    { "texto": "How many turns one glucose costs", "passo": 5 },
-    { "texto": "Why it needs light", "passo": 6 }
+  "title": "The Calvin cycle",
+  "summary": "In the stroma, ATP and NADPH are spent to trap carbon from the air and build sugar.",
+  "minutes": 8,
+  "level": "intermediate",
+  "objectives": [
+    { "text": "Where CO₂ becomes living matter", "step": 2 },
+    { "text": "The three phases of the cycle", "step": 4 },
+    { "text": "How many turns one glucose costs", "step": 5 },
+    { "text": "Why it needs light", "step": 6 }
   ],
-  "indicadores": [
-    { "id": "turns", "rotulo": "Turns of the cycle", "icone": "refresh-cw" },
-    { "id": "fixed", "rotulo": "Carbons fixed", "icone": "anchor" },
-    { "id": "g3p", "rotulo": "G3P leaving", "icone": "package" }
+  "indicators": [
+    { "id": "turns", "label": "Turns of the cycle", "icon": "refresh-cw" },
+    { "id": "fixed", "label": "Carbons fixed", "icon": "anchor" },
+    { "id": "g3p", "label": "G3P leaving", "icon": "package" }
   ],
-  "legenda": [
-    { "texto": "CO₂", "icone": "wind", "tom": "cinza" },
-    { "texto": "energy (ATP, NADPH)", "icone": "zap", "tom": "ocre" },
-    { "texto": "sugar (G3P)", "icone": "triangle", "tom": "laranja" }
+  "legend": [
+    { "text": "CO₂", "icon": "wind", "tone": "gray" },
+    { "text": "energy (ATP, NADPH)", "icon": "zap", "tone": "ochre" },
+    { "text": "sugar (G3P)", "icon": "triangle", "tone": "orange" }
   ],
-  "cena": {
-    "elementos": {
-      "co2": { "forma": "esfera", "em": [12, 34], "rotulo": "CO₂ from the air", "tom": "cinza", "texto": "CO₂" },
-      "rubisco": { "forma": "azulejo", "em": [38, 38], "rotulo": "RuBisCO", "tom": "azul", "icone": "magnet" },
-      "pga": { "forma": "bloco", "em": [64, 38], "rotulo": "3-PGA", "tom": "azul", "icone": "boxes" },
-      "g3p": { "forma": "bloco", "em": [64, 84], "rotulo": "G3P", "tom": "laranja", "icone": "triangle" },
-      "rubp": { "forma": "bloco", "em": [38, 84], "rotulo": "RuBP", "tom": "roxo", "icone": "pentagon" },
-      "batteries": { "forma": "moeda", "em": [90, 50], "rotulo": "ATP and NADPH", "tom": "ocre", "texto": "⚡" },
-      "glucose": { "forma": "azulejo", "em": [90, 92], "rotulo": "glucose", "tom": "laranja", "icone": "hexagon" },
-      "light": { "forma": "sol", "em": [90, 22], "rotulo": "light reactions", "tom": "ocre", "escala": 0.8 }
+  "scene": {
+    "elements": {
+      "co2": { "shape": "sphere", "at": [12, 34], "label": "CO₂ from the air", "tone": "gray", "text": "CO₂" },
+      "rubisco": { "shape": "tile", "at": [38, 38], "label": "RuBisCO", "tone": "blue", "icon": "magnet" },
+      "pga": { "shape": "block", "at": [64, 38], "label": "3-PGA", "tone": "blue", "icon": "boxes" },
+      "g3p": { "shape": "block", "at": [64, 84], "label": "G3P", "tone": "orange", "icon": "triangle" },
+      "rubp": { "shape": "block", "at": [38, 84], "label": "RuBP", "tone": "purple", "icon": "pentagon" },
+      "batteries": { "shape": "coin", "at": [90, 50], "label": "ATP and NADPH", "tone": "ochre", "text": "⚡" },
+      "glucose": { "shape": "tile", "at": [90, 92], "label": "glucose", "tone": "orange", "icon": "hexagon" },
+      "light": { "shape": "sun", "at": [90, 22], "label": "light reactions", "tone": "ochre", "scale": 0.8 }
     },
-    "ligacoes": {
-      "l-co2": { "de": "co2", "para": "rubisco", "fluxo": { "icone": "wind", "tom": "cinza" } },
-      "l-fix": { "de": "rubisco", "para": "pga", "tom": "azul", "rotulo": "1. fix" },
-      "l-reduce": { "de": "pga", "para": "g3p", "tom": "laranja", "rotulo": "2. reduce" },
-      "l-regenerate": { "de": "g3p", "para": "rubp", "tom": "roxo", "rotulo": "3. regenerate" },
-      "l-return": { "de": "rubp", "para": "rubisco", "tom": "roxo" },
-      "l-energy": { "de": "batteries", "para": "pga", "tom": "ocre", "fluxo": { "icone": "zap", "tom": "ocre" } },
-      "l-out": { "de": "g3p", "para": "glucose", "tom": "laranja", "fluxo": { "icone": "triangle", "tom": "laranja" } },
-      "l-light": { "de": "light", "para": "batteries", "tom": "ocre" }
+    "links": {
+      "l-co2": { "from": "co2", "to": "rubisco", "flow": { "icon": "wind", "tone": "gray" } },
+      "l-fix": { "from": "rubisco", "to": "pga", "tone": "blue", "label": "1. fix" },
+      "l-reduce": { "from": "pga", "to": "g3p", "tone": "orange", "label": "2. reduce" },
+      "l-regenerate": { "from": "g3p", "to": "rubp", "tone": "purple", "label": "3. regenerate" },
+      "l-return": { "from": "rubp", "to": "rubisco", "tone": "purple" },
+      "l-energy": { "from": "batteries", "to": "pga", "tone": "ochre", "flow": { "icon": "zap", "tone": "ochre" } },
+      "l-out": { "from": "g3p", "to": "glucose", "tone": "orange", "flow": { "icon": "triangle", "tone": "orange" } },
+      "l-light": { "from": "light", "to": "batteries", "tone": "ochre" }
     }
   },
-  "passos": [
+  "steps": [
     {
-      "curto": "The problem",
-      "tipo": "contexto",
-      "titulo": "Two full batteries and no sugar",
-      "texto": [
+      "short": "The problem",
+      "type": "context",
+      "title": "Two full batteries and no sugar",
+      "text": [
         "The light reactions left ATP and NADPH charged. What is missing is carbon.",
         "It is in the air, as CO₂, and it has already reached the **stroma**, the liquid in the chloroplast. Now something has to grab it."
       ],
-      "fontes": ["os83"],
-      "cena": { "mostra": ["co2", "batteries"] },
-      "indicadores": { "turns": { "valor": "0" }, "fixed": { "valor": "0" }, "g3p": { "valor": "0" } }
+      "sources": ["os83"],
+      "scene": { "show": ["co2", "batteries"] },
+      "indicators": { "turns": { "value": "0" }, "fixed": { "value": "0" }, "g3p": { "value": "0" } }
     },
     {
-      "curto": "1. Fix",
-      "tipo": "tecnica",
-      "titulo": "Trapping the carbon",
-      "texto": [
+      "short": "1. Fix",
+      "type": "technique",
+      "title": "Trapping the carbon",
+      "text": [
         "An enzyme, **RuBisCO**, joins CO₂ to a five-carbon molecule, **RuBP**.",
         "The result breaks into two molecules of three carbons each, called 3-PGA. The carbon is no longer a gas: it is **fixed** in an organic molecule."
       ],
-      "nota": { "tipo": "ideia", "texto": "This is where air turns into plant. The carbon in a tree came in through this door." },
-      "fontes": ["os83"],
-      "mudancas": [{ "op": "+", "texto": "RuBisCO and RuBP" }, { "op": "+", "texto": "3-PGA" }],
-      "cena": { "mostra": ["rubisco", "rubp", "pga", "l-co2", "l-fix", "l-return"] },
-      "indicadores": { "turns": { "valor": "1", "tom": "azul" }, "fixed": { "valor": "1", "tom": "azul" } }
+      "note": { "type": "idea", "text": "This is where air turns into plant. The carbon in a tree came in through this door." },
+      "sources": ["os83"],
+      "changes": [{ "op": "+", "text": "RuBisCO and RuBP" }, { "op": "+", "text": "3-PGA" }],
+      "scene": { "show": ["rubisco", "rubp", "pga", "l-co2", "l-fix", "l-return"] },
+      "indicators": { "turns": { "value": "1", "tone": "blue" }, "fixed": { "value": "1", "tone": "blue" } }
     },
     {
-      "curto": "2. Reduce",
-      "tipo": "tecnica",
-      "titulo": "Spending the batteries",
-      "texto": [
+      "short": "2. Reduce",
+      "type": "technique",
+      "title": "Spending the batteries",
+      "text": [
         "3-PGA still holds little energy. ATP and NADPH hand over theirs, and it becomes **G3P**, a three-carbon sugar.",
         "It is called **reduction** because the molecule gains electrons, brought by NADPH."
       ],
-      "fontes": ["os83"],
-      "mudancas": [{ "op": "+", "texto": "G3P" }, { "op": "~", "texto": "ATP and NADPH discharge" }],
-      "cena": {
-        "mostra": ["g3p", "l-reduce", "l-energy"],
-        "altera": { "batteries": { "etiqueta": { "texto": "being spent", "icone": "battery-low", "tom": "ocre" } } }
+      "sources": ["os83"],
+      "changes": [{ "op": "+", "text": "G3P" }, { "op": "~", "text": "ATP and NADPH discharge" }],
+      "scene": {
+        "show": ["g3p", "l-reduce", "l-energy"],
+        "update": { "batteries": { "tag": { "text": "being spent", "icon": "battery-low", "tone": "ochre" } } }
       }
     },
     {
-      "curto": "3. Regenerate",
-      "tipo": "tecnica",
-      "titulo": "Getting ready for the next turn",
-      "texto": [
+      "short": "3. Regenerate",
+      "type": "technique",
+      "title": "Getting ready for the next turn",
+      "text": [
         "Almost all the G3P stays in the cycle. With more ATP, it forms **RuBP** again, the molecule that grabs CO₂.",
         "That is why it is a cycle: it ends where it began, ready for another carbon."
       ],
-      "fontes": ["os83"],
-      "mudancas": [{ "op": "+", "texto": "the way back to RuBP" }],
-      "cena": { "mostra": ["l-regenerate"] }
+      "sources": ["os83"],
+      "changes": [{ "op": "+", "text": "the way back to RuBP" }],
+      "scene": { "show": ["l-regenerate"] }
     },
     {
-      "curto": "Do the maths",
-      "tipo": "exemplo",
-      "titulo": "Six turns for one glucose",
-      "texto": [
+      "short": "Do the maths",
+      "type": "example",
+      "title": "Six turns for one glucose",
+      "text": [
         "Each turn fixes **one** carbon. After **three** turns, six G3P have formed: five stay to regenerate the cycle and **one** leaves.",
         "That G3P has three carbons. Glucose has six, so it needs two G3P, which means **six** turns."
       ],
-      "fontes": ["os83", "os81"],
-      "mudancas": [{ "op": "+", "texto": "glucose, made from two G3P" }],
-      "cena": { "mostra": ["glucose", "l-out"] },
-      "indicadores": { "turns": { "valor": "6", "tom": "azul" }, "fixed": { "valor": "6", "tom": "azul" }, "g3p": { "valor": "2", "tom": "verde" } },
-      "cartao": {
-        "titulo": "Turns needed",
-        "icone": "refresh-cw",
-        "barras": [
-          { "rotulo": "1 carbon", "valor": 1, "tom": "cinza" },
-          { "rotulo": "1 G3P", "valor": 3, "tom": "laranja" },
-          { "rotulo": "1 glucose", "valor": 6, "tom": "verde" }
+      "sources": ["os83", "os81"],
+      "changes": [{ "op": "+", "text": "glucose, made from two G3P" }],
+      "scene": { "show": ["glucose", "l-out"] },
+      "indicators": { "turns": { "value": "6", "tone": "blue" }, "fixed": { "value": "6", "tone": "blue" }, "g3p": { "value": "2", "tone": "green" } },
+      "card": {
+        "title": "Turns needed",
+        "icon": "refresh-cw",
+        "bars": [
+          { "label": "1 carbon", "value": 1, "tone": "gray" },
+          { "label": "1 G3P", "value": 3, "tone": "orange" },
+          { "label": "1 glucose", "value": 6, "tone": "green" }
         ]
       }
     },
     {
-      "curto": "And at night?",
-      "tipo": "problema",
-      "titulo": "It uses no light, but it needs it",
-      "texto": [
+      "short": "And at night?",
+      "type": "problem",
+      "title": "It uses no light, but it needs it",
+      "text": [
         "The Calvin cycle does not use light directly. Some people call it the dark phase, and the name is misleading.",
         "Without light there is no new ATP or NADPH, and the cycle stops. Besides, several of its enzymes only switch on in the light."
       ],
-      "nota": {
-        "tipo": "aviso",
-        "texto": "Cacti seem to contradict this: they open their stomata at night and store CO₂. But they only use it for photosynthesis during the day."
+      "note": {
+        "type": "warning",
+        "text": "Cacti seem to contradict this: they open their stomata at night and store CO₂. But they only use it for photosynthesis during the day."
       },
-      "fontes": ["os81", "os83"],
-      "mudancas": [{ "op": "+", "texto": "the link to the light reactions" }],
-      "cena": { "mostra": ["light", "l-light"], "altera": { "batteries": { "etiqueta": null } } }
+      "sources": ["os81", "os83"],
+      "changes": [{ "op": "+", "text": "the link to the light reactions" }],
+      "scene": { "show": ["light", "l-light"], "update": { "batteries": { "tag": null } } }
     },
     {
-      "curto": "Recap",
-      "tipo": "resumo",
-      "titulo": "From air to sugar",
-      "texto": [
+      "short": "Recap",
+      "type": "summary",
+      "title": "From air to sugar",
+      "text": [
         "**Fix** the carbon, **reduce** it with the energy in the batteries and **regenerate** the starting molecule.",
         "The two stages need each other: light charges the batteries, the cycle spends them and returns them empty to be charged again."
       ],
-      "cartao": {
-        "titulo": "The two stages",
-        "icone": "list-checks",
-        "tabela": [{ "rotulo": "Light reactions", "valor": "thylakoids", "tom": "ocre" }, { "rotulo": "Calvin cycle", "valor": "stroma", "tom": "azul" }]
+      "card": {
+        "title": "The two stages",
+        "icon": "list-checks",
+        "table": [{ "label": "Light reactions", "value": "thylakoids", "tone": "ochre" }, { "label": "Calvin cycle", "value": "stroma", "tone": "blue" }]
       }
     }
   ],
-  "questionario": [
+  "quiz": [
     {
-      "tipo": "ordenar",
-      "pergunta": "Put the phases of the cycle in order, starting when CO₂ comes in.",
-      "fontes": ["os83"],
-      "itens": [
-        { "texto": "Fixation", "porque": "RuBisCO joins CO₂ to RuBP." },
-        { "texto": "Reduction", "porque": "ATP and NADPH turn 3-PGA into G3P." },
-        { "texto": "Regeneration", "porque": "Most of the G3P forms RuBP again." }
+      "type": "order",
+      "question": "Put the phases of the cycle in order, starting when CO₂ comes in.",
+      "sources": ["os83"],
+      "items": [
+        { "text": "Fixation", "why": "RuBisCO joins CO₂ to RuBP." },
+        { "text": "Reduction", "why": "ATP and NADPH turn 3-PGA into G3P." },
+        { "text": "Regeneration", "why": "Most of the G3P forms RuBP again." }
       ]
     },
     {
-      "tipo": "unica",
-      "pergunta": "How many turns of the cycle does it take to fix the carbon in two glucoses?",
-      "fontes": ["os83"],
-      "opcoes": [
-        { "texto": "2", "porque": "That would be one turn per glucose, but each turn fixes only one carbon and glucose has six." },
-        { "texto": "6", "porque": "Six turns are enough for one glucose. Two take twice as many." },
-        { "texto": "12", "certa": true, "porque": "Each glucose has 6 carbons and each turn fixes 1. Two glucoses take 12 turns." }
+      "type": "single",
+      "question": "How many turns of the cycle does it take to fix the carbon in two glucoses?",
+      "sources": ["os83"],
+      "options": [
+        { "text": "2", "why": "That would be one turn per glucose, but each turn fixes only one carbon and glucose has six." },
+        { "text": "6", "why": "Six turns are enough for one glucose. Two take twice as many." },
+        { "text": "12", "correct": true, "why": "Each glucose has 6 carbons and each turn fixes 1. Two glucoses take 12 turns." }
       ]
     },
     {
-      "tipo": "unica",
-      "pergunta": "The light suddenly goes out. Why does the Calvin cycle end up stopping?",
-      "fontes": ["os81"],
-      "opcoes": [
+      "type": "single",
+      "question": "The light suddenly goes out. Why does the Calvin cycle end up stopping?",
+      "sources": ["os81"],
+      "options": [
         {
-          "texto": "Because it no longer receives ATP and NADPH",
-          "certa": true,
-          "porque": "Those molecules are made by the light reactions. Without them there is no energy to reduce 3-PGA."
+          "text": "Because it no longer receives ATP and NADPH",
+          "correct": true,
+          "why": "Those molecules are made by the light reactions. Without them there is no energy to reduce 3-PGA."
         },
-        { "texto": "Because CO₂ disappears from the air", "porque": "CO₂ is still in the air. What is missing is the energy to use it." },
+        { "text": "Because CO₂ disappears from the air", "why": "CO₂ is still in the air. What is missing is the energy to use it." },
         {
-          "texto": "It does not stop, because it is the dark phase",
-          "porque": "The name is misleading. The cycle does not use light directly, but it depends on what light produces."
+          "text": "It does not stop, because it is the dark phase",
+          "why": "The name is misleading. The cycle does not use light directly, but it depends on what light produces."
         }
       ]
     },
     {
-      "tipo": "multipla",
-      "pergunta": "What happens to the six G3P formed in three turns?",
-      "fontes": ["os83"],
-      "opcoes": [
-        { "texto": "One leaves the cycle", "certa": true, "porque": "It moves out of the chloroplast and is used to build other molecules." },
-        { "texto": "Five regenerate RuBP", "certa": true, "porque": "Without them, the cycle would run out of the molecule that grabs CO₂." },
-        { "texto": "All of them turn into glucose", "porque": "If they all left, the cycle would stop for lack of RuBP." }
+      "type": "multiple",
+      "question": "What happens to the six G3P formed in three turns?",
+      "sources": ["os83"],
+      "options": [
+        { "text": "One leaves the cycle", "correct": true, "why": "It moves out of the chloroplast and is used to build other molecules." },
+        { "text": "Five regenerate RuBP", "correct": true, "why": "Without them, the cycle would run out of the molecule that grabs CO₂." },
+        { "text": "All of them turn into glucose", "why": "If they all left, the cycle would stop for lack of RuBP." }
       ]
     }
   ]

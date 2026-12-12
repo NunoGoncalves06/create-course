@@ -1,0 +1,88 @@
+{
+  "id": "25-de-abril",
+  "title": "25 de Abril de 1974",
+  "description": "Como um grupo de capitães derrubou em menos de um dia uma ditadura de 48 anos, e o que Portugal fez com a liberdade.",
+  "language": "pt-PT",
+  "level": "beginner",
+  "icon": "flower-2",
+  "updated": "2026-12-12",
+  "modules": [
+    { "id": "antes", "title": "Antes de abril", "color": "gray", "lessons": ["um-pais-preso-a-guerra", "os-capitaes"] },
+    { "id": "a-revolucao", "title": "A revolução", "color": "red", "lessons": ["o-dia", "da-rua-a-constituicao"] }
+  ],
+  "sources": [
+    {
+      "id": "rtp-cronologia",
+      "title": "25 de Abril: os anos da Revolução dos Cravos",
+      "author": "RTP / Lusa",
+      "type": "verified",
+      "url": "https://www.rtp.pt/noticias/pais/25-de-abril-os-anos-da-revolucao-dos-cravos_n1481491",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "aljube",
+      "title": "O dia 25 de Abril de 1974, hora a hora",
+      "author": "Museu do Aljube",
+      "type": "verified",
+      "url": "https://museudoaljube.pt/?p=8837",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "rtp-pide",
+      "title": "A rendição da PIDE",
+      "author": "RTP",
+      "type": "verified",
+      "url": "https://www.rtp.pt/noticias/estorias/a-rendicao-da-pide_n729866",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "dn-pide",
+      "title": "Revoltosos partiram vidros, a PIDE matou",
+      "author": "Diário de Notícias",
+      "type": "verified",
+      "url": "https://www.dn.pt/sociedade/revoltosos-partiram-vidros-a-pide-matou",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "rtp-cravos",
+      "title": "Os cravos vermelhos, símbolos de Abril",
+      "author": "RTP",
+      "type": "verified",
+      "url": "https://www.rtp.pt/noticias/estorias/os-cravos-vermelhos-simbolos-de-abril_n731000",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "dn-celeste",
+      "title": "Morreu Celeste Caeiro, a mulher que deu o cravo ao 25 de Abril",
+      "author": "Diário de Notícias",
+      "type": "verified",
+      "url": "https://www.dn.pt/sociedade/morreu-celeste-caeiro-a-mulher-que-deu-o-cravo-ao-25-de-abril",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "ine",
+      "title": "Participação nas eleições desde 1975 (dados do INE)",
+      "author": "Executive Digest, com dados do INE",
+      "type": "verified",
+      "url": "https://executivedigest.sapo.pt/?p=754034",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "cne",
+      "title": "Eleição para a Assembleia Constituinte, 1975",
+      "author": "Comissão Nacional de Eleições",
+      "type": "verified",
+      "url": "https://www.cne.pt/content/eleicoes-para-assembleia-constituinte-1975",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "parlamento",
+      "title": "Constituição da República Portuguesa",
+      "author": "Assembleia da República",
+      "type": "verified",
+      "url": "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx",
+      "accessed": "2026-12-12"
+    }
+  ],
+  "searches": ["cravos", "Salgueiro Maia", "rádio", "PIDE", "guerra", "Constituição"]
+}

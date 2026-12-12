@@ -6,7 +6,7 @@ Issues and pull requests are welcome in English or Portuguese.
 
 ## Before you start
 
-- **Bug:** open an [issue](https://github.com/NunoGoncalves06/criar-curso/issues/new/choose) with the steps to reproduce it.
+- **Bug:** open an [issue](https://github.com/NunoGoncalves06/create-course/issues/new/choose) with the steps to reproduce it.
 - **Big change:** open an issue first, so we can agree on the approach before you write code.
 - **Vulnerability:** do not open an issue. Follow the [security policy](SECURITY.md).
 
@@ -15,16 +15,16 @@ Issues and pull requests are welcome in English or Portuguese.
 You need Node.js 22.12 or later and Google Chrome.
 
 ```bash
-git clone https://github.com/NunoGoncalves06/criar-curso.git
-cd criar-curso
+git clone https://github.com/NunoGoncalves06/create-course.git
+cd create-course
 npm ci
-cp -r examples/* template/cursos/
+cp -r examples/* template/courses/
 cd template
 npm ci
 npm run dev
 ```
 
-Git ignores the courses you copy into `template/cursos/`: the template ships empty.
+Git ignores the courses you copy into `template/courses/`: the template ships empty.
 
 ## Check your change
 
@@ -47,10 +47,10 @@ CI runs exactly these commands on every pull request.
 ## Project rules
 
 - **A course is only data.** A new course must never need changes in `template/src/` or `template/schema/`.
-- **Names in the code are Portuguese**, and so are the fields in the course files. Follow the code around you. [references/schema.md](references/schema.md) works as a glossary.
+- **Names and comments in the code are in English**, and so are the fields in the course files. Follow the code around you.
 - **Did you change the schema?** Update [references/schema.md](references/schema.md) and the examples too.
 - **New example course:** follow the [teaching rules](references/pedagogy.md), cite verifiable sources and write in your own words.
-- **Interface:** it must work with a keyboard, in both themes, and have its text in English and Portuguese in `template/src/lib/textos.js`.
+- **Interface:** it must work with a keyboard, in both themes, and have its text in English and Portuguese in `template/src/lib/strings.js`.
 - **New logic** comes with a test.
 
 ## Commits and pull requests

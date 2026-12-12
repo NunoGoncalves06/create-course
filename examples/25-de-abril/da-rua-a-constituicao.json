@@ -1,128 +1,205 @@
 {
   "id": "da-rua-a-constituicao",
-  "titulo": "Da rua à Constituição",
-  "resumo": "Dois anos agitados entre a queda da ditadura e as regras da democracia em que ainda vivemos.",
-  "minutos": 8,
-  "nivel": "Iniciante",
-  "objetivos": [
-    { "texto": "O que mudou logo nas primeiras semanas", "passo": 2 },
-    { "texto": "O que aconteceu às colónias", "passo": 3 },
-    { "texto": "Porque é que foi um período de tensão", "passo": 4 },
-    { "texto": "Como se chegou à Constituição de 1976", "passo": 6 }
+  "title": "Da rua à Constituição",
+  "summary": "Dois anos agitados entre a queda da ditadura e as regras da democracia em que ainda vivemos.",
+  "minutes": 8,
+  "level": "beginner",
+  "objectives": [
+    { "text": "O que mudou logo nas primeiras semanas", "step": 2 },
+    { "text": "O que aconteceu às colónias", "step": 3 },
+    { "text": "Porque é que foi um período de tensão", "step": 4 },
+    { "text": "Como se chegou à Constituição de 1976", "step": 6 }
   ],
-  "indicadores": [
-    { "id": "data", "rotulo": "Data", "icone": "calendar" },
-    { "id": "tensao", "rotulo": "Tensão", "icone": "gauge" },
-    { "id": "conquista", "rotulo": "O que se ganha", "icone": "award" }
+  "indicators": [
+    { "id": "data", "label": "Data", "icon": "calendar" },
+    { "id": "tensao", "label": "Tensão", "icon": "gauge" },
+    { "id": "conquista", "label": "O que se ganha", "icon": "award" }
   ],
-  "legenda": [
-    { "texto": "liberdade recuperada", "icone": "lock-open", "tom": "verde" },
-    { "texto": "conflito", "icone": "flame", "tom": "vermelho" },
-    { "texto": "votos", "icone": "vote", "tom": "azul" }
+  "legend": [
+    { "text": "liberdade recuperada", "icon": "lock-open", "tone": "green" },
+    { "text": "conflito", "icon": "flame", "tone": "red" },
+    { "text": "votos", "icon": "vote", "tone": "blue" }
   ],
-  "cena": {
-    "elementos": {
-      "prisao": { "forma": "edificio", "em": [14, 40], "rotulo": "Caxias e Peniche", "tom": "cinza", "icone": "lock" },
-      "presos": { "forma": "multidao", "em": [40, 34], "rotulo": "presos políticos", "tom": "verde" },
-      "rua": { "forma": "multidao", "em": [26, 92], "rotulo": "1.º de Maio, Lisboa", "tom": "azul", "escala": 1.4 },
-      "africa": { "forma": "globo", "em": [88, 36], "rotulo": "ex-colónias", "tom": "ocre", "escala": 1.2 },
-      "governo": { "forma": "monumento", "em": [58, 72], "rotulo": "governos provisórios", "tom": "laranja" },
-      "urna": { "forma": "bloco", "em": [24, 48], "rotulo": "eleições de 1975", "tom": "azul", "icone": "vote", "escala": 1.2 },
-      "constituinte": { "forma": "monumento", "em": [54, 48], "rotulo": "Assembleia Constituinte", "tom": "azul" },
-      "constituicao": { "forma": "livro", "em": [86, 48], "rotulo": "Constituição", "tom": "verde", "escala": 1.4 }
+  "scene": {
+    "elements": {
+      "prisao": { "shape": "building", "at": [14, 40], "label": "Caxias e Peniche", "tone": "gray", "icon": "lock" },
+      "presos": { "shape": "crowd", "at": [40, 34], "label": "presos políticos", "tone": "green" },
+      "rua": { "shape": "crowd", "at": [26, 92], "label": "1.º de Maio, Lisboa", "tone": "blue", "scale": 1.4 },
+      "africa": { "shape": "globe", "at": [88, 36], "label": "ex-colónias", "tone": "ochre", "scale": 1.2 },
+      "governo": { "shape": "monument", "at": [58, 72], "label": "governos provisórios", "tone": "orange" },
+      "urna": { "shape": "block", "at": [24, 48], "label": "eleições de 1975", "tone": "blue", "icon": "vote", "scale": 1.2 },
+      "constituinte": { "shape": "monument", "at": [54, 48], "label": "Assembleia Constituinte", "tone": "blue" },
+      "constituicao": { "shape": "book", "at": [86, 48], "label": "Constituição", "tone": "green", "scale": 1.4 }
     },
-    "ligacoes": {
-      "l-livres": { "de": "prisao", "para": "presos", "tom": "verde", "fluxo": { "icone": "lock-open", "tom": "verde" } },
-      "l-indep": { "de": "governo", "para": "africa", "tom": "ocre", "rotulo": "independência" },
-      "l-pressao": { "de": "rua", "para": "governo", "tom": "azul", "fluxo": { "icone": "megaphone", "tom": "azul" } },
-      "l-voto": { "de": "urna", "para": "constituinte", "tom": "azul", "fluxo": { "icone": "vote", "tom": "azul" } },
-      "l-escreve": { "de": "constituinte", "para": "constituicao", "tom": "verde", "fluxo": { "icone": "pen-line", "tom": "verde" } }
+    "links": {
+      "l-livres": { "from": "prisao", "to": "presos", "tone": "green", "flow": { "icon": "lock-open", "tone": "green" } },
+      "l-indep": { "from": "governo", "to": "africa", "tone": "ochre", "label": "independência" },
+      "l-pressao": { "from": "rua", "to": "governo", "tone": "blue", "flow": { "icon": "megaphone", "tone": "blue" } },
+      "l-voto": { "from": "urna", "to": "constituinte", "tone": "blue", "flow": { "icon": "vote", "tone": "blue" } },
+      "l-escreve": { "from": "constituinte", "to": "constituicao", "tone": "green", "flow": { "icon": "pen-line", "tone": "green" } }
     }
   },
-  "passos": [
+  "steps": [
     {
-      "curto": "Dia 26", "tipo": "contexto", "titulo": "Abrem-se as portas das prisões",
-      "texto": ["No dia a seguir, a Junta de Salvação Nacional apresenta-se ao país pela televisão. Os presos políticos de **Caxias** e **Peniche** são libertados.", "Dias depois regressam do exílio Mário Soares e Álvaro Cunhal, líderes do PS e do PCP."],
-      "fontes": ["rtp-cronologia"],
-      "cena": { "mostra": ["prisao", "presos", "l-livres"], "altera": { "prisao": { "icone": "lock-open", "etiqueta": { "texto": "portas abertas", "icone": "lock-open", "tom": "verde" } } } },
-      "indicadores": { "data": { "valor": "26 abr 1974" }, "conquista": { "valor": "presos libertados", "tom": "verde" } }
+      "short": "Dia 26",
+      "type": "context",
+      "title": "Abrem-se as portas das prisões",
+      "text": [
+        "No dia a seguir, a Junta de Salvação Nacional apresenta-se ao país pela televisão. Os presos políticos de **Caxias** e **Peniche** são libertados.",
+        "Dias depois regressam do exílio Mário Soares e Álvaro Cunhal, líderes do PS e do PCP."
+      ],
+      "sources": ["rtp-cronologia"],
+      "scene": {
+        "show": ["prisao", "presos", "l-livres"],
+        "update": { "prisao": { "icon": "lock-open", "tag": { "text": "portas abertas", "icon": "lock-open", "tone": "green" } } }
+      },
+      "indicators": { "data": { "value": "26 abr 1974" }, "conquista": { "value": "presos libertados", "tone": "green" } }
     },
     {
-      "curto": "Maio", "tipo": "resultado", "titulo": "Um mês de primeiras vezes",
-      "texto": ["A 1 de maio, cerca de 500 mil pessoas enchem as ruas de Lisboa.", "Seguem-se, no mesmo mês, o primeiro governo provisório e o primeiro **salário mínimo nacional**: 3.300 escudos."],
-      "fontes": ["rtp-cronologia"],
-      "mudancas": [{ "op": "+", "texto": "o 1.º de Maio em liberdade" }, { "op": "+", "texto": "salário mínimo" }],
-      "cena": { "mostra": ["rua"] },
-      "indicadores": { "data": { "valor": "maio de 1974" }, "conquista": { "valor": "salário mínimo", "tom": "verde" } }
+      "short": "Maio",
+      "type": "result",
+      "title": "Um mês de primeiras vezes",
+      "text": [
+        "A 1 de maio, cerca de 500 mil pessoas enchem as ruas de Lisboa.",
+        "Seguem-se, no mesmo mês, o primeiro governo provisório e o primeiro **salário mínimo nacional**: 3.300 escudos."
+      ],
+      "sources": ["rtp-cronologia"],
+      "changes": [{ "op": "+", "text": "o 1.º de Maio em liberdade" }, { "op": "+", "text": "salário mínimo" }],
+      "scene": { "show": ["rua"] },
+      "indicators": { "data": { "value": "maio de 1974" }, "conquista": { "value": "salário mínimo", "tone": "green" } }
     },
     {
-      "curto": "As colónias", "tipo": "ideia", "titulo": "O fim do império",
-      "texto": ["A guerra tinha sido a razão dos capitães. Em julho de 1974, Portugal reconhece o **direito à independência** das colónias africanas.", "Em setembro reconhece a Guiné-Bissau como país independente. Outras independências vêm a seguir."],
-      "fontes": ["rtp-cronologia"],
-      "mudancas": [{ "op": "+", "texto": "governos provisórios" }, { "op": "+", "texto": "caminho para as independências" }, { "op": "-", "texto": "as prisões" }],
-      "cena": { "esconde": ["prisao", "presos", "l-livres"], "mostra": ["governo", "africa", "l-indep"] },
-      "indicadores": { "data": { "valor": "jul a set 1974" }, "conquista": { "valor": "independências", "tom": "verde" } }
+      "short": "As colónias",
+      "type": "idea",
+      "title": "O fim do império",
+      "text": [
+        "A guerra tinha sido a razão dos capitães. Em julho de 1974, Portugal reconhece o **direito à independência** das colónias africanas.",
+        "Em setembro reconhece a Guiné-Bissau como país independente. Outras independências vêm a seguir."
+      ],
+      "sources": ["rtp-cronologia"],
+      "changes": [{ "op": "+", "text": "governos provisórios" }, { "op": "+", "text": "caminho para as independências" }, { "op": "-", "text": "as prisões" }],
+      "scene": { "hide": ["prisao", "presos", "l-livres"], "show": ["governo", "africa", "l-indep"] },
+      "indicators": { "data": { "value": "jul a set 1974" }, "conquista": { "value": "independências", "tone": "green" } }
     },
     {
-      "curto": "Tensão", "tipo": "problema", "titulo": "Que país queremos ser?",
-      "texto": ["Caída a ditadura, não havia acordo sobre o que pôr no lugar. Spínola demite-se em setembro de 1974. Em março de 1975 há uma tentativa de golpe.", "Chama-se **PREC** a este período: Processo Revolucionário em Curso. Só começa a acalmar depois de 25 de novembro de 1975."],
-      "fontes": ["rtp-cronologia"],
-      "mudancas": [{ "op": "~", "texto": "governos sucedem-se" }],
-      "cena": { "mostra": ["l-pressao"], "altera": { "governo": { "tom": "vermelho", "etiqueta": { "texto": "instável", "icone": "flame", "tom": "vermelho" } } } },
-      "indicadores": { "data": { "valor": "1974 a 1975" }, "tensao": { "valor": "alta", "tom": "vermelho" } }
+      "short": "Tensão",
+      "type": "problem",
+      "title": "Que país queremos ser?",
+      "text": [
+        "Caída a ditadura, não havia acordo sobre o que pôr no lugar. Spínola demite-se em setembro de 1974. Em março de 1975 há uma tentativa de golpe.",
+        "Chama-se **PREC** a este período: Processo Revolucionário em Curso. Só começa a acalmar depois de 25 de novembro de 1975."
+      ],
+      "sources": ["rtp-cronologia"],
+      "changes": [{ "op": "~", "text": "governos sucedem-se" }],
+      "scene": { "show": ["l-pressao"], "update": { "governo": { "tone": "red", "tag": { "text": "instável", "icon": "flame", "tone": "red" } } } },
+      "indicators": { "data": { "value": "1974 a 1975" }, "tensao": { "value": "alta", "tone": "red" } }
     },
     {
-      "curto": "O voto", "tipo": "exemplo", "titulo": "Quase toda a gente foi votar",
-      "texto": ["A 25 de abril de 1975, um ano certo depois, elege-se a **Assembleia Constituinte**. A participação foi de **91,7%**.", "Para sentir o número: numa turma de 24 alunos, só 2 teriam faltado. Nenhuma eleição nacional desde então chegou tão alto."],
-      "fontes": ["rtp-cronologia", "ine", "cne"],
-      "mudancas": [{ "op": "+", "texto": "eleições livres" }, { "op": "+", "texto": "a Assembleia Constituinte" }],
-      "cena": { "esconde": ["rua", "governo", "africa", "l-indep", "l-pressao"], "mostra": ["urna", "constituinte", "l-voto"] },
-      "indicadores": { "data": { "valor": "25 abr 1975" }, "conquista": { "valor": "voto livre", "tom": "verde" } },
-      "cartao": { "titulo": "Quem votou em 1975", "icone": "vote", "barras": [
-        { "rotulo": "Votaram", "valor": 91.7, "texto": "91,7%", "tom": "azul" },
-        { "rotulo": "Não votaram", "valor": 8.3, "texto": "8,3%", "tom": "cinza" }
-      ] }
+      "short": "O voto",
+      "type": "example",
+      "title": "Quase toda a gente foi votar",
+      "text": [
+        "A 25 de abril de 1975, um ano certo depois, elege-se a **Assembleia Constituinte**. A participação foi de **91,7%**.",
+        "Para sentir o número: numa turma de 24 alunos, só 2 teriam faltado. Nenhuma eleição nacional desde então chegou tão alto."
+      ],
+      "sources": ["rtp-cronologia", "ine", "cne"],
+      "changes": [{ "op": "+", "text": "eleições livres" }, { "op": "+", "text": "a Assembleia Constituinte" }],
+      "scene": { "hide": ["rua", "governo", "africa", "l-indep", "l-pressao"], "show": ["urna", "constituinte", "l-voto"] },
+      "indicators": { "data": { "value": "25 abr 1975" }, "conquista": { "value": "voto livre", "tone": "green" } },
+      "card": {
+        "title": "Quem votou em 1975",
+        "icon": "vote",
+        "bars": [
+          { "label": "Votaram", "value": 91.7, "text": "91,7%", "tone": "blue" },
+          { "label": "Não votaram", "value": 8.3, "text": "8,3%", "tone": "gray" }
+        ]
+      }
     },
     {
-      "curto": "A lei maior", "tipo": "tecnica", "titulo": "Escrever as regras do jogo",
-      "texto": ["A Assembleia tinha uma tarefa: escrever a **Constituição**, a lei a que todas as outras obedecem.", "Foi aprovada a 2 de abril de 1976 e entrou em vigor a 25 de abril desse ano. A data não é coincidência."],
-      "fontes": ["parlamento"],
-      "mudancas": [{ "op": "+", "texto": "a Constituição de 1976" }],
-      "cena": { "mostra": ["constituicao", "l-escreve"] },
-      "indicadores": { "data": { "valor": "2 abr 1976" }, "tensao": { "valor": "a descer", "tom": "verde" }, "conquista": { "valor": "Constituição", "tom": "verde" } }
+      "short": "A lei maior",
+      "type": "technique",
+      "title": "Escrever as regras do jogo",
+      "text": [
+        "A Assembleia tinha uma tarefa: escrever a **Constituição**, a lei a que todas as outras obedecem.",
+        "Foi aprovada a 2 de abril de 1976 e entrou em vigor a 25 de abril desse ano. A data não é coincidência."
+      ],
+      "sources": ["parlamento"],
+      "changes": [{ "op": "+", "text": "a Constituição de 1976" }],
+      "scene": { "show": ["constituicao", "l-escreve"] },
+      "indicators": {
+        "data": { "value": "2 abr 1976" },
+        "tensao": { "value": "a descer", "tone": "green" },
+        "conquista": { "value": "Constituição", "tone": "green" }
+      }
     },
     {
-      "curto": "Resumo", "tipo": "resumo", "titulo": "Três vezes 25 de Abril",
-      "texto": ["Em 1974 cai a ditadura. Em 1975 vota-se. Em 1976 entra em vigor a Constituição.", "Entre essas datas houve conflito, independências e muita rua. A democracia não veio pronta: foi construída."],
-      "cartao": { "titulo": "A mesma data, três anos", "icone": "calendar", "tabela": [
-        { "rotulo": "1974", "valor": "revolução", "tom": "vermelho" },
-        { "rotulo": "1975", "valor": "eleições", "tom": "azul" },
-        { "rotulo": "1976", "valor": "Constituição", "tom": "verde" }
-      ] }
+      "short": "Resumo",
+      "type": "summary",
+      "title": "Três vezes 25 de Abril",
+      "text": [
+        "Em 1974 cai a ditadura. Em 1975 vota-se. Em 1976 entra em vigor a Constituição.",
+        "Entre essas datas houve conflito, independências e muita rua. A democracia não veio pronta: foi construída."
+      ],
+      "card": {
+        "title": "A mesma data, três anos",
+        "icon": "calendar",
+        "table": [
+          { "label": "1974", "value": "revolução", "tone": "red" },
+          { "label": "1975", "value": "eleições", "tone": "blue" },
+          { "label": "1976", "value": "Constituição", "tone": "green" }
+        ]
+      }
     }
   ],
-  "questionario": [
-    { "tipo": "unica", "pergunta": "Para que servia a Assembleia eleita em 1975?", "fontes": ["parlamento", "cne"], "opcoes": [
-      { "texto": "Para escrever a Constituição", "certa": true, "porque": "Daí o nome Constituinte. O resultado foi aprovado em abril de 1976." },
-      { "texto": "Para escolher o comandante do MFA", "porque": "O MFA era um movimento militar. A Assembleia foi eleita pelos cidadãos." },
-      { "texto": "Para decidir se a ditadura acabava", "porque": "A ditadura tinha caído um ano antes, a 25 de abril de 1974." }
-    ] },
-    { "tipo": "ordenar", "pergunta": "Ordena estes passos para a democracia.", "fontes": ["rtp-cronologia", "parlamento"], "itens": [
-      { "texto": "Libertação dos presos políticos", "porque": "A 26 de abril de 1974, no dia a seguir." },
-      { "texto": "Primeiro salário mínimo nacional", "porque": "Em maio de 1974." },
-      { "texto": "Direito das colónias à independência", "porque": "Reconhecido em julho de 1974." },
-      { "texto": "Eleição da Constituinte", "porque": "A 25 de abril de 1975." },
-      { "texto": "Constituição em vigor", "porque": "A 25 de abril de 1976." }
-    ] },
-    { "tipo": "multipla", "pergunta": "Que sinais mostram que 1974 e 1975 foram anos instáveis?", "fontes": ["rtp-cronologia"], "opcoes": [
-      { "texto": "O presidente Spínola demitiu-se", "certa": true, "porque": "Em setembro de 1974, cinco meses depois da revolução." },
-      { "texto": "Houve uma tentativa de golpe", "certa": true, "porque": "A 11 de março de 1975." },
-      { "texto": "Quase ninguém foi votar", "porque": "Votaram 91,7% dos inscritos, um valor nunca igualado." }
-    ] },
-    { "tipo": "unica", "pergunta": "Alguém diz: «No dia 26 de abril de 1974, Portugal já era uma democracia.» O que respondes?", "fontes": ["rtp-cronologia", "parlamento"], "opcoes": [
-      { "texto": "Certo, porque a ditadura tinha caído", "porque": "A queda da ditadura abriu caminho, mas ainda não havia eleições nem Constituição." },
-      { "texto": "Ainda não: faltavam eleições livres e uma Constituição", "certa": true, "porque": "As primeiras eleições foram em 1975 e a Constituição entrou em vigor em 1976." },
-      { "texto": "Errado, porque a ditadura só caiu em 1976", "porque": "A ditadura caiu a 25 de abril de 1974. Em 1976 entrou em vigor a Constituição." }
-    ] }
+  "quiz": [
+    {
+      "type": "single",
+      "question": "Para que servia a Assembleia eleita em 1975?",
+      "sources": ["parlamento", "cne"],
+      "options": [
+        { "text": "Para escrever a Constituição", "correct": true, "why": "Daí o nome Constituinte. O resultado foi aprovado em abril de 1976." },
+        { "text": "Para escolher o comandante do MFA", "why": "O MFA era um movimento militar. A Assembleia foi eleita pelos cidadãos." },
+        { "text": "Para decidir se a ditadura acabava", "why": "A ditadura tinha caído um ano antes, a 25 de abril de 1974." }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "Ordena estes passos para a democracia.",
+      "sources": ["rtp-cronologia", "parlamento"],
+      "items": [
+        { "text": "Libertação dos presos políticos", "why": "A 26 de abril de 1974, no dia a seguir." },
+        { "text": "Primeiro salário mínimo nacional", "why": "Em maio de 1974." },
+        { "text": "Direito das colónias à independência", "why": "Reconhecido em julho de 1974." },
+        { "text": "Eleição da Constituinte", "why": "A 25 de abril de 1975." },
+        { "text": "Constituição em vigor", "why": "A 25 de abril de 1976." }
+      ]
+    },
+    {
+      "type": "multiple",
+      "question": "Que sinais mostram que 1974 e 1975 foram anos instáveis?",
+      "sources": ["rtp-cronologia"],
+      "options": [
+        { "text": "O presidente Spínola demitiu-se", "correct": true, "why": "Em setembro de 1974, cinco meses depois da revolução." },
+        { "text": "Houve uma tentativa de golpe", "correct": true, "why": "A 11 de março de 1975." },
+        { "text": "Quase ninguém foi votar", "why": "Votaram 91,7% dos inscritos, um valor nunca igualado." }
+      ]
+    },
+    {
+      "type": "single",
+      "question": "Alguém diz: «No dia 26 de abril de 1974, Portugal já era uma democracia.» O que respondes?",
+      "sources": ["rtp-cronologia", "parlamento"],
+      "options": [
+        { "text": "Certo, porque a ditadura tinha caído", "why": "A queda da ditadura abriu caminho, mas ainda não havia eleições nem Constituição." },
+        {
+          "text": "Ainda não: faltavam eleições livres e uma Constituição",
+          "correct": true,
+          "why": "As primeiras eleições foram em 1975 e a Constituição entrou em vigor em 1976."
+        },
+        {
+          "text": "Errado, porque a ditadura só caiu em 1976",
+          "why": "A ditadura caiu a 25 de abril de 1974. Em 1976 entrou em vigor a Constituição."
+        }
+      ]
+    }
   ]
 }

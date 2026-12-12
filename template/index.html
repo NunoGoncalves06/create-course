@@ -8,12 +8,12 @@
     <meta name="theme-color" content="#e8eef6" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
-      // O tema guardado aplica-se antes do primeiro desenho, para a página não piscar.
-      try { document.documentElement.dataset.tema = JSON.parse(localStorage.getItem('sebenta:v1')).tema } catch (e) {}
+      // The saved theme is applied before the first paint, so the page does not flash.
+      try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('sebenta:v2')).theme } catch (e) {}
     </script>
   </head>
   <body>
-    <div id="raiz"></div>
+    <div id="root"></div>
     <noscript>Sebenta needs JavaScript. Turn it on and reload the page.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
