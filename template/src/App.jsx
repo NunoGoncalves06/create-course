@@ -7,7 +7,7 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '@
 import { Toaster } from '@/components/ui/sonner'
 import { obter, quandoNaoGuardar, useEstado, visitar } from '@/lib/estado'
 import { ir, lerRota, ligacao, useHash } from '@/lib/rota'
-import { ContextoTextos, IDIOMAS, TEXTOS, useT } from '@/lib/textos'
+import { ContextoIdiomaCurso, ContextoTextos, IDIOMAS, TEXTOS, useT } from '@/lib/textos'
 import { Atalhos, Guia, Navegacao, Objetivos } from '@/componentes/Guia'
 import { Lateral } from '@/componentes/Lateral'
 import { Linha } from '@/componentes/Linha'
@@ -47,10 +47,10 @@ function Aula({ curso, aulas, aula, passo, comandos }) {
         <header className="px-1.5">
           <p className="text-[14px] text-suave">{modulo.titulo}<span aria-hidden="true" className="px-2">/</span>{t.aulaDe(modulo.aulas.indexOf(aula.id) + 1, modulo.aulas.length)}</p>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <h1 className="text-[30px] leading-[1.15] font-bold">{aula.titulo}</h1>
-            <p className="flex gap-1.5"><span className="selo tom-ocre"><Clock size={14} aria-hidden="true" />{t.min(aula.minutos)}</span><span className="selo tom-verde"><ChartNoAxesColumnIncreasing size={14} aria-hidden="true" />{aula.nivel}</span><span className="selo tom-roxo"><ListOrdered size={14} aria-hidden="true" />{t.passos(n)}</span></p>
+            <h1 lang={curso.idioma} className="text-[30px] leading-[1.15] font-bold">{aula.titulo}</h1>
+            <p className="flex gap-1.5"><span className="selo tom-ocre"><Clock size={14} aria-hidden="true" />{t.min(aula.minutos)}</span><span className="selo tom-verde"><ChartNoAxesColumnIncreasing size={14} aria-hidden="true" />{t.niveis[aula.nivel]}</span><span className="selo tom-roxo"><ListOrdered size={14} aria-hidden="true" />{t.passos(n)}</span></p>
           </div>
-          <p className="mt-1 text-suave truncate" title={aula.resumo}>{aula.resumo}</p>
+          <p lang={curso.idioma} className="mt-1 text-suave truncate" title={aula.resumo}>{aula.resumo}</p>
         </header>
         {quiz && <div className="cartao rolar min-h-0 flex-1 p-7"><Questionario curso={curso} aula={aula} ver={ver} setVer={setVer} /></div>}
         {!quiz && <div className="cartao min-h-0 flex-1 overflow-hidden bg-palco"><Palco aula={aula} passo={passo} comandos={comandos} /></div>}
@@ -62,7 +62,7 @@ function Aula({ curso, aulas, aula, passo, comandos }) {
           <Navegacao anterior={anterior} seguinte={avancar} rotulo={rotulo} fim={quiz && !seguinte} className="mt-3" />
           <Atalhos />
         </section>
-        <Objetivos aula={aula} passo={pos} />
+        <Objetivos curso={curso} aula={aula} passo={pos} />
       </div>
       <p className="sr-only" role="status">{quiz ? t.questionario : `${t.passo(pos + 1, n)}: ${p.titulo}`}</p>
     </>
@@ -132,7 +132,7 @@ export function App() {
         <Topo vista={rota.vista} cursoId={curso.id} abrirMenu={() => setMenu(true)} abrirPesquisa={pronto ? () => setPesquisa(true) : undefined} />
         <div className="grid min-w-0 min-h-0 flex-1 gap-4 p-4 secretaria:grid-cols-[250px_minmax(0,1fr)]">
           <aside className="hidden min-h-0 secretaria:block"><Lateral {...doLado} /></aside>
-          <main id="conteudo" tabIndex={-1} className={`min-w-0 min-h-0 ${rota.vista === 'aula' && aula ? 'grid grid-cols-[minmax(0,1fr)_300px] gap-4' : ''}`}>{conteudo}</main>
+          <main id="conteudo" tabIndex={-1} className={`min-w-0 min-h-0 ${rota.vista === 'aula' && aula ? 'grid grid-cols-[minmax(0,1fr)_300px] gap-4' : ''}`}><ContextoIdiomaCurso value={curso?.idioma}>{conteudo}</ContextoIdiomaCurso></main>
         </div>
       </div>
       <Sheet open={menu} onOpenChange={setMenu}>

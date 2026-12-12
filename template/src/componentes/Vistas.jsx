@@ -52,7 +52,7 @@ export function Cursos() {
             <div className="grid size-24 shrink-0 grid-cols-2 overflow-hidden rounded-md">{[0, 1, 2, 3].map((i) => <Azulejo key={i} id={c.id} />)}</div>
             <div className="min-w-0 flex-1">
               <h2 className="text-[21px] leading-tight font-bold">{c.titulo}</h2><p className="mt-1 max-w-[65ch] leading-[1.5]">{c.descricao}</p>
-              <p className="mt-2 flex flex-wrap gap-2"><span className="selo tom-verde">{c.nivel}</span><span className="selo tom-roxo">{t.aulas(s.total)}</span><span className="selo tom-ocre">{t.min(Object.values(c.resumoAulas).reduce((x, a) => x + a.minutos, 0))}</span></p>
+              <p className="mt-2 flex flex-wrap gap-2"><span className="selo tom-verde">{t.niveis[c.nivel]}</span><span className="selo tom-roxo">{t.aulas(s.total)}</span><span className="selo tom-ocre">{t.min(Object.values(c.resumoAulas).reduce((x, a) => x + a.minutos, 0))}</span></p>
               <div className="mt-3 flex max-w-[420px] items-center gap-3"><Progress value={(s.feitas / s.total) * 100} aria-label={`${t.progresso}: ${c.titulo}`} className="h-2.5" /><span className="text-[14px] tabular-nums">{t.feitasDe(s.feitas, s.total)}</span></div>
             </div>
             <div className="flex shrink-0 flex-col gap-2">
