@@ -1,0 +1,16 @@
+{
+  "name": "criar-curso",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Ferramentas de manutenção do repositório. A skill não precisa disto para funcionar.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "lint": "oxlint --deny-warnings template scripts && markdownlint-cli2",
+    "verificar": "node scripts/verificar.js"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.24.2",
+    "oxlint": "^1.97.0"
+  }
+}
