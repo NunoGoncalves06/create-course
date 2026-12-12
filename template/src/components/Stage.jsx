@@ -10,8 +10,8 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 export function Card({ card: c, className = '', ...p }) {
   const max = c.bars && Math.max(...c.bars.map((b) => b.value), 1)
   return (
-    <figure {...p} className={`rounded-lg border-2 border-[var(--blue-3)] bg-surface p-3 text-[13.5px] ${className}`}>
-      <figcaption className="mb-1.5 flex items-center gap-2 border-b border-line pb-1.5 font-title font-semibold"><Icon name={c.icon} size={16} />{c.title}</figcaption>
+    <figure {...p} className={`rounded-lg border-2 border-[var(--blue-3)] bg-surface p-2.5 text-[12.5px] ${className}`}>
+      <figcaption className="mb-1.5 flex items-center gap-2 border-b border-line pb-1 font-title text-[12.5px] font-semibold"><Icon name={c.icon} size={15} />{c.title}</figcaption>
       {c.lines && <ul className="space-y-0.5">{c.lines.map((l, i) => <li key={i} className={l.tone ? `tone-${l.tone} tone-fill rounded px-1.5 font-semibold` : 'px-1.5'}>{l.text}</li>)}</ul>}
       {c.table && <table className="w-full"><tbody>{c.table.map((l, i) => <tr key={i} className="border-line not-first:border-t"><th scope="row" className="py-1 pr-4 text-left font-normal"><span className="flex items-center gap-2"><Icon name={l.icon} size={14} className="shrink-0" />{l.label}</span></th><td className={`tone-${l.tone} py-1 text-right`}><span className="tone-fill inline-block rounded px-2 font-semibold whitespace-nowrap">{l.value}</span></td></tr>)}</tbody></table>}
       {c.bars && <ul className="grid grid-cols-[auto_1fr_auto] gap-x-2 gap-y-1">{c.bars.map((b, i) => <li key={i} className={`tone-${b.tone ?? 'blue'} col-span-3 grid grid-cols-subgrid items-center`}><span>{b.label}</span><span className="h-3 rounded-sm bg-secondary"><span className="block h-full rounded-sm bg-[var(--t3)]" style={{ width: `${(b.value / max) * 100}%` }} /></span><span className="min-w-8 text-right font-semibold tabular-nums">{b.text ?? b.value}</span></li>)}</ul>}
@@ -36,10 +36,24 @@ function SceneLink({ l, els, k }) {
   if (!t) return null
   const forward = `M${t.x1} ${t.y1}L${t.x2} ${t.y2}`, backward = `M${t.x2} ${t.y2}L${t.x1} ${t.y1}`, dur = Math.max(1.8, Math.hypot(t.x2 - t.x1, t.y2 - t.y1) / 90)
   const arrowhead = (x, y, dx, dy) => { const a = (Math.atan2(dy, dx) * 180) / Math.PI; return <path d="M0 0L-12 -6V6Z" transform={`translate(${x} ${y}) rotate(${a})`} fill="var(--link)" /> }
+  const flowColor = l.tone === 'gray' ? 'var(--blue-3)' : 'var(--t2)'
+  const pulse = (path, delay, r, fill) => (
+    <circle r={r} fill={fill} stroke="var(--outline)" strokeWidth="1.2" opacity={l.fresh ? 0.95 : 0.72}>
+      <animateMotion dur={`${dur}s`} begin={`${delay}s`} repeatCount="indefinite" path={path} />
+    </circle>
+  )
   return (
     <g data-link={l.id} data-new={l.fresh || undefined} className={`pop-in-line tone-${l.tone}`} style={{ '--link': l.tone === 'gray' ? 'var(--soft)' : 'var(--t3)' }}>
-      <path d={forward} stroke="var(--link)" strokeWidth={l.fresh ? 3.4 : 2.4} strokeDasharray={l.dashed ? '7 6' : undefined} fill="none" />
+      <path d={forward} stroke="var(--link)" strokeWidth={l.fresh ? 3.2 : 2.4} strokeDasharray={l.dashed ? '7 6' : undefined} opacity={l.dashed ? 0.45 : 0.35} fill="none" />
+      <path d={forward} className={`flow-current${l.flow?.reverse ? ' flow-reverse' : ''}`} stroke={l.fresh ? flowColor : 'var(--link)'} strokeWidth={l.fresh ? 3 : 2.2} strokeDasharray="6 16" strokeLinecap="round" opacity={l.fresh ? 0.9 : 0.55} fill="none" />
       {arrowhead(t.x2, t.y2, t.x2 - t.x1, t.y2 - t.y1)}{l.both && arrowhead(t.x1, t.y1, t.x1 - t.x2, t.y1 - t.y2)}
+      {!l.flow && (
+        <g data-flow-comm>
+          {pulse(forward, 0, l.fresh ? 4.4 : 3.2, l.fresh ? 'var(--ochre-2)' : flowColor)}
+          {l.fresh && !l.both && pulse(forward, -dur * 0.5, 3.4, flowColor)}
+          {l.both && pulse(backward, -dur * 0.5, l.fresh ? 4.2 : 3.2, flowColor)}
+        </g>
+      )}
       {l.flow && [0, 0.5].map((f) => (
         <g key={f} className={`tone-${l.flow.tone}`} data-flow>
           <animateMotion dur={`${dur}s`} begin={`${-f * dur}s`} repeatCount="indefinite" path={l.flow.reverse ? backward : forward} />
@@ -55,8 +69,8 @@ function SceneLink({ l, els, k }) {
 }
 
 const Tool = ({ icon: I, children, ...p }) => (
-  <button type="button" {...p} className={`flex h-9 items-center justify-center gap-1.5 rounded-md border border-soft bg-surface px-2.5 text-[13.5px] font-semibold hover:bg-accent`}>
-    <I size={16} aria-hidden="true" /><span className="sr-only desktop:not-sr-only">{children}</span>
+  <button type="button" {...p} className="flex h-8 items-center justify-center gap-1 rounded-md border border-soft bg-surface px-2 text-[12.5px] font-semibold hover:bg-accent">
+    <I size={15} aria-hidden="true" /><span className="sr-only desktop:not-sr-only">{children}</span>
   </button>
 )
 
@@ -99,8 +113,8 @@ export function Stage({ lesson, step, commands }) {
   const move = (e) => { const i = drag.current; if (i) setZoom({ ...i.z, x: i.z.x + e.clientX - i.x, y: i.z.y + e.clientY - i.y }) }
   const onUp = () => { drag.current = null; setDragging(false) }
 
-  const indicators = lesson.indicators, top = indicators.length ? 74 : 56
-  const area = size && { x: 22, y: top, w: size.w - 44, h: size.h - top - 52 }
+  const indicators = lesson.indicators, top = indicators.length ? 70 : 52
+  const area = size && { x: 28, y: top + 8, w: size.w - 56, h: size.h - top - 62 }
   const { cam, corner } = area ? arrange(scene.elements, area, card && cardSize) : {}
   const trans = cam && `translate(${cam.x * zoom.k + zoom.x}px, ${cam.y * zoom.k + zoom.y}px) scale(${cam.s * zoom.k})`
   const els = Object.fromEntries(scene.elements.map((e) => [e.id, e]))
@@ -116,7 +130,7 @@ export function Stage({ lesson, step, commands }) {
   )
 
   return (
-    <div ref={boxRef} data-testid="stage" className={`relative h-full min-h-0 overflow-hidden ${dragging ? 'dragging cursor-grabbing' : zoom.k > 1 ? 'cursor-grab' : ''}`} onPointerDown={onDown} onPointerMove={move} onPointerUp={onUp} onPointerCancel={onUp}>
+    <div ref={boxRef} data-testid="stage" data-paused={paused ? 'true' : undefined} className={`relative h-full min-h-0 overflow-hidden ${dragging ? 'dragging cursor-grabbing' : zoom.k > 1 ? 'cursor-grab' : ''}`} onPointerDown={onDown} onPointerMove={move} onPointerUp={onUp} onPointerCancel={onUp}>
       {cam && (
         <svg className="floor absolute inset-0 size-full" aria-hidden="true">
           <defs><pattern id="floor-tiles" width="104" height="60" patternUnits="userSpaceOnUse"><path d="M52 0L104 30L52 60L0 30Z" fill="none" stroke="var(--line)" strokeWidth="1.2" /><path d="M52 22L66 30L52 38L38 30Z" fill="var(--blue-f)" /><path d="M0 -8L14 0L0 8L-14 0ZM104 -8L118 0L104 8L90 0ZM0 52L14 60L0 68L-14 60ZM104 52L118 60L104 68L90 60Z" fill="var(--blue-f)" /></pattern></defs>
@@ -136,16 +150,16 @@ export function Stage({ lesson, step, commands }) {
       </svg>
 
       <div className="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-        {indicators.length > 0 && <dl className="scroll-area pointer-events-auto flex min-w-0 gap-2 pb-1" tabIndex={0}>{indicators.map((i) => {
+        {indicators.length > 0 && <dl className="scroll-area pointer-events-auto flex min-w-0 gap-1.5 pb-1" tabIndex={0}>{indicators.map((i) => {
           const v = scene.indicators[i.id]
-          return <div key={i.id} data-indicator={i.id} className={`shrink-0 rounded-md border border-line bg-surface px-2.5 py-1.5 ${v?.tone ? `tone-${v.tone} border-l-4 border-l-[var(--t3)]` : ''}`}><dt className="flex items-center gap-1.5 text-[12px] text-soft"><Icon name={i.icon} size={13} />{i.label}</dt><dd className={`font-title text-[16px] leading-5 font-semibold ${v?.tone ? 'tone-text' : ''}`}>{v?.value ?? '–'}</dd></div>
+          return <div key={i.id} data-indicator={i.id} className={`shrink-0 rounded-md border border-line bg-surface px-2 py-1 ${v?.tone ? `tone-${v.tone} border-l-4 border-l-[var(--t3)]` : ''}`}><dt className="flex items-center gap-1 text-[11.5px] text-soft"><Icon name={i.icon} size={12} />{i.label}</dt><dd className={`font-title text-[15px] leading-5 font-semibold ${v?.tone ? 'tone-text' : ''}`}>{v?.value ?? '–'}</dd></div>
         })}</dl>}
-        <div className="pointer-events-auto ml-auto flex shrink-0 gap-1.5">{tools}</div>
+        <div className="pointer-events-auto ml-auto flex shrink-0 gap-1">{tools}</div>
       </div>
       <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
-        <ul className="scroll-area pointer-events-auto flex min-w-0 gap-4 text-[13px] text-soft" aria-label={t.legend} tabIndex={0}>{lesson.legend.map((l) => <li key={l.text} className={`tone-${l.tone} flex shrink-0 items-center gap-1.5`}><span className="grid size-5 place-items-center rounded-full border-[1.5px] border-[var(--outline)] bg-[var(--t2)] text-[var(--outline)]">{l.icon && <Icon name={l.icon} size={12} strokeWidth={2.4} />}</span>{l.text}</li>)}</ul>
+        <ul className="scroll-area pointer-events-auto flex min-w-0 flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-soft" aria-label={t.legend} tabIndex={0}>{lesson.legend.map((l) => <li key={l.text} className={`tone-${l.tone} flex shrink-0 items-center gap-1.5`}><span className="grid size-4.5 place-items-center rounded-full border-[1.5px] border-[var(--outline)] bg-[var(--t2)] text-[var(--outline)]">{l.icon && <Icon name={l.icon} size={11} strokeWidth={2.4} />}</span>{l.text}</li>)}</ul>
       </div>
-      {card && <Card ref={cardRef} card={card} data-testid="card" className="absolute max-w-[min(340px,60%)] min-w-[230px] animate-in fade-in duration-300" style={corner ? { left: corner.x, top: corner.y } : { visibility: 'hidden' }} />}
+      {card && <Card ref={cardRef} card={card} data-testid="card" className="absolute max-w-[min(255px,52%)] min-w-[185px] animate-in fade-in duration-300" style={corner ? { left: corner.x, top: corner.y } : { visibility: 'hidden' }} />}
     </div>
   )
 }
