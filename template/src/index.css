@@ -89,12 +89,8 @@
 .glide { transition: transform .65s cubic-bezier(.3, .7, .2, 1); }
 .pop-in { animation: pop-in .5s cubic-bezier(.2, .9, .3, 1.15) backwards; transform-box: fill-box; transform-origin: 50% 90%; }
 .pop-in-line { animation: fade-in-only .5s .25s backwards; }
-.flow-current { animation: flow-current 1.5s linear infinite; }
-.flow-reverse { animation-direction: reverse; }
-[data-paused="true"] .flow-current { animation-play-state: paused !important; }
 @keyframes pop-in { from { opacity: 0; transform: translateY(-14px) scale(.9); } }
 @keyframes fade-in-only { from { opacity: 0; } }
-@keyframes flow-current { to { stroke-dashoffset: -22; } }
 .floor { mask-image: radial-gradient(ellipse 62% 62% at 50% 52%, #000 25%, transparent 100%); }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

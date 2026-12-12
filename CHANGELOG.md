@@ -6,25 +6,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-### Added
-
-- Continuous directional flow animations and communication pulses on diagram links
-- Keyboard shortcuts: Pause/Space, Repeat/R
-- `prefers-reduced-motion` support for animations
-
-### Changed
-
-- Responsive right panel up to 600px (`min(600px, 52%)` / `min(600px, 54%)`)
-- Increased text panel padding (p-5)
-- Lesson title size adjusted for narrower center panel (26px / 28px desktop)
-- Guide typography: title 23px, body 16px, max-width 62ch
-- Objectives (You will learn) in 2-column grid
-- Timeline auto-splits into 2 aligned rows when >6 points
-- Max diagram scale reduced to 0.95
-- Icon threshold increased to 1.7
-- Card layout chooses right or bottom strip for best scale
-- More compact and centered diagram area
-
 ## [0.3.0] - 2026-12-12
 
 Everything is now in English: the name of the skill, the course files and the code.

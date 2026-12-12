@@ -34,7 +34,7 @@ export function sceneAt(lesson, n) {
 }
 
 // On small stages (high k) labels lose their icon so they fit.
-export const showsIcon = (k) => k <= 1.7
+export const showsIcon = (k) => k <= 1.5
 export const textWidth = (t = '', icon) => t.length * 7.6 + (icon ? 42 : 24)
 const labelWidth = (text, icon, k) => textWidth(text, showsIcon(k) && icon) * k
 
@@ -79,7 +79,7 @@ export function camera(elements, area) {
     k = 1
     for (let i = 0; i < 7; i++) {
       b = bounds(elements, k)
-      s = Math.max(0.05, Math.min(area.w / (b.x2 - b.x1), area.h / (b.y2 - b.y1), 0.95))
+      s = Math.max(0.05, Math.min(area.w / (b.x2 - b.x1), area.h / (b.y2 - b.y1), 1.3))
       if (i < 6) k = Math.max(1, target / s)
     }
     const l = labelBoxes(elements, k)
@@ -88,7 +88,7 @@ export function camera(elements, area) {
   return { s, k, x: area.x + (area.w - (b.x2 - b.x1) * s) / 2 - b.x1 * s, y: area.y + (area.h - (b.y2 - b.y1) * s) / 2 - b.y1 * s }
 }
 
-// Looks for a free corner for the card; if there is none, reserves a strip on the right or bottom (whichever gives better scale).
+// Looks for a free corner for the card; if there is none, reserves a strip on the right.
 export function arrange(elements, area, card) {
   const cam = camera(elements, area)
   if (!card) return { cam }
@@ -101,9 +101,7 @@ export function arrange(elements, area, card) {
     return b.x1 * cam.s + cam.x < c.x + card.w + 8 && b.x2 * cam.s + cam.x > c.x - 8 && b.y1 * cam.s + cam.y < c.y + card.h + 8 && b.y2 * cam.s + cam.y > c.y - 8
   }))
   if (free) return { cam, corner: free }
-  const right = { cam: camera(elements, { ...area, w: Math.max(120, area.w - card.w - 18) }), corner: corners[0] }
-  const bottom = { cam: camera(elements, { ...area, h: Math.max(120, area.h - card.h - 18) }), corner: corners[0] }
-  return bottom.cam.s >= right.cam.s ? bottom : right
+  return { cam: camera(elements, { ...area, w: area.w - card.w - 20 }), corner: corners[0] }
 }
 
 // Start and end points of a link, clipped around both elements.
