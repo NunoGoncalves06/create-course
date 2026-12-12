@@ -1,213 +1,210 @@
 {
   "id": "inside-the-leaf",
-  "titulo": "Inside the leaf",
-  "resumo": "From the surface of the leaf to the membranes that capture light, with a stop at the doors that open and close.",
-  "minutos": 7,
-  "nivel": "Iniciante",
-  "objetivos": [
-    { "texto": "What stomata are and when they close", "passo": 3 },
-    { "texto": "Where the chloroplast is", "passo": 4 },
-    { "texto": "Thylakoids and stroma: two places", "passo": 5 },
-    { "texto": "Why leaves are green", "passo": 6 }
+  "title": "Inside the leaf",
+  "summary": "From the surface of the leaf to the membranes that capture light, with a stop at the doors that open and close.",
+  "minutes": 7,
+  "level": "beginner",
+  "objectives": [
+    { "text": "What stomata are and when they close", "step": 3 },
+    { "text": "Where the chloroplast is", "step": 4 },
+    { "text": "Thylakoids and stroma: two places", "step": 5 },
+    { "text": "Why leaves are green", "step": 6 }
   ],
-  "indicadores": [
-    { "id": "where", "rotulo": "We are in the", "icone": "map-pin" },
-    { "id": "stoma", "rotulo": "Stomata", "icone": "door-open" },
-    { "id": "co2", "rotulo": "CO₂ coming in", "icone": "wind" }
+  "indicators": [
+    { "id": "where", "label": "We are in the", "icon": "map-pin" },
+    { "id": "stoma", "label": "Stomata", "icon": "door-open" },
+    { "id": "co2", "label": "CO₂ coming in", "icon": "wind" }
   ],
-  "legenda": [
-    { "texto": "CO₂", "icone": "wind", "tom": "cinza" },
-    { "texto": "water vapour", "icone": "droplet", "tom": "azul" },
-    { "texto": "light", "icone": "sun", "tom": "ocre" }
+  "legend": [
+    { "text": "CO₂", "icon": "wind", "tone": "gray" },
+    { "text": "water vapour", "icon": "droplet", "tone": "blue" },
+    { "text": "light", "icon": "sun", "tone": "ochre" }
   ],
-  "cena": {
-    "elementos": {
-      "leaf": { "forma": "folha", "em": [30, 50], "rotulo": "leaf", "tom": "verde", "escala": 1.6 },
-      "stoma": { "forma": "laje", "em": [30, 88], "rotulo": "stoma", "tom": "verde", "icone": "door-open" },
-      "air": { "forma": "nuvem", "em": [66, 88], "rotulo": "air", "tom": "azul" },
-      "cell": { "forma": "bloco", "em": [57, 42], "rotulo": "mesophyll cell", "tom": "verde", "icone": "box" },
-      "chloroplast": { "forma": "cilindro", "em": [82, 42], "rotulo": "chloroplast", "tom": "verde", "icone": "leaf", "escala": 1.1 },
-      "thylakoids": { "forma": "moeda", "em": [36, 46], "rotulo": "thylakoids", "tom": "verde", "texto": "light", "escala": 1.5 },
-      "stroma": { "forma": "laje", "em": [66, 46], "rotulo": "stroma", "tom": "turquesa", "icone": "waves", "escala": 1.4 },
-      "sun": { "forma": "sol", "em": [10, 30], "rotulo": "white light", "tom": "ocre" },
-      "eye": { "forma": "azulejo", "em": [88, 84], "rotulo": "what we see", "tom": "cinza", "icone": "eye" },
-      "chlorophyll": { "forma": "azulejo", "em": [48, 60], "rotulo": "chlorophyll", "tom": "verde", "icone": "hexagon" }
+  "scene": {
+    "elements": {
+      "leaf": { "shape": "leaf", "at": [30, 50], "label": "leaf", "tone": "green", "scale": 1.6 },
+      "stoma": { "shape": "slab", "at": [30, 88], "label": "stoma", "tone": "green", "icon": "door-open" },
+      "air": { "shape": "cloud", "at": [66, 88], "label": "air", "tone": "blue" },
+      "cell": { "shape": "block", "at": [57, 42], "label": "mesophyll cell", "tone": "green", "icon": "box" },
+      "chloroplast": { "shape": "cylinder", "at": [82, 42], "label": "chloroplast", "tone": "green", "icon": "leaf", "scale": 1.1 },
+      "thylakoids": { "shape": "coin", "at": [36, 46], "label": "thylakoids", "tone": "green", "text": "light", "scale": 1.5 },
+      "stroma": { "shape": "slab", "at": [66, 46], "label": "stroma", "tone": "turquoise", "icon": "waves", "scale": 1.4 },
+      "sun": { "shape": "sun", "at": [10, 30], "label": "white light", "tone": "ochre" },
+      "eye": { "shape": "tile", "at": [88, 84], "label": "what we see", "tone": "gray", "icon": "eye" },
+      "chlorophyll": { "shape": "tile", "at": [48, 60], "label": "chlorophyll", "tone": "green", "icon": "hexagon" }
     },
-    "ligacoes": {
-      "l-in": { "de": "air", "para": "stoma", "fluxo": { "icone": "wind", "tom": "cinza" }, "ambos": true, "rotulo": "gas exchange" },
-      "l-inside": { "de": "leaf", "para": "cell" },
-      "l-chloroplast": { "de": "cell", "para": "chloroplast" },
-      "l-light": { "de": "sun", "para": "chlorophyll", "tom": "ocre", "fluxo": { "icone": "sun", "tom": "ocre" } },
-      "l-green": { "de": "chlorophyll", "para": "eye", "tom": "verde", "rotulo": "green light", "fluxo": { "icone": "sun", "tom": "verde" } }
+    "links": {
+      "l-in": { "from": "air", "to": "stoma", "flow": { "icon": "wind", "tone": "gray" }, "both": true, "label": "gas exchange" },
+      "l-inside": { "from": "leaf", "to": "cell" },
+      "l-chloroplast": { "from": "cell", "to": "chloroplast" },
+      "l-light": { "from": "sun", "to": "chlorophyll", "tone": "ochre", "flow": { "icon": "sun", "tone": "ochre" } },
+      "l-green": { "from": "chlorophyll", "to": "eye", "tone": "green", "label": "green light", "flow": { "icon": "sun", "tone": "green" } }
     }
   },
-  "passos": [
+  "steps": [
     {
-      "curto": "The leaf",
-      "tipo": "contexto",
-      "titulo": "A factory with thin walls",
-      "texto": [
+      "short": "The leaf",
+      "type": "context",
+      "title": "A factory with thin walls",
+      "text": [
         "In plants, photosynthesis happens mostly in the leaves. A leaf has several layers of cells.",
         "The work is done in the middle layer, called the **mesophyll**. But first the CO₂ has to get in."
       ],
-      "fontes": ["os81"],
-      "cena": { "mostra": ["leaf"] },
-      "indicadores": { "where": { "valor": "leaf" } }
+      "sources": ["os81"],
+      "scene": { "show": ["leaf"] },
+      "indicators": { "where": { "value": "leaf" } }
     },
     {
-      "curto": "The stomata",
-      "tipo": "tecnica",
-      "titulo": "Doors on the underside",
-      "texto": [
+      "short": "The stomata",
+      "type": "technique",
+      "title": "Doors on the underside",
+      "text": [
         "CO₂ comes in and oxygen goes out through small openings: the **stomata**. Each one sits between two guard cells, which swell or shrink to open and close it.",
         "They are usually on the underside of the leaf. The top is warmer, and more water would be lost there."
       ],
-      "fontes": ["os81"],
-      "mudancas": [{ "op": "+", "texto": "a stoma, open" }, { "op": "+", "texto": "the air, with CO₂" }],
-      "cena": { "mostra": ["stoma", "air", "l-in"] },
-      "indicadores": { "stoma": { "valor": "open", "tom": "verde" }, "co2": { "valor": "yes", "tom": "verde" } }
+      "sources": ["os81"],
+      "changes": [{ "op": "+", "text": "a stoma, open" }, { "op": "+", "text": "the air, with CO₂" }],
+      "scene": { "show": ["stoma", "air", "l-in"] },
+      "indicators": { "stoma": { "value": "open", "tone": "green" }, "co2": { "value": "yes", "tone": "green" } }
     },
     {
-      "curto": "Hot day",
-      "tipo": "exemplo",
-      "titulo": "August, 38 °C, no rain",
-      "texto": [
+      "short": "Hot day",
+      "type": "example",
+      "title": "August, 38 °C, no rain",
+      "text": [
         "On a hot, dry day the plant risks drying out. It closes its stomata and saves water.",
         "But it is the same door for everything. With it closed, CO₂ stops coming in, the level inside the leaf drops and photosynthesis slows down."
       ],
-      "nota": { "tipo": "ideia", "texto": "The plant lives with this trade-off: open up to get CO₂, or close to keep its water." },
-      "fontes": ["os81"],
-      "mudancas": [{ "op": "~", "texto": "stoma closed" }, { "op": "-", "texto": "CO₂ coming in" }],
-      "cena": {
-        "altera": {
-          "stoma": { "tom": "vermelho", "icone": "door-closed", "etiqueta": { "texto": "closed", "icone": "lock", "tom": "vermelho" } },
-          "l-in": { "fluxo": null, "tracejada": true, "rotulo": null }
+      "note": { "type": "idea", "text": "The plant lives with this trade-off: open up to get CO₂, or close to keep its water." },
+      "sources": ["os81"],
+      "changes": [{ "op": "~", "text": "stoma closed" }, { "op": "-", "text": "CO₂ coming in" }],
+      "scene": {
+        "update": {
+          "stoma": { "tone": "red", "icon": "door-closed", "tag": { "text": "closed", "icon": "lock", "tone": "red" } },
+          "l-in": { "flow": null, "dashed": true, "label": null }
         }
       },
-      "indicadores": { "stoma": { "valor": "closed", "tom": "vermelho" }, "co2": { "valor": "almost none", "tom": "vermelho" } }
+      "indicators": { "stoma": { "value": "closed", "tone": "red" }, "co2": { "value": "almost none", "tone": "red" } }
     },
     {
-      "curto": "Chloroplast",
-      "tipo": "ideia",
-      "titulo": "The workshop inside the cell",
-      "texto": [
+      "short": "Chloroplast",
+      "type": "idea",
+      "title": "The workshop inside the cell",
+      "text": [
         "Mesophyll cells have green compartments called **chloroplasts**. Photosynthesis happens inside them.",
         "Each chloroplast is wrapped in a double membrane."
       ],
-      "nota": { "tipo": "saber", "texto": "Chloroplasts descend from cyanobacteria that, long ago, lived on their own." },
-      "fontes": ["os81"],
-      "mudancas": [{ "op": "~", "texto": "stoma open again" }, { "op": "+", "texto": "a cell and a chloroplast" }],
-      "cena": {
-        "mostra": ["cell", "chloroplast", "l-inside", "l-chloroplast"],
-        "altera": {
-          "stoma": { "tom": "verde", "icone": "door-open", "etiqueta": null },
-          "l-in": { "fluxo": { "icone": "wind", "tom": "cinza" }, "tracejada": false }
-        }
+      "note": { "type": "tip", "text": "Chloroplasts descend from cyanobacteria that, long ago, lived on their own." },
+      "sources": ["os81"],
+      "changes": [{ "op": "~", "text": "stoma open again" }, { "op": "+", "text": "a cell and a chloroplast" }],
+      "scene": {
+        "show": ["cell", "chloroplast", "l-inside", "l-chloroplast"],
+        "update": { "stoma": { "tone": "green", "icon": "door-open", "tag": null }, "l-in": { "flow": { "icon": "wind", "tone": "gray" }, "dashed": false } }
       },
-      "indicadores": { "where": { "valor": "chloroplast" }, "stoma": { "valor": "open", "tom": "verde" }, "co2": { "valor": "yes", "tom": "verde" } }
+      "indicators": { "where": { "value": "chloroplast" }, "stoma": { "value": "open", "tone": "green" }, "co2": { "value": "yes", "tone": "green" } }
     },
     {
-      "curto": "Two places",
-      "tipo": "ideia",
-      "titulo": "Stacks of discs in a liquid",
-      "texto": [
+      "short": "Two places",
+      "type": "idea",
+      "title": "Stacks of discs in a liquid",
+      "text": [
         "Inside the chloroplast there are stacked discs, the **thylakoids**. Chlorophyll sits in their membranes, so that is where light is captured.",
         "Around them there is a liquid, the **stroma**. Keep both names: each stage of photosynthesis has its own place."
       ],
-      "nota": {
-        "tipo": "aviso",
-        "texto": "Stroma and stoma are different things. The **stoma** is the door of the leaf. The **stroma** is the liquid in the chloroplast."
+      "note": {
+        "type": "warning",
+        "text": "Stroma and stoma are different things. The **stoma** is the door of the leaf. The **stroma** is the liquid in the chloroplast."
       },
-      "fontes": ["os81"],
-      "mudancas": [{ "op": "+", "texto": "thylakoids and stroma" }, { "op": "-", "texto": "the view from outside" }],
-      "cena": { "esconde": ["leaf", "stoma", "air", "cell", "chloroplast", "l-in", "l-inside", "l-chloroplast"], "mostra": ["thylakoids", "stroma"] },
-      "indicadores": { "where": { "valor": "thylakoids" } }
+      "sources": ["os81"],
+      "changes": [{ "op": "+", "text": "thylakoids and stroma" }, { "op": "-", "text": "the view from outside" }],
+      "scene": { "hide": ["leaf", "stoma", "air", "cell", "chloroplast", "l-in", "l-inside", "l-chloroplast"], "show": ["thylakoids", "stroma"] },
+      "indicators": { "where": { "value": "thylakoids" } }
     },
     {
-      "curto": "Why green",
-      "tipo": "ideia",
-      "titulo": "Green is the light left over",
-      "texto": [
+      "short": "Why green",
+      "type": "idea",
+      "title": "Green is the light left over",
+      "text": [
         "**Chlorophyll** is a pigment: it absorbs only some colours of light. It takes the violet-blue and the red.",
         "What a pigment does not absorb, it reflects or lets through. A leaf looks green because green is the colour it uses least well."
       ],
-      "nota": {
-        "tipo": "saber",
-        "texto": "There are other pigments, such as carotenoids. They absorb other colours and help the plant get rid of excess energy."
+      "note": {
+        "type": "tip",
+        "text": "There are other pigments, such as carotenoids. They absorb other colours and help the plant get rid of excess energy."
       },
-      "fontes": ["os82"],
-      "mudancas": [{ "op": "+", "texto": "chlorophyll in the light" }],
-      "cena": { "esconde": ["thylakoids", "stroma"], "mostra": ["sun", "chlorophyll", "eye", "l-light", "l-green"] },
-      "cartao": {
-        "titulo": "Chlorophyll and colours",
-        "icone": "palette",
-        "tabela": [
-          { "rotulo": "Violet-blue", "valor": "absorbs", "tom": "azul" },
-          { "rotulo": "Red", "valor": "absorbs", "tom": "vermelho" },
-          { "rotulo": "Green", "valor": "hardly", "tom": "verde" }
+      "sources": ["os82"],
+      "changes": [{ "op": "+", "text": "chlorophyll in the light" }],
+      "scene": { "hide": ["thylakoids", "stroma"], "show": ["sun", "chlorophyll", "eye", "l-light", "l-green"] },
+      "card": {
+        "title": "Chlorophyll and colours",
+        "icon": "palette",
+        "table": [
+          { "label": "Violet-blue", "value": "absorbs", "tone": "blue" },
+          { "label": "Red", "value": "absorbs", "tone": "red" },
+          { "label": "Green", "value": "hardly", "tone": "green" }
         ]
       }
     },
     {
-      "curto": "Recap",
-      "tipo": "resumo",
-      "titulo": "From the outside in",
-      "texto": [
+      "short": "Recap",
+      "type": "summary",
+      "title": "From the outside in",
+      "text": [
         "CO₂ comes in through the **stomata**, reaches the mesophyll cells and moves into the **chloroplasts**.",
         "In there, the **thylakoids** capture the light and the **stroma** surrounds them."
       ],
-      "nota": { "tipo": "seguinte", "texto": "We still have to see what light does when it reaches the thylakoids." },
-      "cena": {
-        "esconde": ["sun", "chlorophyll", "eye", "l-light", "l-green"],
-        "mostra": ["leaf", "stoma", "air", "cell", "chloroplast", "l-in", "l-inside", "l-chloroplast"]
+      "note": { "type": "next", "text": "We still have to see what light does when it reaches the thylakoids." },
+      "scene": {
+        "hide": ["sun", "chlorophyll", "eye", "l-light", "l-green"],
+        "show": ["leaf", "stoma", "air", "cell", "chloroplast", "l-in", "l-inside", "l-chloroplast"]
       },
-      "indicadores": { "where": { "valor": "whole leaf" } }
+      "indicators": { "where": { "value": "whole leaf" } }
     }
   ],
-  "questionario": [
+  "quiz": [
     {
-      "tipo": "ordenar",
-      "pergunta": "Follow a CO₂ molecule, from the air to the place where it will be used.",
-      "fontes": ["os81", "os83"],
-      "itens": [
-        { "texto": "Stoma", "porque": "It is the way into the leaf." },
-        { "texto": "Mesophyll cell", "porque": "Once inside, CO₂ diffuses to the cells of the middle layer." },
-        { "texto": "Chloroplast", "porque": "It is the compartment of the cell where photosynthesis takes place." },
-        { "texto": "Stroma", "porque": "The liquid inside the chloroplast is where the CO₂ is heading." }
+      "type": "order",
+      "question": "Follow a CO₂ molecule, from the air to the place where it will be used.",
+      "sources": ["os81", "os83"],
+      "items": [
+        { "text": "Stoma", "why": "It is the way into the leaf." },
+        { "text": "Mesophyll cell", "why": "Once inside, CO₂ diffuses to the cells of the middle layer." },
+        { "text": "Chloroplast", "why": "It is the compartment of the cell where photosynthesis takes place." },
+        { "text": "Stroma", "why": "The liquid inside the chloroplast is where the CO₂ is heading." }
       ]
     },
     {
-      "tipo": "unica",
-      "pergunta": "Why does photosynthesis slow down on a very hot, dry day?",
-      "fontes": ["os81"],
-      "opcoes": [
-        { "texto": "Because there is less light", "porque": "On a day like that there is usually plenty of light. Something else is missing." },
-        { "texto": "Because chlorophyll stops being green", "porque": "The colour of chlorophyll does not change on a hot day." },
+      "type": "single",
+      "question": "Why does photosynthesis slow down on a very hot, dry day?",
+      "sources": ["os81"],
+      "options": [
+        { "text": "Because there is less light", "why": "On a day like that there is usually plenty of light. Something else is missing." },
+        { "text": "Because chlorophyll stops being green", "why": "The colour of chlorophyll does not change on a hot day." },
         {
-          "texto": "Because the stomata close and less CO₂ comes in",
-          "certa": true,
-          "porque": "Closing saves water, but it cuts the supply of an essential ingredient."
+          "text": "Because the stomata close and less CO₂ comes in",
+          "correct": true,
+          "why": "Closing saves water, but it cuts the supply of an essential ingredient."
         }
       ]
     },
     {
-      "tipo": "unica",
-      "pergunta": "An imaginary pigment absorbs all light except red. What colour do you see?",
-      "fontes": ["os82"],
-      "opcoes": [
-        { "texto": "Red", "certa": true, "porque": "We see the light the pigment does not absorb. If red is left over, that is the colour." },
-        { "texto": "Green", "porque": "This pigment absorbs green, so green never reaches your eyes." },
-        { "texto": "Black", "porque": "It would be black if it absorbed every colour. This one lets red escape." }
+      "type": "single",
+      "question": "An imaginary pigment absorbs all light except red. What colour do you see?",
+      "sources": ["os82"],
+      "options": [
+        { "text": "Red", "correct": true, "why": "We see the light the pigment does not absorb. If red is left over, that is the colour." },
+        { "text": "Green", "why": "This pigment absorbs green, so green never reaches your eyes." },
+        { "text": "Black", "why": "It would be black if it absorbed every colour. This one lets red escape." }
       ]
     },
     {
-      "tipo": "multipla",
-      "pergunta": "Which statements about the inside of the chloroplast are correct?",
-      "fontes": ["os81"],
-      "opcoes": [
-        { "texto": "Chlorophyll is in the thylakoid membrane", "certa": true, "porque": "That is why light is captured there." },
-        { "texto": "The stroma is the opening where air comes in", "porque": "That is the definition of a stoma. The stroma is a liquid." },
-        { "texto": "Thylakoids form stacks", "certa": true, "porque": "They are stacked discs. Each stack is called a granum." }
+      "type": "multiple",
+      "question": "Which statements about the inside of the chloroplast are correct?",
+      "sources": ["os81"],
+      "options": [
+        { "text": "Chlorophyll is in the thylakoid membrane", "correct": true, "why": "That is why light is captured there." },
+        { "text": "The stroma is the opening where air comes in", "why": "That is the definition of a stoma. The stroma is a liquid." },
+        { "text": "Thylakoids form stacks", "correct": true, "why": "They are stacked discs. Each stack is called a granum." }
       ]
     }
   ]

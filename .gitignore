@@ -12,5 +12,5 @@ Thumbs.db
 .env*
 
 # The template ships without courses. You can copy the examples here while testing.
-template/cursos/*
-!template/cursos/.gitkeep
+template/courses/*
+!template/courses/.gitkeep

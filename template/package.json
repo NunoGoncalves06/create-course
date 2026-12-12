@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "validate": "node schema/validar.js",
+    "validate": "node schema/validate.js",
     "test": "vitest run && playwright test",
     "screenshots": "node tests/screenshots.js"
   },

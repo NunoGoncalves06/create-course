@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions and courses to share
-    url: https://github.com/NunoGoncalves06/criar-curso/discussions
+    url: https://github.com/NunoGoncalves06/create-course/discussions
     about: Questions about using the skill, and courses you have made.
   - name: Security vulnerability
-    url: https://github.com/NunoGoncalves06/criar-curso/security/advisories/new
+    url: https://github.com/NunoGoncalves06/create-course/security/advisories/new
     about: Report it in private. Do not open a public issue.

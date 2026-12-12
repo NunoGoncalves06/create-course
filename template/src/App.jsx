@@ -1,149 +1,149 @@
 import { useEffect, useRef, useState } from 'react'
 import { X, Clock, ChartNoAxesColumnIncreasing, ListOrdered } from 'lucide-react'
 import { toast } from 'sonner'
-import { carregar, cursos } from 'virtual:cursos'
+import { loaders, courses } from 'virtual:courses'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { Toaster } from '@/components/ui/sonner'
-import { obter, quandoNaoGuardar, useEstado, visitar } from '@/lib/estado'
-import { ir, lerRota, ligacao, useHash } from '@/lib/rota'
-import { ContextoIdiomaCurso, ContextoTextos, IDIOMAS, TEXTOS, useT } from '@/lib/textos'
-import { Atalhos, Guia, Navegacao, Objetivos } from '@/componentes/Guia'
-import { Lateral } from '@/componentes/Lateral'
-import { Linha } from '@/componentes/Linha'
-import { Palco } from '@/componentes/Palco'
-import { Pesquisa } from '@/componentes/Pesquisa'
-import { GuiaQuestionario, Questionario } from '@/componentes/Questionario'
-import { Separadores, Topo } from '@/componentes/Topo'
-import { Cursos, Fontes, Questionarios } from '@/componentes/Vistas'
+import { getState, onSaveError, useAppState, visit } from '@/lib/state'
+import { go, parseRoute, lessonUrl, useHash } from '@/lib/route'
+import { CourseLanguageContext, StringsContext, LANGUAGES, STRINGS, useT } from '@/lib/strings'
+import { Shortcuts, Guide, Navigation, Objectives } from '@/components/Guide'
+import { Sidebar } from '@/components/Sidebar'
+import { Timeline } from '@/components/Timeline'
+import { Stage } from '@/components/Stage'
+import { SearchDialog } from '@/components/SearchDialog'
+import { QuizGuide, Quiz } from '@/components/Quiz'
+import { Tabs, TopBar } from '@/components/TopBar'
+import { Courses, Sources, Quizzes } from '@/components/Views'
 
-function useCurso(id) {
-  const [dados, setDados] = useState({})
+function useCourse(id) {
+  const [data, setData] = useState({})
   useEffect(() => {
-    if (!carregar[id] || dados[id]) return
-    const por = (v) => setDados((d) => ({ ...d, [id]: v }))
-    carregar[id]().then((m) => por(m.default), () => por('erro'))
-  }, [id, dados])
-  return dados[id]
+    if (!loaders[id] || data[id]) return
+    const put = (v) => setData((d) => ({ ...d, [id]: v }))
+    loaders[id]().then((m) => put(m.default), () => put('error'))
+  }, [id, data])
+  return data[id]
 }
 
-function Aula({ curso, aulas, aula, passo, comandos }) {
-  const t = useT(), n = aula.passos.length, quiz = passo === 'questionario', pos = quiz ? n : passo, p = aula.passos[passo]
-  const [ver, setVer] = useState(null)
-  const ordem = curso.modulos.flatMap((m) => m.aulas), modulo = curso.modulos.find((m) => m.aulas.includes(aula.id)), seguinte = aulas[ordem[ordem.indexOf(aula.id) + 1]]
-  const irPara = (i) => ir(ligacao(curso.id, aula.id, i >= n ? 'questionario' : i))
-  const mover = (d) => { const i = pos + d; if (i >= 0 && i <= n) irPara(i) }
-  const avancar = () => {
-    if (!quiz) mover(1)
-    else if (seguinte) ir(ligacao(curso.id, seguinte.id))
-    else { toast.success(t.cursoTerminado); ir('#/cursos') }
+function Lesson({ course, lessons, lesson, step, commands }) {
+  const t = useT(), n = lesson.steps.length, quiz = step === 'quiz', pos = quiz ? n : step, p = lesson.steps[step]
+  const [shown, setShown] = useState(null)
+  const order = course.modules.flatMap((m) => m.lessons), module = course.modules.find((m) => m.lessons.includes(lesson.id)), next = lessons[order[order.indexOf(lesson.id) + 1]]
+  const goTo = (i) => go(lessonUrl(course.id, lesson.id, i >= n ? 'quiz' : i))
+  const move = (d) => { const i = pos + d; if (i >= 0 && i <= n) goTo(i) }
+  const advance = () => {
+    if (!quiz) move(1)
+    else if (next) go(lessonUrl(course.id, next.id))
+    else { toast.success(t.courseFinished); go('#/courses') }
   }
-  comandos.mover = mover
-  const rotulo = quiz ? (seguinte ? [t.aulaSeguinte, seguinte.titulo] : [null, t.terminar]) : [t.seguinte, pos === n - 1 ? t.questionario : aula.passos[pos + 1].curto]
-  const anterior = pos > 0 ? () => mover(-1) : null
+  commands.move = move
+  const label = quiz ? (next ? [t.nextLesson, next.title] : [null, t.finishCourse]) : [t.next, pos === n - 1 ? t.quiz : lesson.steps[pos + 1].short]
+  const previous = pos > 0 ? () => move(-1) : null
   return (
     <>
       <div className="flex min-w-0 flex-col gap-3 min-h-0">
         <header className="px-1.5">
-          <p className="text-[14px] text-suave">{modulo.titulo}<span aria-hidden="true" className="px-2">/</span>{t.aulaDe(modulo.aulas.indexOf(aula.id) + 1, modulo.aulas.length)}</p>
+          <p className="text-[14px] text-soft">{module.title}<span aria-hidden="true" className="px-2">/</span>{t.lessonOf(module.lessons.indexOf(lesson.id) + 1, module.lessons.length)}</p>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <h1 lang={curso.idioma} className="text-[30px] leading-[1.15] font-bold">{aula.titulo}</h1>
-            <p className="flex gap-1.5"><span className="selo tom-ocre"><Clock size={14} aria-hidden="true" />{t.min(aula.minutos)}</span><span className="selo tom-verde"><ChartNoAxesColumnIncreasing size={14} aria-hidden="true" />{t.niveis[aula.nivel]}</span><span className="selo tom-roxo"><ListOrdered size={14} aria-hidden="true" />{t.passos(n)}</span></p>
+            <h1 lang={course.language} className="text-[30px] leading-[1.15] font-bold">{lesson.title}</h1>
+            <p className="flex gap-1.5"><span className="badge tone-ochre"><Clock size={14} aria-hidden="true" />{t.min(lesson.minutes)}</span><span className="badge tone-green"><ChartNoAxesColumnIncreasing size={14} aria-hidden="true" />{t.levels[lesson.level]}</span><span className="badge tone-purple"><ListOrdered size={14} aria-hidden="true" />{t.steps(n)}</span></p>
           </div>
-          <p lang={curso.idioma} className="mt-1 text-suave truncate" title={aula.resumo}>{aula.resumo}</p>
+          <p lang={course.language} className="mt-1 text-soft truncate" title={lesson.summary}>{lesson.summary}</p>
         </header>
-        {quiz && <div className="cartao rolar min-h-0 flex-1 p-7"><Questionario curso={curso} aula={aula} ver={ver} setVer={setVer} /></div>}
-        {!quiz && <div className="cartao min-h-0 flex-1 overflow-hidden bg-palco"><Palco aula={aula} passo={passo} comandos={comandos} /></div>}
-        <Linha aula={aula} pos={pos} ir={irPara} />
+        {quiz && <div className="panel scroll-area min-h-0 flex-1 p-7"><Quiz course={course} lesson={lesson} shown={shown} setShown={setShown} /></div>}
+        {!quiz && <div className="panel min-h-0 flex-1 overflow-hidden bg-stage"><Stage lesson={lesson} step={step} commands={commands} /></div>}
+        <Timeline lesson={lesson} pos={pos} go={goTo} />
       </div>
       <div className="flex min-w-0 flex-col gap-3 min-h-0">
-        <section className="cartao flex flex-col p-4 min-h-0 flex-1" aria-label={quiz ? t.questionario : t.passo(pos + 1, n)}>
-          {quiz ? <GuiaQuestionario curso={curso} aula={aula} ver={ver} setVer={setVer} /> : <Guia curso={curso} p={p} n={passo} total={n} />}
-          <Navegacao anterior={anterior} seguinte={avancar} rotulo={rotulo} fim={quiz && !seguinte} className="mt-3" />
-          <Atalhos />
+        <section className="panel flex flex-col p-4 min-h-0 flex-1" aria-label={quiz ? t.quiz : t.step(pos + 1, n)}>
+          {quiz ? <QuizGuide course={course} lesson={lesson} shown={shown} setShown={setShown} /> : <Guide course={course} p={p} n={step} total={n} />}
+          <Navigation previous={previous} next={advance} label={label} isEnd={quiz && !next} className="mt-3" />
+          <Shortcuts />
         </section>
-        <Objetivos curso={curso} aula={aula} passo={pos} />
+        <Objectives course={course} lesson={lesson} step={pos} />
       </div>
-      <p className="sr-only" role="status">{quiz ? t.questionario : `${t.passo(pos + 1, n)}: ${p.titulo}`}</p>
+      <p className="sr-only" role="status">{quiz ? t.quiz : `${t.step(pos + 1, n)}: ${p.title}`}</p>
     </>
   )
 }
 
 export function App() {
-  const e = useEstado(), rota = lerRota(useHash()), t = TEXTOS[e.idioma]
-  const [menu, setMenu] = useState(false), [pesquisa, setPesquisa] = useState(false)
-  const comandos = useRef({ mover: () => {}, palco: null }).current
-  // Sem curso no endereço, ou com um que não existe, volta-se ao último lugar visitado.
-  const curso = cursos.find((c) => c.id === rota.curso) ?? cursos.find((c) => c.id === e.ultimo?.curso) ?? cursos[0]
-  const aulas = useCurso(curso?.id), pronto = aulas && aulas !== 'erro'
-  const ordem = curso?.modulos.flatMap((m) => m.aulas) ?? []
-  const ultimo = e.ultimo?.curso === curso?.id ? e.ultimo : null
-  const pedida = rota.vista === 'aula' && rota.curso === curso?.id && ordem.includes(rota.aula)
-  const aulaId = pedida ? rota.aula : ordem.includes(ultimo?.aula) ? ultimo.aula : ordem[0]
-  const aula = pronto ? aulas[aulaId] : null
-  const limitar = (n) => Math.min(Math.max(0, n), aula.passos.length - 1)
-  const passo = !aula ? 0 : pedida ? (rota.passo === 'questionario' ? rota.passo : limitar(rota.passo)) : ultimo?.aula === aulaId ? limitar(ultimo.passo) : 0
+  const e = useAppState(), route = parseRoute(useHash()), t = STRINGS[e.language]
+  const [menu, setMenu] = useState(false), [searchOpen, setSearchOpen] = useState(false)
+  const commands = useRef({ move: () => {}, stage: null }).current
+  // With no course in the address, or one that does not exist, go back to the last place visited.
+  const course = courses.find((c) => c.id === route.course) ?? courses.find((c) => c.id === e.last?.course) ?? courses[0]
+  const lessons = useCourse(course?.id), ready = lessons && lessons !== 'error'
+  const order = course?.modules.flatMap((m) => m.lessons) ?? []
+  const last = e.last?.course === course?.id ? e.last : null
+  const isRequested = route.view === 'lesson' && route.course === course?.id && order.includes(route.lesson)
+  const lessonId = isRequested ? route.lesson : order.includes(last?.lesson) ? last.lesson : order[0]
+  const lesson = ready ? lessons[lessonId] : null
+  const clamp = (n) => Math.min(Math.max(0, n), lesson.steps.length - 1)
+  const step = !lesson ? 0 : isRequested ? (route.step === 'quiz' ? route.step : clamp(route.step)) : last?.lesson === lessonId ? clamp(last.step) : 0
 
-  useEffect(() => quandoNaoGuardar(() => toast.error(TEXTOS[obter().idioma].naoGuarda, { id: 'guardar' })), [])
+  useEffect(() => onSaveError(() => toast.error(STRINGS[getState().language].saveFailed, { id: 'save' })), [])
   useEffect(() => {
-    document.documentElement.dataset.tema = e.tema
-    document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--fundo').trim()
-  }, [e.tema])
-  useEffect(() => { document.documentElement.lang = IDIOMAS.find((i) => i.id === e.idioma).lang }, [e.idioma])
+    document.documentElement.dataset.theme = e.theme
+    document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--ground').trim()
+  }, [e.theme])
+  useEffect(() => { document.documentElement.lang = LANGUAGES.find((i) => i.id === e.language).lang }, [e.language])
   useEffect(() => {
-    if (!aula || rota.vista !== 'aula') return
-    if (!pedida) location.replace(ligacao(curso.id, aulaId, passo))
-    else if (passo !== 'questionario') visitar(curso.id, aulaId, passo, passo === aula.passos.length - 1)
-  }, [aula, rota.vista, pedida, passo, aulaId, curso])
-  const nomeVista = { cursos: t.cursos, questionarios: t.questionarios, fontes: t.fontes }[rota.vista]
-  useEffect(() => { document.title = [nomeVista ?? aula?.titulo, 'Sebenta'].filter(Boolean).join(' | ') }, [nomeVista, aula])
+    if (!lesson || route.view !== 'lesson') return
+    if (!isRequested) location.replace(lessonUrl(course.id, lessonId, step))
+    else if (step !== 'quiz') visit(course.id, lessonId, step, step === lesson.steps.length - 1)
+  }, [lesson, route.view, isRequested, step, lessonId, course])
+  const viewName = { courses: t.courses, quizzes: t.quizzes, sources: t.sources }[route.view]
+  useEffect(() => { document.title = [viewName ?? lesson?.title, 'Sebenta'].filter(Boolean).join(' | ') }, [viewName, lesson])
 
-  const tecla = useRef(null)
-  tecla.current = (ev) => {
+  const keyHandler = useRef(null)
+  keyHandler.current = (ev) => {
     if (ev.defaultPrevented || ev.altKey) return
-    const alvo = ev.target, escreve = alvo.matches?.('input:not([type=checkbox]),textarea,select')
-    const sobreposto = document.querySelector('[role=dialog][data-state=open],[role=menu][data-state=open]'), ctrl = ev.ctrlKey || ev.metaKey
-    if ((ctrl && ev.key.toLowerCase() === 'k') || (ev.key === '/' && !escreve && !sobreposto)) {
+    const target = ev.target, typing = target.matches?.('input:not([type=checkbox]),textarea,select')
+    const overlayOpen = document.querySelector('[role=dialog][data-state=open],[role=menu][data-state=open]'), ctrl = ev.ctrlKey || ev.metaKey
+    if ((ctrl && ev.key.toLowerCase() === 'k') || (ev.key === '/' && !typing && !overlayOpen)) {
       ev.preventDefault()
-      if (pronto && (pesquisa || !sobreposto)) setPesquisa(!pesquisa)
+      if (ready && (searchOpen || !overlayOpen)) setSearchOpen(!searchOpen)
       return
     }
-    if (ctrl || ev.shiftKey || sobreposto || escreve || rota.vista !== 'aula') return
-    if (ev.key === 'ArrowRight') comandos.mover(1)
-    else if (ev.key === 'ArrowLeft') comandos.mover(-1)
-    else if (ev.key.toLowerCase() === 'r') comandos.palco?.repetir()
-    else if (ev.key === ' ' && comandos.palco && !alvo.closest?.('button,a,summary,[role=checkbox]')) { ev.preventDefault(); comandos.palco.pausar() }
+    if (ctrl || ev.shiftKey || overlayOpen || typing || route.view !== 'lesson') return
+    if (ev.key === 'ArrowRight') commands.move(1)
+    else if (ev.key === 'ArrowLeft') commands.move(-1)
+    else if (ev.key.toLowerCase() === 'r') commands.stage?.replay()
+    else if (ev.key === ' ' && commands.stage && !target.closest?.('button,a,summary,[role=checkbox]')) { ev.preventDefault(); commands.stage.pause() }
   }
-  useEffect(() => { const f = (ev) => tecla.current(ev); addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [])
+  useEffect(() => { const f = (ev) => keyHandler.current(ev); addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [])
 
-  if (!curso) return <p className="p-10 text-center">{t.semCursos}</p>
-  const doLado = { curso, aulaId: rota.vista === 'aula' ? aulaId : null }
-  let conteudo
-  if (rota.vista === 'cursos') conteudo = <Cursos />
-  else if (aulas === 'erro') conteudo = <div role="alert" className="cartao p-8"><p>{t.erroCarregar}</p><Button className="mt-4 h-11" onClick={() => location.reload()}>{t.recarregar}</Button></div>
-  else if (!pronto) conteudo = <p role="status" className="p-8 text-suave">{t.aCarregar}</p>
-  else if (rota.vista === 'questionarios') conteudo = <Questionarios curso={curso} />
-  else if (rota.vista === 'fontes') conteudo = <Fontes curso={curso} aulas={aulas} />
-  else conteudo = <Aula key={curso.id + aulaId} curso={curso} aulas={aulas} aula={aula} passo={passo} comandos={comandos} />
+  if (!course) return <p className="p-10 text-center">{t.noCourses}</p>
+  const sidebarProps = { course, lessonId: route.view === 'lesson' ? lessonId : null }
+  let content
+  if (route.view === 'courses') content = <Courses />
+  else if (lessons === 'error') content = <div role="alert" className="panel p-8"><p>{t.loadError}</p><Button className="mt-4 h-11" onClick={() => location.reload()}>{t.reload}</Button></div>
+  else if (!ready) content = <p role="status" className="p-8 text-soft">{t.loading}</p>
+  else if (route.view === 'quizzes') content = <Quizzes course={course} />
+  else if (route.view === 'sources') content = <Sources course={course} lessons={lessons} />
+  else content = <Lesson key={course.id + lessonId} course={course} lessons={lessons} lesson={lesson} step={step} commands={commands} />
   return (
-    <ContextoTextos.Provider value={t}>
+    <StringsContext.Provider value={t}>
       <div className="flex h-dvh min-h-[600px] min-w-[960px] flex-col overflow-hidden">
-        <a href="#conteudo" onClick={(ev) => { ev.preventDefault(); document.getElementById('conteudo').focus() }} className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-ativo focus:px-4 focus:py-2 focus:text-ativo-tinta">{t.saltar}</a>
-        <Topo vista={rota.vista} cursoId={curso.id} abrirMenu={() => setMenu(true)} abrirPesquisa={pronto ? () => setPesquisa(true) : undefined} />
-        <div className="grid min-w-0 min-h-0 flex-1 gap-4 p-4 secretaria:grid-cols-[250px_minmax(0,1fr)]">
-          <aside className="hidden min-h-0 secretaria:block"><Lateral {...doLado} /></aside>
-          <main id="conteudo" tabIndex={-1} className={`min-w-0 min-h-0 ${rota.vista === 'aula' && aula ? 'grid grid-cols-[minmax(0,1fr)_300px] gap-4' : ''}`}><ContextoIdiomaCurso value={curso?.idioma}>{conteudo}</ContextoIdiomaCurso></main>
+        <a href="#content" onClick={(ev) => { ev.preventDefault(); document.getElementById('content').focus() }} className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-active focus:px-4 focus:py-2 focus:text-active-ink">{t.skip}</a>
+        <TopBar view={route.view} courseId={course.id} openMenu={() => setMenu(true)} openSearch={ready ? () => setSearchOpen(true) : undefined} />
+        <div className="grid min-w-0 min-h-0 flex-1 gap-4 p-4 desktop:grid-cols-[250px_minmax(0,1fr)]">
+          <aside className="hidden min-h-0 desktop:block"><Sidebar {...sidebarProps} /></aside>
+          <main id="content" tabIndex={-1} className={`min-w-0 min-h-0 ${route.view === 'lesson' && lesson ? 'grid grid-cols-[minmax(0,1fr)_300px] gap-4' : ''}`}><CourseLanguageContext value={course?.language}>{content}</CourseLanguageContext></main>
         </div>
       </div>
       <Sheet open={menu} onOpenChange={setMenu}>
         <SheetContent side="left" showCloseButton={false} className="w-[340px] gap-3 p-3 sm:max-w-none">
-          <SheetTitle className="sr-only">{t.menu}</SheetTitle><SheetDescription className="sr-only">{curso.titulo}</SheetDescription>
-          <Separadores vista={rota.vista} cursoId={curso.id} aoEscolher={() => setMenu(false)} className="grid grid-cols-2 gap-1 border-b border-linha pb-3" />
-          <div className="min-h-0 flex-1"><Lateral {...doLado} aoEscolher={() => setMenu(false)} fechar={<SheetClose aria-label={t.fecharMenu} className="grid size-11 shrink-0 place-items-center rounded-md border border-linha bg-cartao"><X size={18} aria-hidden="true" /></SheetClose>} /></div>
+          <SheetTitle className="sr-only">{t.menu}</SheetTitle><SheetDescription className="sr-only">{course.title}</SheetDescription>
+          <Tabs view={route.view} courseId={course.id} onPick={() => setMenu(false)} className="grid grid-cols-2 gap-1 border-b border-line pb-3" />
+          <div className="min-h-0 flex-1"><Sidebar {...sidebarProps} onPick={() => setMenu(false)} close={<SheetClose aria-label={t.closeMenu} className="grid size-11 shrink-0 place-items-center rounded-md border border-line bg-surface"><X size={18} aria-hidden="true" /></SheetClose>} /></div>
         </SheetContent>
       </Sheet>
-      {pronto && <Pesquisa aberta={pesquisa} setAberta={setPesquisa} curso={curso} aulas={aulas} />}
-      <Toaster theme={e.tema === 'escuro' ? 'dark' : 'light'} position="top-center" offset={{ top: 76 }} />
-    </ContextoTextos.Provider>
+      {ready && <SearchDialog isOpen={searchOpen} setIsOpen={setSearchOpen} course={course} lessons={lessons} />}
+      <Toaster theme={e.theme === 'dark' ? 'dark' : 'light'} position="top-center" offset={{ top: 76 }} />
+    </StringsContext.Provider>
   )
 }

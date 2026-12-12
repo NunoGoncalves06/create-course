@@ -61,7 +61,7 @@ representative at an online or offline event.
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported to the community leaders responsible for enforcement at
 the private form at
-https://github.com/NunoGoncalves06/criar-curso/security/advisories/new
+https://github.com/NunoGoncalves06/create-course/security/advisories/new
 (start the title with "Code of Conduct").
 All complaints will be reviewed and investigated promptly and fairly.
 

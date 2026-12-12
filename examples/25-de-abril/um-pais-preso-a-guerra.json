@@ -1,113 +1,177 @@
 {
   "id": "um-pais-preso-a-guerra",
-  "titulo": "Um país preso à guerra",
-  "resumo": "Uma ditadura de quase meio século e uma guerra de treze anos que não tinha saída militar.",
-  "minutos": 6,
-  "nivel": "Iniciante",
-  "objetivos": [
-    { "texto": "Quem governava e há quanto tempo", "passo": 1 },
-    { "texto": "O papel da polícia política", "passo": 2 },
-    { "texto": "Porque é que a guerra pesava tanto", "passo": 3 },
-    { "texto": "O livro que abalou o regime", "passo": 5 }
+  "title": "Um país preso à guerra",
+  "summary": "Uma ditadura de quase meio século e uma guerra de treze anos que não tinha saída militar.",
+  "minutes": 6,
+  "level": "beginner",
+  "objectives": [
+    { "text": "Quem governava e há quanto tempo", "step": 1 },
+    { "text": "O papel da polícia política", "step": 2 },
+    { "text": "Porque é que a guerra pesava tanto", "step": 3 },
+    { "text": "O livro que abalou o regime", "step": 5 }
   ],
-  "indicadores": [
-    { "id": "regime", "rotulo": "Ditadura", "icone": "landmark" },
-    { "id": "guerra", "rotulo": "Guerra", "icone": "swords" },
-    { "id": "opiniao", "rotulo": "Dizer o que se pensa", "icone": "message-circle" }
+  "indicators": [
+    { "id": "regime", "label": "Ditadura", "icon": "landmark" },
+    { "id": "guerra", "label": "Guerra", "icon": "swords" },
+    { "id": "opiniao", "label": "Dizer o que se pensa", "icon": "message-circle" }
   ],
-  "legenda": [
-    { "texto": "poder do regime", "icone": "landmark", "tom": "cinza" },
-    { "texto": "população", "icone": "users", "tom": "azul" },
-    { "texto": "soldados enviados", "icone": "user", "tom": "vermelho" }
+  "legend": [
+    { "text": "poder do regime", "icon": "landmark", "tone": "gray" },
+    { "text": "população", "icon": "users", "tone": "blue" },
+    { "text": "soldados enviados", "icon": "user", "tone": "red" }
   ],
-  "cena": {
-    "elementos": {
-      "regime": { "forma": "monumento", "em": [50, 32], "rotulo": "o regime", "tom": "cinza" },
-      "povo": { "forma": "multidao", "em": [16, 78], "rotulo": "a população", "tom": "azul", "escala": 1.1 },
-      "pide": { "forma": "edificio", "em": [16, 28], "rotulo": "PIDE/DGS", "tom": "vermelho", "icone": "eye", "escala": 0.8 },
-      "africa": { "forma": "globo", "em": [80, 48], "rotulo": "guerra em África", "tom": "ocre", "escala": 1.2 },
-      "navio": { "forma": "barco", "em": [50, 88], "rotulo": "embarque de tropas", "tom": "azul" },
-      "livro": { "forma": "livro", "em": [82, 86], "rotulo": "o livro de Spínola", "tom": "verde", "escala": 1.2 }
+  "scene": {
+    "elements": {
+      "regime": { "shape": "monument", "at": [50, 32], "label": "o regime", "tone": "gray" },
+      "povo": { "shape": "crowd", "at": [16, 78], "label": "a população", "tone": "blue", "scale": 1.1 },
+      "pide": { "shape": "building", "at": [16, 28], "label": "PIDE/DGS", "tone": "red", "icon": "eye", "scale": 0.8 },
+      "africa": { "shape": "globe", "at": [80, 48], "label": "guerra em África", "tone": "ochre", "scale": 1.2 },
+      "navio": { "shape": "boat", "at": [50, 88], "label": "embarque de tropas", "tone": "blue" },
+      "livro": { "shape": "book", "at": [82, 86], "label": "o livro de Spínola", "tone": "green", "scale": 1.2 }
     },
-    "ligacoes": {
-      "l-poder": { "de": "regime", "para": "povo", "tom": "cinza" },
-      "l-vigia": { "de": "pide", "para": "povo", "tom": "vermelho", "rotulo": "vigia e prende", "fluxo": { "icone": "eye", "tom": "vermelho" } },
-      "l-embarca": { "de": "povo", "para": "navio", "tom": "vermelho", "fluxo": { "icone": "user", "tom": "vermelho" } },
-      "l-africa": { "de": "navio", "para": "africa", "tom": "vermelho", "fluxo": { "icone": "user", "tom": "vermelho" } },
-      "l-livro": { "de": "livro", "para": "africa", "tom": "verde", "rotulo": "não há saída militar" }
+    "links": {
+      "l-poder": { "from": "regime", "to": "povo", "tone": "gray" },
+      "l-vigia": { "from": "pide", "to": "povo", "tone": "red", "label": "vigia e prende", "flow": { "icon": "eye", "tone": "red" } },
+      "l-embarca": { "from": "povo", "to": "navio", "tone": "red", "flow": { "icon": "user", "tone": "red" } },
+      "l-africa": { "from": "navio", "to": "africa", "tone": "red", "flow": { "icon": "user", "tone": "red" } },
+      "l-livro": { "from": "livro", "to": "africa", "tone": "green", "label": "não há saída militar" }
     }
   },
-  "passos": [
+  "steps": [
     {
-      "curto": "48 anos", "tipo": "contexto", "titulo": "Uma ditadura de 48 anos",
-      "texto": ["Em 1974, Portugal vivia há 48 anos em ditadura. O regime tinha sido construído por **António de Oliveira Salazar**.", "Quem o chefiava agora era **Marcelo Caetano**. Para a maioria das pessoas, nunca tinha havido outra forma de governar."],
-      "fontes": ["rtp-cronologia"],
-      "cena": { "mostra": ["regime", "povo", "l-poder"] },
-      "indicadores": { "regime": { "valor": "48 anos" } }
+      "short": "48 anos",
+      "type": "context",
+      "title": "Uma ditadura de 48 anos",
+      "text": [
+        "Em 1974, Portugal vivia há 48 anos em ditadura. O regime tinha sido construído por **António de Oliveira Salazar**.",
+        "Quem o chefiava agora era **Marcelo Caetano**. Para a maioria das pessoas, nunca tinha havido outra forma de governar."
+      ],
+      "sources": ["rtp-cronologia"],
+      "scene": { "show": ["regime", "povo", "l-poder"] },
+      "indicators": { "regime": { "value": "48 anos" } }
     },
     {
-      "curto": "A polícia", "tipo": "ideia", "titulo": "Falar tinha um preço",
-      "texto": ["O regime tinha uma polícia política, a **PIDE**, a que entretanto mudara o nome para **DGS**. Havia presos políticos nas cadeias de Caxias e de Peniche.", "Guarda estes dois nomes. Voltam a aparecer logo a seguir à revolução."],
-      "fontes": ["rtp-cronologia", "rtp-pide"],
-      "mudancas": [{ "op": "+", "texto": "a polícia política" }],
-      "cena": { "mostra": ["pide", "l-vigia"] },
-      "indicadores": { "opiniao": { "valor": "arriscado", "tom": "vermelho" } }
+      "short": "A polícia",
+      "type": "idea",
+      "title": "Falar tinha um preço",
+      "text": [
+        "O regime tinha uma polícia política, a **PIDE**, a que entretanto mudara o nome para **DGS**. Havia presos políticos nas cadeias de Caxias e de Peniche.",
+        "Guarda estes dois nomes. Voltam a aparecer logo a seguir à revolução."
+      ],
+      "sources": ["rtp-cronologia", "rtp-pide"],
+      "changes": [{ "op": "+", "text": "a polícia política" }],
+      "scene": { "show": ["pide", "l-vigia"] },
+      "indicators": { "opiniao": { "value": "arriscado", "tone": "red" } }
     },
     {
-      "curto": "A guerra", "tipo": "problema", "titulo": "Treze anos a combater",
-      "texto": ["As colónias em África lutavam pela independência e o regime respondia com guerra. Em 1974, ia em **treze anos** e tinha feito milhares de mortos.", "A guerra consumia gente e não se via como acabava."],
-      "fontes": ["rtp-cronologia"],
-      "mudancas": [{ "op": "+", "texto": "a guerra colonial" }, { "op": "+", "texto": "o embarque de tropas" }],
-      "cena": { "mostra": ["africa", "navio", "l-embarca", "l-africa"] },
-      "indicadores": { "guerra": { "valor": "13 anos", "tom": "vermelho" } }
+      "short": "A guerra",
+      "type": "problem",
+      "title": "Treze anos a combater",
+      "text": [
+        "As colónias em África lutavam pela independência e o regime respondia com guerra. Em 1974, ia em **treze anos** e tinha feito milhares de mortos.",
+        "A guerra consumia gente e não se via como acabava."
+      ],
+      "sources": ["rtp-cronologia"],
+      "changes": [{ "op": "+", "text": "a guerra colonial" }, { "op": "+", "text": "o embarque de tropas" }],
+      "scene": { "show": ["africa", "navio", "l-embarca", "l-africa"] },
+      "indicators": { "guerra": { "value": "13 anos", "tone": "red" } }
     },
     {
-      "curto": "À escala", "tipo": "exemplo", "titulo": "Crescer com a guerra ligada",
-      "texto": ["Imagina alguém com 18 anos em abril de 1974. Tinha 5 quando a guerra começou. Viveu mais de dois terços da vida com ela.", "E os pais dessa pessoa, se tivessem 45 anos, nunca tinham vivido fora da ditadura."],
-      "nota": { "tipo": "ideia", "texto": "Comparar números grandes com uma vida ajuda a perceber porque é que o cansaço era tão fundo." },
-      "fontes": ["rtp-cronologia"],
-      "cena": { "foco": ["povo", "africa"] },
-      "cartao": { "titulo": "Anos, lado a lado", "icone": "chart-bar", "barras": [
-        { "rotulo": "Ditadura", "valor": 48, "tom": "cinza" },
-        { "rotulo": "Uma vida de 18", "valor": 18, "tom": "azul" },
-        { "rotulo": "Guerra", "valor": 13, "tom": "vermelho" }
-      ] }
+      "short": "À escala",
+      "type": "example",
+      "title": "Crescer com a guerra ligada",
+      "text": [
+        "Imagina alguém com 18 anos em abril de 1974. Tinha 5 quando a guerra começou. Viveu mais de dois terços da vida com ela.",
+        "E os pais dessa pessoa, se tivessem 45 anos, nunca tinham vivido fora da ditadura."
+      ],
+      "note": { "type": "idea", "text": "Comparar números grandes com uma vida ajuda a perceber porque é que o cansaço era tão fundo." },
+      "sources": ["rtp-cronologia"],
+      "scene": { "focus": ["povo", "africa"] },
+      "card": {
+        "title": "Anos, lado a lado",
+        "icon": "chart-bar",
+        "bars": [
+          { "label": "Ditadura", "value": 48, "tone": "gray" },
+          { "label": "Uma vida de 18", "value": 18, "tone": "blue" },
+          { "label": "Guerra", "value": 13, "tone": "red" }
+        ]
+      }
     },
     {
-      "curto": "O livro", "tipo": "resultado", "titulo": "Um general diz o impensável",
-      "texto": ["A 22 de fevereiro de 1974, o general **António de Spínola** publica *Portugal e o Futuro*. A tese é explosiva: a guerra não se resolve pelas armas.", "Dito por um general, pesava muito mais. A 14 de março, ele e o general Costa Gomes faltam a uma cerimónia de apoio ao regime e são demitidos."],
-      "fontes": ["rtp-cronologia"],
-      "mudancas": [{ "op": "+", "texto": "Portugal e o Futuro" }, { "op": "~", "texto": "o regime perde apoio militar" }],
-      "cena": { "mostra": ["livro", "l-livro"], "altera": { "regime": { "etiqueta": { "texto": "dividido", "icone": "triangle-alert", "tom": "ocre" } } } },
-      "indicadores": { "regime": { "valor": "dividida", "tom": "ocre" } }
+      "short": "O livro",
+      "type": "result",
+      "title": "Um general diz o impensável",
+      "text": [
+        "A 22 de fevereiro de 1974, o general **António de Spínola** publica *Portugal e o Futuro*. A tese é explosiva: a guerra não se resolve pelas armas.",
+        "Dito por um general, pesava muito mais. A 14 de março, ele e o general Costa Gomes faltam a uma cerimónia de apoio ao regime e são demitidos."
+      ],
+      "sources": ["rtp-cronologia"],
+      "changes": [{ "op": "+", "text": "Portugal e o Futuro" }, { "op": "~", "text": "o regime perde apoio militar" }],
+      "scene": { "show": ["livro", "l-livro"], "update": { "regime": { "tag": { "text": "dividido", "icon": "triangle-alert", "tone": "ochre" } } } },
+      "indicators": { "regime": { "value": "dividida", "tone": "ochre" } }
     },
     {
-      "curto": "Resumo", "tipo": "resumo", "titulo": "Um regime velho e uma guerra sem fim",
-      "texto": ["Uma ditadura longa, uma polícia que calava e uma guerra sem saída militar.", "Quando até um general o diz por escrito, o regime já não controla quem devia defendê-lo."],
-      "nota": { "tipo": "seguinte", "texto": "Na próxima aula, quem passa das palavras aos atos são os capitães." },
-      "cartao": { "titulo": "Três pressões", "icone": "list-checks", "linhas": [
-        { "texto": "48 anos de ditadura", "tom": "cinza" },
-        { "texto": "13 anos de guerra", "tom": "vermelho" },
-        { "texto": "generais contra a guerra", "tom": "verde" }
-      ] }
+      "short": "Resumo",
+      "type": "summary",
+      "title": "Um regime velho e uma guerra sem fim",
+      "text": [
+        "Uma ditadura longa, uma polícia que calava e uma guerra sem saída militar.",
+        "Quando até um general o diz por escrito, o regime já não controla quem devia defendê-lo."
+      ],
+      "note": { "type": "next", "text": "Na próxima aula, quem passa das palavras aos atos são os capitães." },
+      "card": {
+        "title": "Três pressões",
+        "icon": "list-checks",
+        "lines": [
+          { "text": "48 anos de ditadura", "tone": "gray" },
+          { "text": "13 anos de guerra", "tone": "red" },
+          { "text": "generais contra a guerra", "tone": "green" }
+        ]
+      }
     }
   ],
-  "questionario": [
-    { "tipo": "unica", "pergunta": "Porque é que o livro de Spínola abalou tanto o regime?", "fontes": ["rtp-cronologia"], "opcoes": [
-      { "texto": "Porque revelava os planos da revolução", "porque": "O livro é de fevereiro. Os capitães só decidem avançar com o golpe no fim de março." },
-      { "texto": "Porque pedia mais tropas para África", "porque": "Dizia o contrário: a guerra não tinha solução pelas armas." },
-      { "texto": "Porque era um general a dizer que a guerra não se ganhava", "certa": true, "porque": "A crítica vinha de dentro das Forças Armadas, de quem conhecia a guerra por dentro." }
-    ] },
-    { "tipo": "multipla", "pergunta": "Que frases descrevem Portugal no início de 1974?", "fontes": ["rtp-cronologia"], "opcoes": [
-      { "texto": "Havia presos políticos", "certa": true, "porque": "Estavam em cadeias como Caxias e Peniche e só foram libertados depois da revolução." },
-      { "texto": "A guerra colonial já tinha acabado", "porque": "Continuava, e ia no décimo terceiro ano." },
-      { "texto": "Marcelo Caetano chefiava o governo", "certa": true, "porque": "Era ele quem liderava o regime que Salazar tinha construído." }
-    ] },
-    { "tipo": "ordenar", "pergunta": "Ordena do mais antigo para o mais recente.", "fontes": ["rtp-cronologia"], "itens": [
-      { "texto": "Começa a ditadura", "porque": "Em 1974 tinha já 48 anos." },
-      { "texto": "Começa a guerra colonial", "porque": "Treze anos antes de 1974." },
-      { "texto": "Sai o livro Portugal e o Futuro", "porque": "A 22 de fevereiro de 1974." },
-      { "texto": "Spínola e Costa Gomes são demitidos", "porque": "A 14 de março, três semanas depois do livro." }
-    ] }
+  "quiz": [
+    {
+      "type": "single",
+      "question": "Porque é que o livro de Spínola abalou tanto o regime?",
+      "sources": ["rtp-cronologia"],
+      "options": [
+        {
+          "text": "Porque revelava os planos da revolução",
+          "why": "O livro é de fevereiro. Os capitães só decidem avançar com o golpe no fim de março."
+        },
+        { "text": "Porque pedia mais tropas para África", "why": "Dizia o contrário: a guerra não tinha solução pelas armas." },
+        {
+          "text": "Porque era um general a dizer que a guerra não se ganhava",
+          "correct": true,
+          "why": "A crítica vinha de dentro das Forças Armadas, de quem conhecia a guerra por dentro."
+        }
+      ]
+    },
+    {
+      "type": "multiple",
+      "question": "Que frases descrevem Portugal no início de 1974?",
+      "sources": ["rtp-cronologia"],
+      "options": [
+        {
+          "text": "Havia presos políticos",
+          "correct": true,
+          "why": "Estavam em cadeias como Caxias e Peniche e só foram libertados depois da revolução."
+        },
+        { "text": "A guerra colonial já tinha acabado", "why": "Continuava, e ia no décimo terceiro ano." },
+        { "text": "Marcelo Caetano chefiava o governo", "correct": true, "why": "Era ele quem liderava o regime que Salazar tinha construído." }
+      ]
+    },
+    {
+      "type": "order",
+      "question": "Ordena do mais antigo para o mais recente.",
+      "sources": ["rtp-cronologia"],
+      "items": [
+        { "text": "Começa a ditadura", "why": "Em 1974 tinha já 48 anos." },
+        { "text": "Começa a guerra colonial", "why": "Treze anos antes de 1974." },
+        { "text": "Sai o livro Portugal e o Futuro", "why": "A 22 de fevereiro de 1974." },
+        { "text": "Spínola e Costa Gomes são demitidos", "why": "A 14 de março, três semanas depois do livro." }
+      ]
+    }
   ]
 }

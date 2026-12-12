@@ -1,211 +1,208 @@
 {
   "id": "leaf-recipe",
-  "titulo": "The leaf's recipe",
-  "resumo": "What goes into a leaf, what comes out, and why almost all life depends on that trade.",
-  "minutos": 6,
-  "nivel": "Iniciante",
-  "objetivos": [
-    { "texto": "What a plant takes from its surroundings", "passo": 3 },
-    { "texto": "What it makes and what it lets go", "passo": 4 },
-    { "texto": "How to read the chemical equation", "passo": 5 },
-    { "texto": "Who depends on photosynthesis", "passo": 6 }
+  "title": "The leaf's recipe",
+  "summary": "What goes into a leaf, what comes out, and why almost all life depends on that trade.",
+  "minutes": 6,
+  "level": "beginner",
+  "objectives": [
+    { "text": "What a plant takes from its surroundings", "step": 3 },
+    { "text": "What it makes and what it lets go", "step": 4 },
+    { "text": "How to read the chemical equation", "step": 5 },
+    { "text": "Who depends on photosynthesis", "step": 6 }
   ],
-  "indicadores": [
-    { "id": "in", "rotulo": "In", "icone": "log-in" },
-    { "id": "out", "rotulo": "Out", "icone": "log-out" },
-    { "id": "energy", "rotulo": "Energy stored in", "icone": "battery-charging" }
+  "indicators": [
+    { "id": "in", "label": "In", "icon": "log-in" },
+    { "id": "out", "label": "Out", "icon": "log-out" },
+    { "id": "energy", "label": "Energy stored in", "icon": "battery-charging" }
   ],
-  "legenda": [
-    { "texto": "light", "icone": "sun", "tom": "ocre" },
-    { "texto": "water", "icone": "droplet", "tom": "azul" },
-    { "texto": "carbon dioxide", "icone": "wind", "tom": "cinza" },
-    { "texto": "oxygen", "icone": "circle-dot", "tom": "turquesa" },
-    { "texto": "sugar", "icone": "hexagon", "tom": "laranja" }
+  "legend": [
+    { "text": "light", "icon": "sun", "tone": "ochre" },
+    { "text": "water", "icon": "droplet", "tone": "blue" },
+    { "text": "carbon dioxide", "icon": "wind", "tone": "gray" },
+    { "text": "oxygen", "icon": "circle-dot", "tone": "turquoise" },
+    { "text": "sugar", "icon": "hexagon", "tone": "orange" }
   ],
-  "cena": {
-    "elementos": {
-      "plant": { "forma": "planta", "em": [48, 62], "rotulo": "the plant", "tom": "verde", "escala": 1.5 },
-      "sun": { "forma": "sol", "em": [17, 34], "rotulo": "Sun", "tom": "ocre" },
-      "water": { "forma": "gota", "em": [30, 92], "rotulo": "water from the soil", "tom": "azul", "texto": "H₂O" },
-      "co2": { "forma": "esfera", "em": [14, 70], "rotulo": "carbon dioxide", "tom": "cinza", "texto": "CO₂" },
-      "o2": { "forma": "esfera", "em": [82, 32], "rotulo": "oxygen", "tom": "turquesa", "texto": "O₂" },
-      "sugar": { "forma": "azulejo", "em": [82, 78], "rotulo": "sugar", "tom": "laranja", "icone": "hexagon" },
-      "animals": { "forma": "azulejo", "em": [66, 34], "rotulo": "animals and fungi", "tom": "roxo", "icone": "rabbit" }
+  "scene": {
+    "elements": {
+      "plant": { "shape": "plant", "at": [48, 62], "label": "the plant", "tone": "green", "scale": 1.5 },
+      "sun": { "shape": "sun", "at": [17, 34], "label": "Sun", "tone": "ochre" },
+      "water": { "shape": "drop", "at": [30, 92], "label": "water from the soil", "tone": "blue", "text": "H₂O" },
+      "co2": { "shape": "sphere", "at": [14, 70], "label": "carbon dioxide", "tone": "gray", "text": "CO₂" },
+      "o2": { "shape": "sphere", "at": [82, 32], "label": "oxygen", "tone": "turquoise", "text": "O₂" },
+      "sugar": { "shape": "tile", "at": [82, 78], "label": "sugar", "tone": "orange", "icon": "hexagon" },
+      "animals": { "shape": "tile", "at": [66, 34], "label": "animals and fungi", "tone": "purple", "icon": "rabbit" }
     },
-    "ligacoes": {
-      "l-sun": { "de": "sun", "para": "plant", "tom": "ocre", "fluxo": { "icone": "sun", "tom": "ocre" } },
-      "l-water": { "de": "water", "para": "plant", "tom": "azul", "fluxo": { "icone": "droplet", "tom": "azul" } },
-      "l-co2": { "de": "co2", "para": "plant", "fluxo": { "icone": "wind", "tom": "cinza" } },
-      "l-o2": { "de": "plant", "para": "o2", "tom": "turquesa", "fluxo": { "icone": "circle-dot", "tom": "turquesa" } },
-      "l-sugar": { "de": "plant", "para": "sugar", "tom": "laranja", "fluxo": { "icone": "hexagon", "tom": "laranja" } }
+    "links": {
+      "l-sun": { "from": "sun", "to": "plant", "tone": "ochre", "flow": { "icon": "sun", "tone": "ochre" } },
+      "l-water": { "from": "water", "to": "plant", "tone": "blue", "flow": { "icon": "droplet", "tone": "blue" } },
+      "l-co2": { "from": "co2", "to": "plant", "flow": { "icon": "wind", "tone": "gray" } },
+      "l-o2": { "from": "plant", "to": "o2", "tone": "turquoise", "flow": { "icon": "circle-dot", "tone": "turquoise" } },
+      "l-sugar": { "from": "plant", "to": "sugar", "tone": "orange", "flow": { "icon": "hexagon", "tone": "orange" } }
     }
   },
-  "passos": [
+  "steps": [
     {
-      "curto": "No meals",
-      "tipo": "contexto",
-      "titulo": "A plant that never has lunch",
-      "texto": [
+      "short": "No meals",
+      "type": "context",
+      "title": "A plant that never has lunch",
+      "text": [
         "A cabbage grows for weeks without eating anything. It does not hunt, it does not graze, it has no mouth.",
         "Yet it gains leaves, a stem and weight. Where do the energy and the matter come from?"
       ],
-      "fontes": ["os81"],
-      "cena": { "mostra": ["plant"] }
+      "sources": ["os81"],
+      "scene": { "show": ["plant"] }
     },
     {
-      "curto": "Light",
-      "tipo": "ideia",
-      "titulo": "The energy comes from the Sun",
-      "texto": [
+      "short": "Light",
+      "type": "idea",
+      "title": "The energy comes from the Sun",
+      "text": [
         "The plant uses light to make its own food. Living things that do this are called **photoautotrophs**: they feed themselves, with light.",
         "Only plants, algae and one group of bacteria, the cyanobacteria, can do it."
       ],
-      "nota": {
-        "tipo": "saber",
-        "texto": "A lizard in the sun also uses the energy of light, but only to warm up. Photosynthesis does more: it stores that energy in molecules."
+      "note": {
+        "type": "tip",
+        "text": "A lizard in the sun also uses the energy of light, but only to warm up. Photosynthesis does more: it stores that energy in molecules."
       },
-      "fontes": ["os81"],
-      "mudancas": [{ "op": "+", "texto": "the Sun, a source of energy" }],
-      "cena": { "mostra": ["sun", "l-sun"] },
-      "indicadores": { "in": { "valor": "light", "tom": "ocre" } }
+      "sources": ["os81"],
+      "changes": [{ "op": "+", "text": "the Sun, a source of energy" }],
+      "scene": { "show": ["sun", "l-sun"] },
+      "indicators": { "in": { "value": "light", "tone": "ochre" } }
     },
     {
-      "curto": "Ingredients",
-      "tipo": "tecnica",
-      "titulo": "Two simple ingredients",
-      "texto": [
+      "short": "Ingredients",
+      "type": "technique",
+      "title": "Two simple ingredients",
+      "text": [
         "Light is energy, not matter. To build something, the plant needs two more ingredients:",
-        { "lista": ["**water**, with the formula H₂O", "**carbon dioxide** (CO₂), a gas from the air that holds little energy"] }
+        { "list": ["**water**, with the formula H₂O", "**carbon dioxide** (CO₂), a gas from the air that holds little energy"] }
       ],
-      "fontes": ["os81"],
-      "mudancas": [{ "op": "+", "texto": "water" }, { "op": "+", "texto": "carbon dioxide" }],
-      "cena": { "mostra": ["water", "co2", "l-water", "l-co2"] },
-      "indicadores": { "in": { "valor": "light, water, CO₂", "tom": "ocre" } }
+      "sources": ["os81"],
+      "changes": [{ "op": "+", "text": "water" }, { "op": "+", "text": "carbon dioxide" }],
+      "scene": { "show": ["water", "co2", "l-water", "l-co2"] },
+      "indicators": { "in": { "value": "light, water, CO₂", "tone": "ochre" } }
     },
     {
-      "curto": "Products",
-      "tipo": "resultado",
-      "titulo": "Sugar comes out, oxygen is left over",
-      "texto": [
+      "short": "Products",
+      "type": "result",
+      "title": "Sugar comes out, oxygen is left over",
+      "text": [
         "With light, water and CO₂, the plant builds **carbohydrates**: sugars rich in energy.",
         "**Oxygen** is released as a leftover of the process. We cannot live without it. For photosynthesis, it is what remains."
       ],
-      "nota": { "tipo": "ideia", "texto": "The Sun's energy ends up stored in the chemical bonds of the sugar. It is a battery made of atoms." },
-      "fontes": ["os81"],
-      "mudancas": [{ "op": "+", "texto": "sugar" }, { "op": "+", "texto": "oxygen" }],
-      "cena": { "mostra": ["sugar", "o2", "l-sugar", "l-o2"] },
-      "indicadores": { "out": { "valor": "sugar, O₂", "tom": "turquesa" }, "energy": { "valor": "sugar", "tom": "verde" } }
+      "note": { "type": "idea", "text": "The Sun's energy ends up stored in the chemical bonds of the sugar. It is a battery made of atoms." },
+      "sources": ["os81"],
+      "changes": [{ "op": "+", "text": "sugar" }, { "op": "+", "text": "oxygen" }],
+      "scene": { "show": ["sugar", "o2", "l-sugar", "l-o2"] },
+      "indicators": { "out": { "value": "sugar, O₂", "tone": "turquoise" }, "energy": { "value": "sugar", "tone": "green" } }
     },
     {
-      "curto": "The equation",
-      "tipo": "exemplo",
-      "titulo": "Count the atoms in the recipe",
-      "texto": [
+      "short": "The equation",
+      "type": "example",
+      "title": "Count the atoms in the recipe",
+      "text": [
         "The full recipe, for one molecule of glucose, is `6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂`.",
         "Check it yourself: on the left there are 6 carbon atoms, 12 hydrogen and 18 oxygen. On the right there are exactly the same. Nothing appears or vanishes, it only changes place."
       ],
-      "nota": { "tipo": "aviso", "texto": "The equation looks like a single step, but it hides many. The next lessons open that box." },
-      "fontes": ["os81"],
-      "cena": { "foco": ["co2", "water", "sugar", "o2"] },
-      "cartao": {
-        "titulo": "Atoms on each side",
-        "icone": "scale",
-        "tabela": [
-          { "rotulo": "Carbon", "valor": "6 = 6", "tom": "verde" },
-          { "rotulo": "Hydrogen", "valor": "12 = 12", "tom": "verde" },
-          { "rotulo": "Oxygen", "valor": "18 = 18", "tom": "verde" }
+      "note": { "type": "warning", "text": "The equation looks like a single step, but it hides many. The next lessons open that box." },
+      "sources": ["os81"],
+      "scene": { "focus": ["co2", "water", "sugar", "o2"] },
+      "card": {
+        "title": "Atoms on each side",
+        "icon": "scale",
+        "table": [
+          { "label": "Carbon", "value": "6 = 6", "tone": "green" },
+          { "label": "Hydrogen", "value": "12 = 12", "tone": "green" },
+          { "label": "Oxygen", "value": "18 = 18", "tone": "green" }
         ]
       }
     },
     {
-      "curto": "Who depends",
-      "tipo": "ideia",
-      "titulo": "Almost everyone eats light",
-      "texto": [
+      "short": "Who depends",
+      "type": "idea",
+      "title": "Almost everyone eats light",
+      "text": [
         "Animals, fungi and most bacteria do not photosynthesize. They depend on the sugars others have made.",
         "When a predator eats a deer, it gets part of the energy of the plants the deer ate. At the start of that chain there is almost always sunlight."
       ],
-      "nota": {
-        "tipo": "saber",
-        "texto": "There are exceptions: at hot vents on the sea floor, certain bacteria draw energy from inorganic compounds, without light."
+      "note": {
+        "type": "tip",
+        "text": "There are exceptions: at hot vents on the sea floor, certain bacteria draw energy from inorganic compounds, without light."
       },
-      "fontes": ["os81"],
-      "mudancas": [{ "op": "+", "texto": "those that depend on the plant" }, { "op": "-", "texto": "the ingredients, to keep it simple" }],
-      "cena": { "esconde": ["water", "co2", "l-water", "l-co2"], "mostra": ["animals"] }
+      "sources": ["os81"],
+      "changes": [{ "op": "+", "text": "those that depend on the plant" }, { "op": "-", "text": "the ingredients, to keep it simple" }],
+      "scene": { "hide": ["water", "co2", "l-water", "l-co2"], "show": ["animals"] }
     },
     {
-      "curto": "Recap",
-      "tipo": "resumo",
-      "titulo": "The recipe in one sentence",
-      "texto": [
+      "short": "Recap",
+      "type": "summary",
+      "title": "The recipe in one sentence",
+      "text": [
         "Light, water and carbon dioxide go in. Sugar and oxygen come out.",
         "Light gives the energy, water and CO₂ give the atoms, and the sugar keeps it all for later."
       ],
-      "nota": { "tipo": "seguinte", "texto": "In the next lesson we go inside the leaf to find out where this happens." },
-      "cena": { "esconde": ["animals"], "mostra": ["water", "co2", "l-water", "l-co2"] },
-      "cartao": {
-        "titulo": "Who does what",
-        "icone": "list-checks",
-        "tabela": [
-          { "rotulo": "Light", "valor": "energy", "tom": "ocre" },
-          { "rotulo": "Water and CO₂", "valor": "matter", "tom": "azul" },
-          { "rotulo": "Sugar", "valor": "storage", "tom": "laranja" },
-          { "rotulo": "Oxygen", "valor": "leftover", "tom": "turquesa" }
+      "note": { "type": "next", "text": "In the next lesson we go inside the leaf to find out where this happens." },
+      "scene": { "hide": ["animals"], "show": ["water", "co2", "l-water", "l-co2"] },
+      "card": {
+        "title": "Who does what",
+        "icon": "list-checks",
+        "table": [
+          { "label": "Light", "value": "energy", "tone": "ochre" },
+          { "label": "Water and CO₂", "value": "matter", "tone": "blue" },
+          { "label": "Sugar", "value": "storage", "tone": "orange" },
+          { "label": "Oxygen", "value": "leftover", "tone": "turquoise" }
         ]
       }
     }
   ],
-  "questionario": [
+  "quiz": [
     {
-      "tipo": "unica",
-      "pergunta": "A plant spends a week in the dark, with all the water and air it wants. What does it lack to make sugar?",
-      "fontes": ["os81"],
-      "opcoes": [
+      "type": "single",
+      "question": "A plant spends a week in the dark, with all the water and air it wants. What does it lack to make sugar?",
+      "sources": ["os81"],
+      "options": [
         {
-          "texto": "Matter to build the molecule",
-          "porque": "The matter is there: the atoms come from water and from the CO₂ in the air, and the plant has both."
+          "text": "Matter to build the molecule",
+          "why": "The matter is there: the atoms come from water and from the CO₂ in the air, and the plant has both."
         },
-        { "texto": "Energy", "certa": true, "porque": "Light is the source of energy. Without it, the ingredients just sit there." },
-        { "texto": "Oxygen", "porque": "Oxygen is what photosynthesis leaves over, not an ingredient." }
+        { "text": "Energy", "correct": true, "why": "Light is the source of energy. Without it, the ingredients just sit there." },
+        { "text": "Oxygen", "why": "Oxygen is what photosynthesis leaves over, not an ingredient." }
       ]
     },
     {
-      "tipo": "multipla",
-      "pergunta": "Which of these go into photosynthesis?",
-      "fontes": ["os81"],
-      "opcoes": [
-        { "texto": "Carbon dioxide", "certa": true, "porque": "The carbon atoms in the sugar come from CO₂." },
-        { "texto": "Glucose", "porque": "Glucose is made from the products of photosynthesis. It is on the output side." },
-        { "texto": "Water", "certa": true, "porque": "Water is one of the two ingredients that provide matter." },
-        { "texto": "Light", "certa": true, "porque": "Light provides the energy that drives the process." }
+      "type": "multiple",
+      "question": "Which of these go into photosynthesis?",
+      "sources": ["os81"],
+      "options": [
+        { "text": "Carbon dioxide", "correct": true, "why": "The carbon atoms in the sugar come from CO₂." },
+        { "text": "Glucose", "why": "Glucose is made from the products of photosynthesis. It is on the output side." },
+        { "text": "Water", "correct": true, "why": "Water is one of the two ingredients that provide matter." },
+        { "text": "Light", "correct": true, "why": "Light provides the energy that drives the process." }
       ]
     },
     {
-      "tipo": "unica",
-      "pergunta": "A lizard and a cabbage in the sun receive the same light. What is the big difference?",
-      "fontes": ["os81"],
-      "opcoes": [
+      "type": "single",
+      "question": "A lizard and a cabbage in the sun receive the same light. What is the big difference?",
+      "sources": ["os81"],
+      "options": [
         {
-          "texto": "The cabbage stores the energy in molecules, the lizard only warms up",
-          "certa": true,
-          "porque": "Photosynthesis turns light into chemical energy, which stays stored and can be used later."
+          "text": "The cabbage stores the energy in molecules, the lizard only warms up",
+          "correct": true,
+          "why": "Photosynthesis turns light into chemical energy, which stays stored and can be used later."
         },
-        {
-          "texto": "The lizard receives less energy",
-          "porque": "The question says the light is the same. The difference is what each one does with it."
-        },
-        { "texto": "None, they both photosynthesize", "porque": "Animals do not photosynthesize: they depend on the sugar that others make." }
+        { "text": "The lizard receives less energy", "why": "The question says the light is the same. The difference is what each one does with it." },
+        { "text": "None, they both photosynthesize", "why": "Animals do not photosynthesize: they depend on the sugar that others make." }
       ]
     },
     {
-      "tipo": "ordenar",
-      "pergunta": "Follow the energy, from its origin to the predator.",
-      "fontes": ["os81"],
-      "itens": [
-        { "texto": "Sun", "porque": "This is where the energy starts." },
-        { "texto": "Plant", "porque": "It captures the light and stores the energy in sugar." },
-        { "texto": "Deer", "porque": "It eats the plant and keeps part of that energy." },
-        { "texto": "Predator of the deer", "porque": "It receives a share of the energy that started in the Sun." }
+      "type": "order",
+      "question": "Follow the energy, from its origin to the predator.",
+      "sources": ["os81"],
+      "items": [
+        { "text": "Sun", "why": "This is where the energy starts." },
+        { "text": "Plant", "why": "It captures the light and stores the energy in sugar." },
+        { "text": "Deer", "why": "It eats the plant and keeps part of that energy." },
+        { "text": "Predator of the deer", "why": "It receives a share of the energy that started in the Sun." }
       ]
     }
   ]

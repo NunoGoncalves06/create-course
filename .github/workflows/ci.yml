@@ -53,7 +53,7 @@ jobs:
       - name: Build without courses, as it ships
         run: npm run build
       - name: Add the example courses
-        run: cp -r ../examples/* cursos/
+        run: cp -r ../examples/* courses/
       - run: npm run validate
       - name: Logic and Chrome tests
         run: npm test

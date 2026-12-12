@@ -1,223 +1,223 @@
 {
   "id": "light-reactions",
-  "titulo": "The light reactions",
-  "resumo": "In the thylakoids, light splits water molecules and charges two chemical batteries: ATP and NADPH.",
-  "minutos": 9,
-  "nivel": "Intermédio",
-  "objetivos": [
-    { "texto": "What the light reactions are for", "passo": 1 },
-    { "texto": "Where the oxygen we breathe comes from", "passo": 3 },
-    { "texto": "How light fills a dam with ions", "passo": 5 },
-    { "texto": "What ATP and NADPH are", "passo": 7 }
+  "title": "The light reactions",
+  "summary": "In the thylakoids, light splits water molecules and charges two chemical batteries: ATP and NADPH.",
+  "minutes": 9,
+  "level": "intermediate",
+  "objectives": [
+    { "text": "What the light reactions are for", "step": 1 },
+    { "text": "Where the oxygen we breathe comes from", "step": 3 },
+    { "text": "How light fills a dam with ions", "step": 5 },
+    { "text": "What ATP and NADPH are", "step": 7 }
   ],
-  "indicadores": [
-    { "id": "electrons", "rotulo": "Electrons", "icone": "zap" },
-    { "id": "h", "rotulo": "H⁺ inside", "icone": "gauge" },
-    { "id": "product", "rotulo": "Produced", "icone": "package" }
+  "indicators": [
+    { "id": "electrons", "label": "Electrons", "icon": "zap" },
+    { "id": "h", "label": "H⁺ inside", "icon": "gauge" },
+    { "id": "product", "label": "Produced", "icon": "package" }
   ],
-  "legenda": [
-    { "texto": "light", "icone": "sun", "tom": "ocre" },
-    { "texto": "electron", "icone": "zap", "tom": "roxo" },
-    { "texto": "hydrogen ion", "icone": "plus", "tom": "rosa" },
-    { "texto": "water", "icone": "droplet", "tom": "azul" }
+  "legend": [
+    { "text": "light", "icon": "sun", "tone": "ochre" },
+    { "text": "electron", "icon": "zap", "tone": "purple" },
+    { "text": "hydrogen ion", "icon": "plus", "tone": "pink" },
+    { "text": "water", "icon": "droplet", "tone": "blue" }
   ],
-  "cena": {
-    "elementos": {
-      "sun": { "forma": "sol", "em": [12, 30], "rotulo": "light", "tom": "ocre" },
-      "ps2": { "forma": "azulejo", "em": [30, 58], "rotulo": "photosystem II", "tom": "verde", "texto": "PSII" },
-      "water": { "forma": "gota", "em": [13, 88], "rotulo": "water", "tom": "azul", "texto": "H₂O" },
-      "o2": { "forma": "esfera", "em": [37, 95], "rotulo": "oxygen", "tom": "turquesa", "texto": "O₂" },
-      "chain": { "forma": "laje", "em": [51, 52], "rotulo": "transport chain", "tom": "roxo", "icone": "route" },
-      "ps1": { "forma": "azulejo", "em": [70, 42], "rotulo": "photosystem I", "tom": "verde", "texto": "PSI" },
-      "nadph": { "forma": "moeda", "em": [91, 30], "rotulo": "NADPH", "tom": "laranja", "texto": "e⁻" },
-      "lumen": { "forma": "cilindro", "em": [59, 90], "rotulo": "inside the thylakoid", "tom": "rosa", "icone": "gauge" },
-      "synthase": { "forma": "azulejo", "em": [79, 80], "rotulo": "ATP synthase", "tom": "ocre", "icone": "fan" },
-      "atp": { "forma": "moeda", "em": [94, 64], "rotulo": "ATP", "tom": "ocre", "texto": "P" }
+  "scene": {
+    "elements": {
+      "sun": { "shape": "sun", "at": [12, 30], "label": "light", "tone": "ochre" },
+      "ps2": { "shape": "tile", "at": [30, 58], "label": "photosystem II", "tone": "green", "text": "PSII" },
+      "water": { "shape": "drop", "at": [13, 88], "label": "water", "tone": "blue", "text": "H₂O" },
+      "o2": { "shape": "sphere", "at": [37, 95], "label": "oxygen", "tone": "turquoise", "text": "O₂" },
+      "chain": { "shape": "slab", "at": [51, 52], "label": "transport chain", "tone": "purple", "icon": "route" },
+      "ps1": { "shape": "tile", "at": [70, 42], "label": "photosystem I", "tone": "green", "text": "PSI" },
+      "nadph": { "shape": "coin", "at": [91, 30], "label": "NADPH", "tone": "orange", "text": "e⁻" },
+      "lumen": { "shape": "cylinder", "at": [59, 90], "label": "inside the thylakoid", "tone": "pink", "icon": "gauge" },
+      "synthase": { "shape": "tile", "at": [79, 80], "label": "ATP synthase", "tone": "ochre", "icon": "fan" },
+      "atp": { "shape": "coin", "at": [94, 64], "label": "ATP", "tone": "ochre", "text": "P" }
     },
-    "ligacoes": {
-      "l-light2": { "de": "sun", "para": "ps2", "tom": "ocre", "fluxo": { "icone": "sun", "tom": "ocre" } },
-      "l-water": { "de": "water", "para": "ps2", "tom": "azul", "fluxo": { "icone": "droplet", "tom": "azul" } },
-      "l-o2": { "de": "ps2", "para": "o2", "tom": "turquesa" },
-      "l-e1": { "de": "ps2", "para": "chain", "tom": "roxo", "fluxo": { "icone": "zap", "tom": "roxo" } },
-      "l-e2": { "de": "chain", "para": "ps1", "tom": "roxo", "fluxo": { "icone": "zap", "tom": "roxo" } },
-      "l-h": { "de": "chain", "para": "lumen", "tom": "rosa", "fluxo": { "icone": "plus", "tom": "rosa" } },
-      "l-e3": { "de": "ps1", "para": "nadph", "tom": "laranja", "fluxo": { "icone": "zap", "tom": "roxo" } },
-      "l-out": { "de": "lumen", "para": "synthase", "tom": "rosa", "fluxo": { "icone": "plus", "tom": "rosa" } },
-      "l-atp": { "de": "synthase", "para": "atp", "tom": "ocre" }
+    "links": {
+      "l-light2": { "from": "sun", "to": "ps2", "tone": "ochre", "flow": { "icon": "sun", "tone": "ochre" } },
+      "l-water": { "from": "water", "to": "ps2", "tone": "blue", "flow": { "icon": "droplet", "tone": "blue" } },
+      "l-o2": { "from": "ps2", "to": "o2", "tone": "turquoise" },
+      "l-e1": { "from": "ps2", "to": "chain", "tone": "purple", "flow": { "icon": "zap", "tone": "purple" } },
+      "l-e2": { "from": "chain", "to": "ps1", "tone": "purple", "flow": { "icon": "zap", "tone": "purple" } },
+      "l-h": { "from": "chain", "to": "lumen", "tone": "pink", "flow": { "icon": "plus", "tone": "pink" } },
+      "l-e3": { "from": "ps1", "to": "nadph", "tone": "orange", "flow": { "icon": "zap", "tone": "purple" } },
+      "l-out": { "from": "lumen", "to": "synthase", "tone": "pink", "flow": { "icon": "plus", "tone": "pink" } },
+      "l-atp": { "from": "synthase", "to": "atp", "tone": "ochre" }
     }
   },
-  "passos": [
+  "steps": [
     {
-      "curto": "The goal",
-      "tipo": "contexto",
-      "titulo": "Store light before it gets away",
-      "texto": [
+      "short": "The goal",
+      "type": "context",
+      "title": "Store light before it gets away",
+      "text": [
         "You cannot keep light in a jar. The plant has to turn it into chemical energy quickly.",
         "That is the job of the **light-dependent reactions**, in the thylakoid membrane: they charge two molecules, **ATP** and **NADPH**, which the next stage will spend."
       ],
-      "fontes": ["os82"],
-      "cena": { "mostra": ["sun"] },
-      "indicadores": { "product": { "valor": "nothing" } }
+      "sources": ["os82"],
+      "scene": { "show": ["sun"] },
+      "indicators": { "product": { "value": "nothing" } }
     },
     {
-      "curto": "The antenna",
-      "tipo": "tecnica",
-      "titulo": "An antenna made of chlorophyll",
-      "texto": [
+      "short": "The antenna",
+      "type": "technique",
+      "title": "An antenna made of chlorophyll",
+      "text": [
         "Light arrives at **photosystem II**. It is a set of proteins and pigments, with 300 to 400 chlorophyll molecules acting as an antenna.",
         "The energy passes from one to another until it reaches a special pair in the centre. That pair gets so excited that it lets go of an **electron**."
       ],
-      "nota": {
-        "tipo": "saber",
-        "texto": "II comes before I because the numbers follow the order in which they were discovered, not the order in which they work."
+      "note": {
+        "type": "tip",
+        "text": "II comes before I because the numbers follow the order in which they were discovered, not the order in which they work."
       },
-      "fontes": ["os82"],
-      "mudancas": [{ "op": "+", "texto": "photosystem II" }],
-      "cena": { "mostra": ["ps2", "l-light2"] },
-      "indicadores": { "electrons": { "valor": "one breaks free", "tom": "roxo" } }
+      "sources": ["os82"],
+      "changes": [{ "op": "+", "text": "photosystem II" }],
+      "scene": { "show": ["ps2", "l-light2"] },
+      "indicators": { "electrons": { "value": "one breaks free", "tone": "purple" } }
     },
     {
-      "curto": "Splitting water",
-      "tipo": "ideia",
-      "titulo": "The oxygen comes from water",
-      "texto": [
+      "short": "Splitting water",
+      "type": "idea",
+      "title": "The oxygen comes from water",
+      "text": [
         "Photosystem II has lost an electron and has to replace it. It takes one from **water**, which splits.",
         "Each water molecule gives two electrons, two hydrogens and one oxygen atom."
       ],
-      "nota": { "tipo": "ideia", "texto": "The oxygen you breathe comes from the water the plant split, and not from CO₂." },
-      "fontes": ["os82"],
-      "mudancas": [{ "op": "+", "texto": "water being split" }, { "op": "+", "texto": "oxygen released" }],
-      "cena": { "mostra": ["water", "o2", "l-water", "l-o2"] },
-      "indicadores": { "electrons": { "valor": "refilled by water", "tom": "azul" } }
+      "note": { "type": "idea", "text": "The oxygen you breathe comes from the water the plant split, and not from CO₂." },
+      "sources": ["os82"],
+      "changes": [{ "op": "+", "text": "water being split" }, { "op": "+", "text": "oxygen released" }],
+      "scene": { "show": ["water", "o2", "l-water", "l-o2"] },
+      "indicators": { "electrons": { "value": "refilled by water", "tone": "blue" } }
     },
     {
-      "curto": "Do the maths",
-      "tipo": "exemplo",
-      "titulo": "How many waters for one O₂?",
-      "texto": [
+      "short": "Do the maths",
+      "type": "example",
+      "title": "How many waters for one O₂?",
+      "text": [
         "A molecule of oxygen in the air, O₂, has two atoms. Each water gives only one.",
         "So it takes **two** water molecules to release **one** O₂. Along the way, four electrons and four hydrogens come loose."
       ],
-      "nota": { "tipo": "saber", "texto": "About 10% of this oxygen is used by the leaf itself. The rest goes out into the air." },
-      "fontes": ["os82"],
-      "cena": { "foco": ["water", "o2"] },
-      "cartao": {
-        "titulo": "2 H₂O give",
-        "icone": "droplets",
-        "barras": [
-          { "rotulo": "Electrons", "valor": 4, "tom": "roxo" },
-          { "rotulo": "Hydrogens", "valor": 4, "tom": "rosa" },
-          { "rotulo": "O₂", "valor": 1, "tom": "turquesa" }
+      "note": { "type": "tip", "text": "About 10% of this oxygen is used by the leaf itself. The rest goes out into the air." },
+      "sources": ["os82"],
+      "scene": { "focus": ["water", "o2"] },
+      "card": {
+        "title": "2 H₂O give",
+        "icon": "droplets",
+        "bars": [
+          { "label": "Electrons", "value": 4, "tone": "purple" },
+          { "label": "Hydrogens", "value": 4, "tone": "pink" },
+          { "label": "O₂", "value": 1, "tone": "turquoise" }
         ]
       }
     },
     {
-      "curto": "The dam",
-      "tipo": "tecnica",
-      "titulo": "Falling and pumping",
-      "texto": [
+      "short": "The dam",
+      "type": "technique",
+      "title": "Falling and pumping",
+      "text": [
         "The electrons move along a row of proteins, the **electron transport chain**. They lose energy at every handover.",
         "That energy pushes hydrogen ions (H⁺) into the thylakoid. They crowd together there, like water behind a dam."
       ],
-      "fontes": ["os82"],
-      "mudancas": [{ "op": "+", "texto": "the transport chain" }, { "op": "+", "texto": "ions piling up inside" }],
-      "cena": { "mostra": ["chain", "lumen", "l-e1", "l-h"] },
-      "indicadores": { "electrons": { "valor": "losing energy", "tom": "roxo" }, "h": { "valor": "rising", "tom": "rosa" } }
+      "sources": ["os82"],
+      "changes": [{ "op": "+", "text": "the transport chain" }, { "op": "+", "text": "ions piling up inside" }],
+      "scene": { "show": ["chain", "lumen", "l-e1", "l-h"] },
+      "indicators": { "electrons": { "value": "losing energy", "tone": "purple" }, "h": { "value": "rising", "tone": "pink" } }
     },
     {
-      "curto": "ATP",
-      "tipo": "resultado",
-      "titulo": "Open the gate",
-      "texto": [
+      "short": "ATP",
+      "type": "result",
+      "title": "Open the gate",
+      "text": [
         "The ions have only one way out: a channel called **ATP synthase**. As they pass through it, the energy of the flow adds a phosphate to ADP.",
         "The result is **ATP**, a small battery ready to use."
       ],
-      "fontes": ["os82"],
-      "mudancas": [{ "op": "+", "texto": "ATP synthase" }, { "op": "+", "texto": "ATP" }],
-      "cena": { "mostra": ["synthase", "atp", "l-out", "l-atp"] },
-      "indicadores": { "h": { "valor": "flowing out", "tom": "rosa" }, "product": { "valor": "ATP", "tom": "verde" } }
+      "sources": ["os82"],
+      "changes": [{ "op": "+", "text": "ATP synthase" }, { "op": "+", "text": "ATP" }],
+      "scene": { "show": ["synthase", "atp", "l-out", "l-atp"] },
+      "indicators": { "h": { "value": "flowing out", "tone": "pink" }, "product": { "value": "ATP", "tone": "green" } }
     },
     {
-      "curto": "NADPH",
-      "tipo": "resultado",
-      "titulo": "A second push from light",
-      "texto": [
+      "short": "NADPH",
+      "type": "result",
+      "title": "A second push from light",
+      "text": [
         "The electrons reach **photosystem I** worn out. Another dose of light gives them energy again.",
         "In the end they are handed to NADP⁺, which becomes **NADPH**: a loaded electron carrier."
       ],
-      "fontes": ["os82"],
-      "mudancas": [{ "op": "+", "texto": "photosystem I" }, { "op": "+", "texto": "NADPH" }],
-      "cena": { "mostra": ["ps1", "nadph", "l-e2", "l-e3"] },
-      "indicadores": { "electrons": { "valor": "delivered", "tom": "verde" }, "product": { "valor": "ATP and NADPH", "tom": "verde" } }
+      "sources": ["os82"],
+      "changes": [{ "op": "+", "text": "photosystem I" }, { "op": "+", "text": "NADPH" }],
+      "scene": { "show": ["ps1", "nadph", "l-e2", "l-e3"] },
+      "indicators": { "electrons": { "value": "delivered", "tone": "green" }, "product": { "value": "ATP and NADPH", "tone": "green" } }
     },
     {
-      "curto": "Recap",
-      "tipo": "resumo",
-      "titulo": "What light has left us",
-      "texto": [
+      "short": "Recap",
+      "type": "summary",
+      "title": "What light has left us",
+      "text": [
         "Light knocked electrons loose, water replaced the missing ones and oxygen was left over.",
         "In the end, the energy is in two molecules: **ATP** and **NADPH**. There is no sugar yet."
       ],
-      "nota": { "tipo": "seguinte", "texto": "In the next lesson we spend these two batteries to build sugar." },
-      "cartao": {
-        "titulo": "Balance",
-        "icone": "list-checks",
-        "tabela": [
-          { "rotulo": "Spent", "valor": "light and water", "tom": "azul" },
-          { "rotulo": "Gained", "valor": "ATP and NADPH", "tom": "verde" },
-          { "rotulo": "Left over", "valor": "O₂", "tom": "turquesa" }
+      "note": { "type": "next", "text": "In the next lesson we spend these two batteries to build sugar." },
+      "card": {
+        "title": "Balance",
+        "icon": "list-checks",
+        "table": [
+          { "label": "Spent", "value": "light and water", "tone": "blue" },
+          { "label": "Gained", "value": "ATP and NADPH", "tone": "green" },
+          { "label": "Left over", "value": "O₂", "tone": "turquoise" }
         ]
       }
     }
   ],
-  "questionario": [
+  "quiz": [
     {
-      "tipo": "unica",
-      "pergunta": "Where does the oxygen released by the plant come from?",
-      "fontes": ["os82"],
-      "opcoes": [
+      "type": "single",
+      "question": "Where does the oxygen released by the plant come from?",
+      "sources": ["os82"],
+      "options": [
         {
-          "texto": "From the CO₂ that comes in through the stomata",
-          "porque": "This is the most common idea, but CO₂ is only used in the next stage. O₂ is released when water splits."
+          "text": "From the CO₂ that comes in through the stomata",
+          "why": "This is the most common idea, but CO₂ is only used in the next stage. O₂ is released when water splits."
         },
-        { "texto": "From water", "certa": true, "porque": "Photosystem II takes electrons from water. When water splits, it releases oxygen." },
-        { "texto": "From chlorophyll", "porque": "Chlorophyll captures light and loses electrons, but it is not used up to make oxygen." }
+        { "text": "From water", "correct": true, "why": "Photosystem II takes electrons from water. When water splits, it releases oxygen." },
+        { "text": "From chlorophyll", "why": "Chlorophyll captures light and loses electrons, but it is not used up to make oxygen." }
       ]
     },
     {
-      "tipo": "unica",
-      "pergunta": "A substance punches holes in the thylakoid membrane and H⁺ leaks out everywhere. What stops forming first?",
-      "fontes": ["os82"],
-      "opcoes": [
+      "type": "single",
+      "question": "A substance punches holes in the thylakoid membrane and H⁺ leaks out everywhere. What stops forming first?",
+      "sources": ["os82"],
+      "options": [
         {
-          "texto": "ATP",
-          "certa": true,
-          "porque": "ATP depends on the ions leaving through ATP synthase. With a leaky dam, there is no flow to harness."
+          "text": "ATP",
+          "correct": true,
+          "why": "ATP depends on the ions leaving through ATP synthase. With a leaky dam, there is no flow to harness."
         },
-        { "texto": "Oxygen", "porque": "Oxygen forms when water splits, before the ions pile up." },
-        { "texto": "Light", "porque": "Light comes from outside and is not produced by the plant." }
+        { "text": "Oxygen", "why": "Oxygen forms when water splits, before the ions pile up." },
+        { "text": "Light", "why": "Light comes from outside and is not produced by the plant." }
       ]
     },
     {
-      "tipo": "ordenar",
-      "pergunta": "Follow the path of the electrons.",
-      "fontes": ["os82"],
-      "itens": [
-        { "texto": "Water", "porque": "Water is what supplies the electrons." },
-        { "texto": "Photosystem II", "porque": "With the energy of light, it launches the electrons into the chain." },
-        { "texto": "Transport chain", "porque": "Here they lose energy, which is used to pump H⁺." },
-        { "texto": "Photosystem I", "porque": "A fresh dose of light gives them energy again." },
-        { "texto": "NADPH", "porque": "It is the final stop: it carries the electrons to the next stage." }
+      "type": "order",
+      "question": "Follow the path of the electrons.",
+      "sources": ["os82"],
+      "items": [
+        { "text": "Water", "why": "Water is what supplies the electrons." },
+        { "text": "Photosystem II", "why": "With the energy of light, it launches the electrons into the chain." },
+        { "text": "Transport chain", "why": "Here they lose energy, which is used to pump H⁺." },
+        { "text": "Photosystem I", "why": "A fresh dose of light gives them energy again." },
+        { "text": "NADPH", "why": "It is the final stop: it carries the electrons to the next stage." }
       ]
     },
     {
-      "tipo": "multipla",
-      "pergunta": "What is ready at the end of the light reactions?",
-      "fontes": ["os82"],
-      "opcoes": [
-        { "texto": "Glucose", "porque": "Not yet. Sugar is only built in the Calvin cycle." },
-        { "texto": "ATP", "certa": true, "porque": "It forms at ATP synthase." },
-        { "texto": "NADPH", "certa": true, "porque": "It forms after photosystem I." }
+      "type": "multiple",
+      "question": "What is ready at the end of the light reactions?",
+      "sources": ["os82"],
+      "options": [
+        { "text": "Glucose", "why": "Not yet. Sugar is only built in the Calvin cycle." },
+        { "text": "ATP", "correct": true, "why": "It forms at ATP synthase." },
+        { "text": "NADPH", "correct": true, "why": "It forms after photosystem I." }
       ]
     }
   ]

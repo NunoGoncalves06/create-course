@@ -25,9 +25,9 @@ const Toaster = ({
       }}
       style={
         {
-          "--normal-bg": "var(--cartao)",
-          "--normal-text": "var(--tinta)",
-          "--normal-border": "var(--suave)",
+          "--normal-bg": "var(--surface)",
+          "--normal-text": "var(--ink)",
+          "--normal-border": "var(--soft)",
           "--border-radius": "10px"
         }
       }

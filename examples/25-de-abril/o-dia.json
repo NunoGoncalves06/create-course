@@ -1,133 +1,210 @@
 {
   "id": "o-dia",
-  "titulo": "O dia, hora a hora",
-  "resumo": "Da primeira coluna na estrada à rendição no Largo do Carmo: menos de vinte horas para mudar de regime.",
-  "minutos": 9,
-  "nivel": "Iniciante",
-  "objetivos": [
-    { "texto": "Que lugares o MFA ocupou primeiro", "passo": 1 },
-    { "texto": "Porque é que a multidão foi decisiva", "passo": 3 },
-    { "texto": "Como é que o cravo se tornou símbolo", "passo": 4 },
-    { "texto": "O que aconteceu no Largo do Carmo", "passo": 5 },
-    { "texto": "Onde houve mortos", "passo": 6 }
+  "title": "O dia, hora a hora",
+  "summary": "Da primeira coluna na estrada à rendição no Largo do Carmo: menos de vinte horas para mudar de regime.",
+  "minutes": 9,
+  "level": "beginner",
+  "objectives": [
+    { "text": "Que lugares o MFA ocupou primeiro", "step": 1 },
+    { "text": "Porque é que a multidão foi decisiva", "step": 3 },
+    { "text": "Como é que o cravo se tornou símbolo", "step": 4 },
+    { "text": "O que aconteceu no Largo do Carmo", "step": 5 },
+    { "text": "Onde houve mortos", "step": 6 }
   ],
-  "indicadores": [
-    { "id": "hora", "rotulo": "Hora", "icone": "clock" },
-    { "id": "poder", "rotulo": "Quem manda", "icone": "landmark" },
-    { "id": "rua", "rotulo": "Na rua", "icone": "users" }
+  "indicators": [
+    { "id": "hora", "label": "Hora", "icon": "clock" },
+    { "id": "poder", "label": "Quem manda", "icon": "landmark" },
+    { "id": "rua", "label": "Na rua", "icon": "users" }
   ],
-  "legenda": [
-    { "texto": "tropas do MFA", "icone": "shield", "tom": "verde" },
-    { "texto": "população", "icone": "users", "tom": "azul" },
-    { "texto": "forças do regime", "icone": "landmark", "tom": "cinza" },
-    { "texto": "cravos", "icone": "flower-2", "tom": "vermelho" }
+  "legend": [
+    { "text": "tropas do MFA", "icon": "shield", "tone": "green" },
+    { "text": "população", "icon": "users", "tone": "blue" },
+    { "text": "forças do regime", "icon": "landmark", "tone": "gray" },
+    { "text": "cravos", "icon": "flower-2", "tone": "red" }
   ],
-  "cena": {
-    "elementos": {
-      "radio": { "forma": "radio", "em": [16, 30], "rotulo": "Rádio Clube Português", "tom": "ocre" },
-      "coluna": { "forma": "blindado", "em": [42, 58], "rotulo": "coluna do MFA", "tom": "verde", "escala": 1.15 },
-      "aeroporto": { "forma": "edificio", "em": [42, 22], "rotulo": "aeroporto", "tom": "cinza", "icone": "plane", "escala": 0.75 },
-      "banco": { "forma": "monumento", "em": [68, 20], "rotulo": "Banco de Portugal", "tom": "cinza", "escala": 0.8 },
-      "carmo": { "forma": "casa", "em": [82, 62], "rotulo": "Quartel do Carmo", "tom": "cinza", "escala": 1.2 },
-      "povo": { "forma": "multidao", "em": [58, 90], "rotulo": "a multidão", "tom": "azul", "escala": 1.2 },
-      "cravo": { "forma": "flor", "em": [20, 88], "rotulo": "um cravo", "tom": "vermelho" },
-      "pide": { "forma": "edificio", "em": [90, 96], "rotulo": "sede da PIDE/DGS", "tom": "vermelho", "icone": "eye", "escala": 0.8 }
+  "scene": {
+    "elements": {
+      "radio": { "shape": "radio", "at": [16, 30], "label": "Rádio Clube Português", "tone": "ochre" },
+      "coluna": { "shape": "armored", "at": [42, 58], "label": "coluna do MFA", "tone": "green", "scale": 1.15 },
+      "aeroporto": { "shape": "building", "at": [42, 22], "label": "aeroporto", "tone": "gray", "icon": "plane", "scale": 0.75 },
+      "banco": { "shape": "monument", "at": [68, 20], "label": "Banco de Portugal", "tone": "gray", "scale": 0.8 },
+      "carmo": { "shape": "house", "at": [82, 62], "label": "Quartel do Carmo", "tone": "gray", "scale": 1.2 },
+      "povo": { "shape": "crowd", "at": [58, 90], "label": "a multidão", "tone": "blue", "scale": 1.2 },
+      "cravo": { "shape": "flower", "at": [20, 88], "label": "um cravo", "tone": "red" },
+      "pide": { "shape": "building", "at": [90, 96], "label": "sede da PIDE/DGS", "tone": "red", "icon": "eye", "scale": 0.8 }
     },
-    "ligacoes": {
-      "l-aero": { "de": "coluna", "para": "aeroporto", "tom": "verde" },
-      "l-banco": { "de": "coluna", "para": "banco", "tom": "verde" },
-      "l-radio": { "de": "coluna", "para": "radio", "tom": "verde" },
-      "l-carmo": { "de": "coluna", "para": "carmo", "tom": "verde", "rotulo": "cerco", "fluxo": { "icone": "shield", "tom": "verde" } },
-      "l-povo": { "de": "povo", "para": "coluna", "tom": "azul", "fluxo": { "icone": "users", "tom": "azul" } },
-      "l-cravo": { "de": "cravo", "para": "coluna", "tom": "vermelho", "fluxo": { "icone": "flower-2", "tom": "vermelho" } },
-      "l-tiros": { "de": "pide", "para": "povo", "tom": "vermelho", "rotulo": "disparos" }
+    "links": {
+      "l-aero": { "from": "coluna", "to": "aeroporto", "tone": "green" },
+      "l-banco": { "from": "coluna", "to": "banco", "tone": "green" },
+      "l-radio": { "from": "coluna", "to": "radio", "tone": "green" },
+      "l-carmo": { "from": "coluna", "to": "carmo", "tone": "green", "label": "cerco", "flow": { "icon": "shield", "tone": "green" } },
+      "l-povo": { "from": "povo", "to": "coluna", "tone": "blue", "flow": { "icon": "users", "tone": "blue" } },
+      "l-cravo": { "from": "cravo", "to": "coluna", "tone": "red", "flow": { "icon": "flower-2", "tone": "red" } },
+      "l-tiros": { "from": "pide", "to": "povo", "tone": "red", "label": "disparos" }
     }
   },
-  "passos": [
+  "steps": [
     {
-      "curto": "Madrugada", "tipo": "contexto", "titulo": "Tomar a cidade enquanto dorme",
-      "texto": ["De madrugada, as forças do MFA ocupam os pontos que fazem funcionar o país: rádios, televisão, aeroporto, Banco de Portugal, quartéis-generais.", "Quem controla as comunicações e os transportes controla o que o adversário pode fazer."],
-      "fontes": ["rtp-cronologia"],
-      "cena": { "mostra": ["coluna", "radio", "aeroporto", "banco", "l-aero", "l-banco", "l-radio"] },
-      "indicadores": { "hora": { "valor": "madrugada" }, "poder": { "valor": "em disputa", "tom": "ocre" }, "rua": { "valor": "quase ninguém" } }
+      "short": "Madrugada",
+      "type": "context",
+      "title": "Tomar a cidade enquanto dorme",
+      "text": [
+        "De madrugada, as forças do MFA ocupam os pontos que fazem funcionar o país: rádios, televisão, aeroporto, Banco de Portugal, quartéis-generais.",
+        "Quem controla as comunicações e os transportes controla o que o adversário pode fazer."
+      ],
+      "sources": ["rtp-cronologia"],
+      "scene": { "show": ["coluna", "radio", "aeroporto", "banco", "l-aero", "l-banco", "l-radio"] },
+      "indicators": { "hora": { "value": "madrugada" }, "poder": { "value": "em disputa", "tone": "ochre" }, "rua": { "value": "quase ninguém" } }
     },
     {
-      "curto": "4h20", "tipo": "tecnica", "titulo": "Uma voz explica o que se passa",
-      "texto": ["Às 4h20, o **Rádio Clube Português** lê o primeiro comunicado do MFA. O país começa a acordar com a notícia.", "O MFA pede às pessoas que fiquem em casa. Às 6h00, Marcelo Caetano refugia-se no **Quartel do Carmo**."],
-      "fontes": ["aljube"],
-      "mudancas": [{ "op": "+", "texto": "o primeiro comunicado" }, { "op": "+", "texto": "Caetano no Carmo" }],
-      "cena": { "mostra": ["carmo"], "altera": { "radio": { "etiqueta": { "texto": "comunicado", "icone": "megaphone", "tom": "ocre" } }, "carmo": { "etiqueta": { "texto": "Caetano", "icone": "user", "tom": "cinza" } } } },
-      "indicadores": { "hora": { "valor": "4h20 às 6h00" } }
+      "short": "4h20",
+      "type": "technique",
+      "title": "Uma voz explica o que se passa",
+      "text": [
+        "Às 4h20, o **Rádio Clube Português** lê o primeiro comunicado do MFA. O país começa a acordar com a notícia.",
+        "O MFA pede às pessoas que fiquem em casa. Às 6h00, Marcelo Caetano refugia-se no **Quartel do Carmo**."
+      ],
+      "sources": ["aljube"],
+      "changes": [{ "op": "+", "text": "o primeiro comunicado" }, { "op": "+", "text": "Caetano no Carmo" }],
+      "scene": {
+        "show": ["carmo"],
+        "update": {
+          "radio": { "tag": { "text": "comunicado", "icon": "megaphone", "tone": "ochre" } },
+          "carmo": { "tag": { "text": "Caetano", "icon": "user", "tone": "gray" } }
+        }
+      },
+      "indicators": { "hora": { "value": "4h20 às 6h00" } }
     },
     {
-      "curto": "11h00", "tipo": "ideia", "titulo": "Ninguém ficou em casa",
-      "texto": ["Às 11h00, o capitão **Salgueiro Maia** leva a sua coluna para o Carmo. Pelo caminho, uma multidão aplaude.", "As pessoas tinham ouvido o pedido e desobedeceram. Com as ruas cheias de gente a apoiar, o que era um golpe militar passa a ser uma revolução."],
-      "fontes": ["aljube"],
-      "mudancas": [{ "op": "+", "texto": "a população nas ruas" }, { "op": "-", "texto": "os pontos já ocupados, para simplificar" }],
-      "cena": { "esconde": ["aeroporto", "banco", "l-aero", "l-banco", "radio", "l-radio"], "mostra": ["povo", "l-povo", "l-carmo"] },
-      "indicadores": { "hora": { "valor": "11h00" }, "rua": { "valor": "cheia", "tom": "verde" } }
+      "short": "11h00",
+      "type": "idea",
+      "title": "Ninguém ficou em casa",
+      "text": [
+        "Às 11h00, o capitão **Salgueiro Maia** leva a sua coluna para o Carmo. Pelo caminho, uma multidão aplaude.",
+        "As pessoas tinham ouvido o pedido e desobedeceram. Com as ruas cheias de gente a apoiar, o que era um golpe militar passa a ser uma revolução."
+      ],
+      "sources": ["aljube"],
+      "changes": [{ "op": "+", "text": "a população nas ruas" }, { "op": "-", "text": "os pontos já ocupados, para simplificar" }],
+      "scene": { "hide": ["aeroporto", "banco", "l-aero", "l-banco", "radio", "l-radio"], "show": ["povo", "l-povo", "l-carmo"] },
+      "indicators": { "hora": { "value": "11h00" }, "rua": { "value": "cheia", "tone": "green" } }
     },
     {
-      "curto": "O cravo", "tipo": "exemplo", "titulo": "Um cigarro que ela não tinha",
-      "texto": ["**Celeste Caeiro** tinha 40 anos e trabalhava num restaurante que fazia um ano nesse dia. Havia cravos para oferecer aos clientes, mas a casa não abriu e ela levou-os consigo.", "No Rossio, um soldado pediu-lhe um cigarro. Como não fumava, deu-lhe um cravo. Ele pô-lo no cano da espingarda, e outros imitaram-no."],
-      "incerto": "Não se sabe quem deu o primeiro cravo. Salgueiro Maia recordava as floristas do Rossio a distribuí-los. A RTP conclui que é impossível saber se imitaram Celeste ou se tiveram a mesma ideia.",
-      "fontes": ["rtp-cravos", "dn-celeste"],
-      "mudancas": [{ "op": "+", "texto": "o cravo na espingarda" }],
-      "cena": { "mostra": ["cravo", "l-cravo"], "altera": { "coluna": { "etiqueta": { "texto": "cravo no cano", "icone": "flower-2", "tom": "vermelho" } } } },
-      "indicadores": { "rua": { "valor": "cravos", "tom": "vermelho" } }
+      "short": "O cravo",
+      "type": "example",
+      "title": "Um cigarro que ela não tinha",
+      "text": [
+        "**Celeste Caeiro** tinha 40 anos e trabalhava num restaurante que fazia um ano nesse dia. Havia cravos para oferecer aos clientes, mas a casa não abriu e ela levou-os consigo.",
+        "No Rossio, um soldado pediu-lhe um cigarro. Como não fumava, deu-lhe um cravo. Ele pô-lo no cano da espingarda, e outros imitaram-no."
+      ],
+      "uncertain": "Não se sabe quem deu o primeiro cravo. Salgueiro Maia recordava as floristas do Rossio a distribuí-los. A RTP conclui que é impossível saber se imitaram Celeste ou se tiveram a mesma ideia.",
+      "sources": ["rtp-cravos", "dn-celeste"],
+      "changes": [{ "op": "+", "text": "o cravo na espingarda" }],
+      "scene": { "show": ["cravo", "l-cravo"], "update": { "coluna": { "tag": { "text": "cravo no cano", "icon": "flower-2", "tone": "red" } } } },
+      "indicators": { "rua": { "value": "cravos", "tone": "red" } }
     },
     {
-      "curto": "15h às 18h", "tipo": "resultado", "titulo": "A rendição no Carmo",
-      "texto": ["Cercado, o quartel não se rende. Às 15h00, Salgueiro Maia dá um ultimato de quinze minutos.", "Às 18h00, o general Spínola entra no Carmo, mandatado pelo MFA. Marcelo Caetano entrega-lhe o poder. A ditadura de 48 anos acaba ali."],
-      "fontes": ["aljube", "rtp-cronologia"],
-      "mudancas": [{ "op": "~", "texto": "o Carmo rende-se" }],
-      "cena": { "altera": { "carmo": { "tom": "verde", "etiqueta": { "texto": "rendição", "icone": "flag", "tom": "verde" } } } },
-      "indicadores": { "hora": { "valor": "18h00" }, "poder": { "valor": "MFA", "tom": "verde" } }
+      "short": "15h às 18h",
+      "type": "result",
+      "title": "A rendição no Carmo",
+      "text": [
+        "Cercado, o quartel não se rende. Às 15h00, Salgueiro Maia dá um ultimato de quinze minutos.",
+        "Às 18h00, o general Spínola entra no Carmo, mandatado pelo MFA. Marcelo Caetano entrega-lhe o poder. A ditadura de 48 anos acaba ali."
+      ],
+      "sources": ["aljube", "rtp-cronologia"],
+      "changes": [{ "op": "~", "text": "o Carmo rende-se" }],
+      "scene": { "update": { "carmo": { "tone": "green", "tag": { "text": "rendição", "icon": "flag", "tone": "green" } } } },
+      "indicators": { "hora": { "value": "18h00" }, "poder": { "value": "MFA", "tone": "green" } }
     },
     {
-      "curto": "Os tiros", "tipo": "problema", "titulo": "A revolução não foi sem sangue",
-      "texto": ["Uma multidão juntou-se à porta da sede da PIDE/DGS. De dentro, os agentes dispararam: **quatro** manifestantes morreram e dezenas ficaram feridos.", "Uma primeira força de fuzileiros tinha-se retirado. Só no dia 26 a polícia política se rendeu."],
-      "incerto": "O Diário de Notícias conta cinco mortos, porque junta um funcionário da própria PIDE às quatro vítimas civis.",
-      "nota": { "tipo": "aviso", "texto": "É comum ouvir que o 25 de Abril não fez mortos. Fez, e foram causados pela polícia política." },
-      "fontes": ["aljube", "rtp-pide", "dn-pide", "rtp-cronologia"],
-      "mudancas": [{ "op": "+", "texto": "a sede da PIDE/DGS" }],
-      "cena": { "esconde": ["cravo", "l-cravo"], "mostra": ["pide", "l-tiros"], "foco": ["povo"] },
-      "indicadores": { "hora": { "valor": "dia 25" }, "rua": { "valor": "quatro mortos", "tom": "vermelho" } }
+      "short": "Os tiros",
+      "type": "problem",
+      "title": "A revolução não foi sem sangue",
+      "text": [
+        "Uma multidão juntou-se à porta da sede da PIDE/DGS. De dentro, os agentes dispararam: **quatro** manifestantes morreram e dezenas ficaram feridos.",
+        "Uma primeira força de fuzileiros tinha-se retirado. Só no dia 26 a polícia política se rendeu."
+      ],
+      "uncertain": "O Diário de Notícias conta cinco mortos, porque junta um funcionário da própria PIDE às quatro vítimas civis.",
+      "note": { "type": "warning", "text": "É comum ouvir que o 25 de Abril não fez mortos. Fez, e foram causados pela polícia política." },
+      "sources": ["aljube", "rtp-pide", "dn-pide", "rtp-cronologia"],
+      "changes": [{ "op": "+", "text": "a sede da PIDE/DGS" }],
+      "scene": { "hide": ["cravo", "l-cravo"], "show": ["pide", "l-tiros"], "focus": ["povo"] },
+      "indicators": { "hora": { "value": "dia 25" }, "rua": { "value": "quatro mortos", "tone": "red" } }
     },
     {
-      "curto": "Resumo", "tipo": "resumo", "titulo": "O dia em quatro momentos",
-      "texto": ["Os militares prepararam o golpe. A população, ao sair à rua, deu-lhe força e sentido.", "O cravo ficou como símbolo, e as vítimas da Rua António Maria Cardoso fazem parte da mesma história."],
-      "nota": { "tipo": "seguinte", "texto": "Derrubar um regime demorou um dia. Construir outro demorou dois anos." },
-      "cartao": { "titulo": "O dia 25", "icone": "clock", "tabela": [
-        { "rotulo": "Comunicado na rádio", "valor": "4h20", "tom": "ocre" },
-        { "rotulo": "Coluna segue para o Carmo", "valor": "11h00", "tom": "azul" },
-        { "rotulo": "Ultimato", "valor": "15h00", "tom": "laranja" },
-        { "rotulo": "Rendição", "valor": "18h00", "tom": "verde" }
-      ] }
+      "short": "Resumo",
+      "type": "summary",
+      "title": "O dia em quatro momentos",
+      "text": [
+        "Os militares prepararam o golpe. A população, ao sair à rua, deu-lhe força e sentido.",
+        "O cravo ficou como símbolo, e as vítimas da Rua António Maria Cardoso fazem parte da mesma história."
+      ],
+      "note": { "type": "next", "text": "Derrubar um regime demorou um dia. Construir outro demorou dois anos." },
+      "card": {
+        "title": "O dia 25",
+        "icon": "clock",
+        "table": [
+          { "label": "Comunicado na rádio", "value": "4h20", "tone": "ochre" },
+          { "label": "Coluna segue para o Carmo", "value": "11h00", "tone": "blue" },
+          { "label": "Ultimato", "value": "15h00", "tone": "orange" },
+          { "label": "Rendição", "value": "18h00", "tone": "green" }
+        ]
+      }
     }
   ],
-  "questionario": [
-    { "tipo": "ordenar", "pergunta": "Põe por ordem os momentos do dia 25.", "fontes": ["aljube"], "itens": [
-      { "texto": "Primeiro comunicado na rádio", "porque": "Às 4h20, no Rádio Clube Português." },
-      { "texto": "Caetano refugia-se no Carmo", "porque": "Às 6h00." },
-      { "texto": "Salgueiro Maia avança para o Carmo", "porque": "Às 11h00, com a multidão à volta." },
-      { "texto": "Ultimato ao quartel", "porque": "Às 15h00, com quinze minutos para responder." },
-      { "texto": "Caetano entrega o poder", "porque": "Às 18h00, ao general Spínola." }
-    ] },
-    { "tipo": "unica", "pergunta": "O MFA pediu às pessoas que ficassem em casa. Porque é que a desobediência ajudou a revolução?", "fontes": ["aljube", "rtp-cravos"], "opcoes": [
-      { "texto": "Porque a multidão ocupou os quartéis", "porque": "Os pontos estratégicos foram ocupados pelos militares, de madrugada." },
-      { "texto": "Porque mostrou que o golpe tinha o apoio do país", "certa": true, "porque": "Com as ruas cheias de gente ao lado das tropas, o regime ficou isolado." },
-      { "texto": "Porque impediu os militares de avançar", "porque": "Aconteceu o contrário: a coluna seguiu para o Carmo entre aplausos." }
-    ] },
-    { "tipo": "unica", "pergunta": "O que podemos dizer com segurança sobre o primeiro cravo?", "fontes": ["rtp-cravos"], "opcoes": [
-      { "texto": "Foi um plano do MFA para ter um símbolo", "porque": "Nenhuma fonte aponta para um plano. Os relatos falam de gestos espontâneos." },
-      { "texto": "Foi certamente uma florista do Rossio", "porque": "Houve floristas a distribuir cravos, mas não se sabe se foram as primeiras." },
-      { "texto": "Celeste Caeiro deu cravos a soldados, mas não se sabe se foi a primeira", "certa": true, "porque": "O gesto dela está documentado. A ordem entre ela e as floristas não." }
-    ] },
-    { "tipo": "multipla", "pergunta": "Que frases sobre a PIDE/DGS são verdadeiras?", "fontes": ["rtp-pide", "rtp-cronologia"], "opcoes": [
-      { "texto": "Disparou sobre a multidão à porta da sede", "certa": true, "porque": "Os tiros vieram de dentro do edifício e mataram quatro pessoas." },
-      { "texto": "Rendeu-se no dia 26", "certa": true, "porque": "Só um dia depois da queda do governo, perante uma segunda força de fuzileiros." },
-      { "texto": "Foi o primeiro alvo a ser ocupado", "porque": "O plano de operações quase não lhe deu importância, e a sede ficou por tomar." }
-    ] }
+  "quiz": [
+    {
+      "type": "order",
+      "question": "Põe por ordem os momentos do dia 25.",
+      "sources": ["aljube"],
+      "items": [
+        { "text": "Primeiro comunicado na rádio", "why": "Às 4h20, no Rádio Clube Português." },
+        { "text": "Caetano refugia-se no Carmo", "why": "Às 6h00." },
+        { "text": "Salgueiro Maia avança para o Carmo", "why": "Às 11h00, com a multidão à volta." },
+        { "text": "Ultimato ao quartel", "why": "Às 15h00, com quinze minutos para responder." },
+        { "text": "Caetano entrega o poder", "why": "Às 18h00, ao general Spínola." }
+      ]
+    },
+    {
+      "type": "single",
+      "question": "O MFA pediu às pessoas que ficassem em casa. Porque é que a desobediência ajudou a revolução?",
+      "sources": ["aljube", "rtp-cravos"],
+      "options": [
+        { "text": "Porque a multidão ocupou os quartéis", "why": "Os pontos estratégicos foram ocupados pelos militares, de madrugada." },
+        {
+          "text": "Porque mostrou que o golpe tinha o apoio do país",
+          "correct": true,
+          "why": "Com as ruas cheias de gente ao lado das tropas, o regime ficou isolado."
+        },
+        { "text": "Porque impediu os militares de avançar", "why": "Aconteceu o contrário: a coluna seguiu para o Carmo entre aplausos." }
+      ]
+    },
+    {
+      "type": "single",
+      "question": "O que podemos dizer com segurança sobre o primeiro cravo?",
+      "sources": ["rtp-cravos"],
+      "options": [
+        { "text": "Foi um plano do MFA para ter um símbolo", "why": "Nenhuma fonte aponta para um plano. Os relatos falam de gestos espontâneos." },
+        { "text": "Foi certamente uma florista do Rossio", "why": "Houve floristas a distribuir cravos, mas não se sabe se foram as primeiras." },
+        {
+          "text": "Celeste Caeiro deu cravos a soldados, mas não se sabe se foi a primeira",
+          "correct": true,
+          "why": "O gesto dela está documentado. A ordem entre ela e as floristas não."
+        }
+      ]
+    },
+    {
+      "type": "multiple",
+      "question": "Que frases sobre a PIDE/DGS são verdadeiras?",
+      "sources": ["rtp-pide", "rtp-cronologia"],
+      "options": [
+        {
+          "text": "Disparou sobre a multidão à porta da sede",
+          "correct": true,
+          "why": "Os tiros vieram de dentro do edifício e mataram quatro pessoas."
+        },
+        { "text": "Rendeu-se no dia 26", "correct": true, "why": "Só um dia depois da queda do governo, perante uma segunda força de fuzileiros." },
+        { "text": "Foi o primeiro alvo a ser ocupado", "why": "O plano de operações quase não lhe deu importância, e a sede ficou por tomar." }
+      ]
+    }
   ]
 }
