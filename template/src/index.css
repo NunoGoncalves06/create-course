@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/gabarito";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+@custom-variant dark (&:is([data-tema="escuro"] *));
+@custom-variant secretaria (@media (width >= 1200px));
+
+/* Paleta do azulejo: cobalto sobre vidrado branco, com ocre, verde de cobre e manganês. */
+:root {
+  color-scheme: light;
+  --fundo: #e8eef6; --cartao: #fbfcfe; --palco: #f3f7fb; --vidrado: #ffffff;
+  --tinta: #14295c; --suave: #4a5d88; --linha: #c5d2e5; --traco: #14295c;
+  --ativo: #ffd766; --ativo-tinta: #14295c; --primario: #1f4fa8; --primario-tinta: #ffffff; --primario-forte: #173f8a; --foco: #1f4fa8;
+  --luz: #ffe9a8; --pele: #f0c9a4; --madeira: #a9774c; --barro: #d98b5f;
+  --p1: #ffffff; --p2: #e2e9f3; --p3: #c3cfe2; --e1: #5b6c96; --e2: #34477a; --e3: #22335f;
+  --azul-1: #cfe0f8; --azul-2: #8fb5ec; --azul-3: #4f82cf; --azul-f: #e3edfb; --azul-c: #1c4a9c;
+  --ocre-1: #ffedb8; --ocre-2: #fbcf5a; --ocre-3: #dda126; --ocre-f: #fff3cf; --ocre-c: #7a5200;
+  --verde-1: #cdeccf; --verde-2: #86cd92; --verde-3: #46995c; --verde-f: #e0f3e2; --verde-c: #1f6236;
+  --roxo-1: #e2d6f2; --roxo-2: #b79adb; --roxo-3: #8460b3; --roxo-f: #efe8f8; --roxo-c: #5b3a8c;
+  --laranja-1: #ffdcc2; --laranja-2: #f7a872; --laranja-3: #d2733a; --laranja-f: #ffeadb; --laranja-c: #8c3f0f;
+  --turquesa-1: #c8ecec; --turquesa-2: #7bcccd; --turquesa-3: #38969a; --turquesa-f: #dcf3f3; --turquesa-c: #14595d;
+  --rosa-1: #fbd6e3; --rosa-2: #ee9bb9; --rosa-3: #c55f86; --rosa-f: #fce6ee; --rosa-c: #8f2552;
+  --vermelho-1: #fbcfcb; --vermelho-2: #ee8279; --vermelho-3: #bf423a; --vermelho-f: #fde5e2; --vermelho-c: #98221b;
+  --cinza-1: #e6ebf3; --cinza-2: #bcc8da; --cinza-3: #8796b3; --cinza-f: #e9eef5; --cinza-c: #3d4f78;
+}
+/* Tema escuro: o castanho-violeta do manganês. */
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #171221; --cartao: #211a2f; --palco: #1b1527; --vidrado: #f6f3fb;
+  --tinta: #f0ebf8; --suave: #b8abcf; --linha: #43375c; --traco: #100b1a;
+  --ativo: #f2c14e; --ativo-tinta: #1d1430; --primario: #f2c14e; --primario-tinta: #1d1430; --primario-forte: #ffd877; --foco: #ffd877;
+  --e1: #7a88ad; --e2: #505f8c; --e3: #35426c;
+  --azul-f: #24345a; --azul-c: #b5d0ff; --ocre-f: #47371a; --ocre-c: #ffdc86; --verde-f: #203e2c; --verde-c: #a5e3b2;
+  --roxo-f: #3a2c57; --roxo-c: #d8c2f7; --laranja-f: #4c2e1c; --laranja-c: #ffc29c; --turquesa-f: #1b3d42; --turquesa-c: #9fe3e4;
+  --rosa-f: #4a2438; --rosa-c: #ffb9d1; --vermelho-f: #512522; --vermelho-c: #ffb5ae; --cinza-f: #332a45; --cinza-c: #d3c9e4;
+}
+
+@theme inline {
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-titulo: "Gabarito Variable", system-ui, sans-serif;
+  --color-fundo: var(--fundo); --color-cartao: var(--cartao); --color-palco: var(--palco); --color-tinta: var(--tinta); --color-suave: var(--suave); --color-linha: var(--linha);
+  --color-ativo: var(--ativo); --color-ativo-tinta: var(--ativo-tinta);
+  /* nomes usados pelos componentes shadcn/ui */
+  --color-background: var(--fundo); --color-foreground: var(--tinta); --color-card: var(--cartao); --color-popover: var(--cartao); --color-popover-foreground: var(--tinta);
+  --color-primary: var(--primario); --color-primary-foreground: var(--primario-tinta); --color-secondary: var(--cinza-f); --color-secondary-foreground: var(--tinta);
+  --color-muted: var(--cinza-f); --color-muted-foreground: var(--suave); --color-accent: var(--azul-f); --color-accent-foreground: var(--tinta);
+  --color-destructive: var(--vermelho-c); --color-border: var(--linha); --color-input: var(--suave); --color-ring: var(--foco);
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px; --radius-xl: 14px;
+}
+
+@layer base {
+  * { border-color: var(--linha); }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--fundo); color: var(--tinta); font-family: var(--font-sans); font-size: 15px; line-height: 1.45; }
+  h1, h2, h3 { font-family: var(--font-titulo); text-wrap: balance; }
+  button, a, [role="menuitem"] { touch-action: manipulation; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  [tabindex="-1"]:focus { outline: none; }
+}
+
+@layer components {
+  .cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: 14px; }
+  .titulo-menor { font-family: var(--font-titulo); font-weight: 600; font-size: 15px; }
+  .rolar { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--linha) transparent; overscroll-behavior: contain; }
+  .tecla { display: inline-grid; flex: none; font-family: inherit; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border: 1px solid var(--linha); border-bottom-width: 2px; border-radius: 5px; font-size: 11.5px; line-height: 1; color: var(--suave); background: var(--cartao); }
+  .selo { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border-radius: 7px; font-size: 13px; font-weight: 600; white-space: nowrap; background: var(--tf); color: var(--tc); }
+  .tom-fundo { background: var(--tf); color: var(--tc); }
+  .tom-texto { color: var(--tc); }
+  .friso { height: 10px; background-size: 10px 10px; border-block: 1px solid var(--linha);
+    background-image: radial-gradient(circle at 0 0, var(--azul-3) 3px, transparent 3.4px), radial-gradient(circle at 10px 0, var(--azul-3) 3px, transparent 3.4px), radial-gradient(circle at 0 10px, var(--azul-3) 3px, transparent 3.4px), radial-gradient(circle at 10px 10px, var(--azul-3) 3px, transparent 3.4px), radial-gradient(circle at 5px 5px, var(--ocre-2) 1.8px, transparent 2.2px); background-color: var(--cartao); }
+}
+
+/* Um tom dá a paleta completa a quem o usa: --t1 a --t3 para desenhos, --tf fundo suave, --tc texto. */
+.tom-azul { --t1: var(--azul-1); --t2: var(--azul-2); --t3: var(--azul-3); --tf: var(--azul-f); --tc: var(--azul-c); }
+.tom-ocre { --t1: var(--ocre-1); --t2: var(--ocre-2); --t3: var(--ocre-3); --tf: var(--ocre-f); --tc: var(--ocre-c); }
+.tom-verde { --t1: var(--verde-1); --t2: var(--verde-2); --t3: var(--verde-3); --tf: var(--verde-f); --tc: var(--verde-c); }
+.tom-roxo { --t1: var(--roxo-1); --t2: var(--roxo-2); --t3: var(--roxo-3); --tf: var(--roxo-f); --tc: var(--roxo-c); }
+.tom-laranja { --t1: var(--laranja-1); --t2: var(--laranja-2); --t3: var(--laranja-3); --tf: var(--laranja-f); --tc: var(--laranja-c); }
+.tom-turquesa { --t1: var(--turquesa-1); --t2: var(--turquesa-2); --t3: var(--turquesa-3); --tf: var(--turquesa-f); --tc: var(--turquesa-c); }
+.tom-rosa { --t1: var(--rosa-1); --t2: var(--rosa-2); --t3: var(--rosa-3); --tf: var(--rosa-f); --tc: var(--rosa-c); }
+.tom-vermelho { --t1: var(--vermelho-1); --t2: var(--vermelho-2); --t3: var(--vermelho-3); --tf: var(--vermelho-f); --tc: var(--vermelho-c); }
+.tom-cinza { --t1: var(--cinza-1); --t2: var(--cinza-2); --t3: var(--cinza-3); --tf: var(--cinza-f); --tc: var(--cinza-c); }
+
+/* Palco */
+.camara { transition: transform .65s cubic-bezier(.3, .7, .2, 1); transform-origin: 0 0; }
+.a-arrastar .camara, .sem-camara .camara { transition: none; }
+.mover { transition: transform .65s cubic-bezier(.3, .7, .2, 1); }
+.surge { animation: surge .5s cubic-bezier(.2, .9, .3, 1.15) backwards; transform-box: fill-box; transform-origin: 50% 90%; }
+.surge-linha { animation: aparece .5s .25s backwards; }
+@keyframes surge { from { opacity: 0; transform: translateY(-14px) scale(.9); } }
+@keyframes aparece { from { opacity: 0; } }
+.chao { mask-image: radial-gradient(ellipse 62% 62% at 50% 52%, #000 25%, transparent 100%); }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
