@@ -1,0 +1,117 @@
+{
+  "id": "os-capitaes",
+  "titulo": "Os capitães conspiram",
+  "resumo": "De uma reunião secreta num monte alentejano a um plano que começa com uma canção na rádio.",
+  "minutos": 6,
+  "nivel": "Iniciante",
+  "objetivos": [
+    { "texto": "Como nasceu o MFA", "passo": 1 },
+    { "texto": "O que falhou nas Caldas da Rainha", "passo": 2 },
+    { "texto": "Porque é que o sinal foi uma canção", "passo": 4 },
+    { "texto": "As duas senhas e o que queriam dizer", "passo": 5 }
+  ],
+  "indicadores": [
+    { "id": "data", "rotulo": "Data", "icone": "calendar" },
+    { "id": "plano", "rotulo": "Plano", "icone": "map" }
+  ],
+  "legenda": [
+    { "texto": "militares do MFA", "icone": "users", "tom": "verde" },
+    { "texto": "sinal pela rádio", "icone": "music", "tom": "ocre" },
+    { "texto": "tentativa falhada", "icone": "x", "tom": "vermelho" }
+  ],
+  "cena": {
+    "elementos": {
+      "monte": { "forma": "casa", "em": [18, 36], "rotulo": "Monte Sobral", "tom": "ocre" },
+      "capitaes": { "forma": "multidao", "em": [44, 52], "rotulo": "os capitães", "tom": "verde", "escala": 1.1 },
+      "caldas": { "forma": "edificio", "em": [18, 88], "rotulo": "Caldas da Rainha", "tom": "vermelho", "icone": "x", "escala": 0.8 },
+      "lisboa": { "forma": "monumento", "em": [84, 76], "rotulo": "Lisboa", "tom": "cinza" },
+      "plano": { "forma": "documento", "em": [44, 94], "rotulo": "o plano", "tom": "verde", "icone": "map" },
+      "radio": { "forma": "radio", "em": [62, 26], "rotulo": "a rádio", "tom": "ocre", "escala": 1.2 },
+      "quarteis": { "forma": "blindado", "em": [88, 28], "rotulo": "quartéis pelo país", "tom": "verde" }
+    },
+    "ligacoes": {
+      "l-nasce": { "de": "monte", "para": "capitaes", "tom": "verde", "rotulo": "nasce o MFA" },
+      "l-falha": { "de": "caldas", "para": "lisboa", "tom": "vermelho", "tracejada": true, "rotulo": "coluna travada" },
+      "l-plano": { "de": "capitaes", "para": "plano", "tom": "verde" },
+      "l-senha": { "de": "capitaes", "para": "radio", "tom": "ocre" },
+      "l-ondas": { "de": "radio", "para": "quarteis", "tom": "ocre", "fluxo": { "icone": "music", "tom": "ocre" } },
+      "l-avanca": { "de": "quarteis", "para": "lisboa", "tom": "verde", "fluxo": { "icone": "shield", "tom": "verde" } }
+    }
+  },
+  "passos": [
+    {
+      "curto": "A reunião", "tipo": "contexto", "titulo": "Um encontro discreto no Alentejo",
+      "texto": ["A 9 de setembro de 1973, um grupo de capitães reúne-se em segredo no **Monte Sobral**, perto de Alcáçovas.", "É dali que nasce o que virá a chamar-se **Movimento das Forças Armadas**, o MFA."],
+      "fontes": ["rtp-cronologia"],
+      "cena": { "mostra": ["monte", "capitaes", "l-nasce"] },
+      "indicadores": { "data": { "valor": "9 set 1973" }, "plano": { "valor": "ainda não há" } }
+    },
+    {
+      "curto": "O falhanço", "tipo": "problema", "titulo": "A primeira tentativa corre mal",
+      "texto": ["A 16 de março de 1974, uma unidade das **Caldas da Rainha** avança para Lisboa sem que as outras a sigam. O golpe falha e cerca de 200 militares são presos.", "Ficou a lição: uma unidade sozinha não chega."],
+      "fontes": ["rtp-cronologia"],
+      "mudancas": [{ "op": "+", "texto": "a coluna das Caldas" }, { "op": "-", "texto": "cerca de 200 militares, presos" }],
+      "cena": { "mostra": ["caldas", "lisboa", "l-falha"] },
+      "indicadores": { "data": { "valor": "16 mar 1974" }, "plano": { "valor": "falhou", "tom": "vermelho" } }
+    },
+    {
+      "curto": "Decidir", "tipo": "tecnica", "titulo": "Oito dias depois, outra vez",
+      "texto": ["A 24 de março, o MFA decide avançar com um novo golpe. Desta vez a ideia é que todos se movam ao mesmo tempo.", "Para isso é preciso um sinal que chegue a quartéis espalhados pelo país, na mesma hora."],
+      "fontes": ["rtp-cronologia"],
+      "mudancas": [{ "op": "+", "texto": "um plano coordenado" }, { "op": "-", "texto": "a coluna das Caldas" }],
+      "cena": { "esconde": ["caldas", "l-falha", "monte", "l-nasce"], "mostra": ["plano", "l-plano"] },
+      "indicadores": { "data": { "valor": "24 mar 1974" }, "plano": { "valor": "decidido", "tom": "ocre" } }
+    },
+    {
+      "curto": "O sinal", "tipo": "exemplo", "titulo": "Como avisar todos sem ninguém notar?",
+      "texto": ["Põe-te no lugar deles. Telefonar a cada quartel é lento e alguém pode estar a ouvir. Um mensageiro demora horas.", "Uma canção na rádio chega a todo o lado no mesmo segundo. E quem não conhece o código só ouve música."],
+      "nota": { "tipo": "ideia", "texto": "Esconder uma mensagem à vista de todos: o sinal é público, só o significado é secreto." },
+      "fontes": ["rtp-cronologia", "aljube"],
+      "mudancas": [{ "op": "+", "texto": "a rádio como mensageira" }],
+      "cena": { "mostra": ["radio", "quarteis", "l-senha", "l-ondas"] },
+      "cartao": { "titulo": "Que sinal escolher?", "icone": "scale", "tabela": [
+        { "rotulo": "Telefonemas", "valor": "lento, arriscado", "tom": "vermelho" },
+        { "rotulo": "Mensageiros", "valor": "demora horas", "tom": "ocre" },
+        { "rotulo": "Canção na rádio", "valor": "todos, já", "tom": "verde" }
+      ] }
+    },
+    {
+      "curto": "Duas canções", "tipo": "resultado", "titulo": "A primeira prepara, a segunda confirma",
+      "texto": ["Às 22h55 de 24 de abril, os Emissores Associados de Lisboa passam **E Depois do Adeus**. É o sinal para se prepararem.", "Já depois da meia-noite, a Rádio Renascença transmite **Grândola, Vila Morena**. A operação está em marcha."],
+      "incerto": "A hora exata da segunda senha varia conforme a fonte. O Museu do Aljube indica 00h20. Outros relatos apontam alguns minutos depois.",
+      "fontes": ["aljube", "rtp-cronologia"],
+      "mudancas": [{ "op": "+", "texto": "as colunas saem dos quartéis" }],
+      "cena": { "mostra": ["l-avanca"], "altera": { "radio": { "etiqueta": { "texto": "Grândola", "icone": "music", "tom": "ocre" } } } },
+      "indicadores": { "data": { "valor": "noite de 24 abr" }, "plano": { "valor": "em marcha", "tom": "verde" } }
+    },
+    {
+      "curto": "Resumo", "tipo": "resumo", "titulo": "De uma reunião a uma canção",
+      "texto": ["O MFA nasceu em segredo, aprendeu com um falhanço e voltou a tentar com todos ao mesmo tempo.", "O sinal foi uma canção porque chegava a todos e não dizia nada a quem não devia saber."],
+      "nota": { "tipo": "seguinte", "texto": "A noite de 24 para 25 já começou. A próxima aula segue o dia hora a hora." }
+    }
+  ],
+  "questionario": [
+    { "tipo": "unica", "pergunta": "Qual foi a grande diferença entre 16 de março e 25 de abril?", "fontes": ["rtp-cronologia"], "opcoes": [
+      { "texto": "Em abril as unidades avançaram em conjunto", "certa": true, "porque": "Em março uma unidade avançou sozinha. Em abril havia um plano comum e um sinal para todos." },
+      { "texto": "Em março os militares não queriam derrubar o regime", "porque": "Queriam, mas a tentativa ficou isolada e foi travada." },
+      { "texto": "Em abril não foram usados militares", "porque": "Foi o Movimento das Forças Armadas que conduziu toda a operação." }
+    ] },
+    { "tipo": "unica", "pergunta": "Porque é que uma canção era um bom sinal secreto?", "fontes": ["aljube"], "opcoes": [
+      { "texto": "Porque só se ouvia dentro dos quartéis", "porque": "Passou na rádio para toda a gente. O segredo estava no significado." },
+      { "texto": "Porque chegava a todos ao mesmo tempo sem levantar suspeitas", "certa": true, "porque": "Quem conhecia o código agia. Quem não conhecia só ouvia música." },
+      { "texto": "Porque o regime tinha aprovado a operação", "porque": "O regime não sabia do plano. Foi apanhado de surpresa." }
+    ] },
+    { "tipo": "ordenar", "pergunta": "Põe por ordem o caminho até à revolução.", "fontes": ["rtp-cronologia", "aljube"], "itens": [
+      { "texto": "Reunião no Monte Sobral", "porque": "9 de setembro de 1973, o nascimento do movimento." },
+      { "texto": "Golpe falhado das Caldas da Rainha", "porque": "16 de março de 1974." },
+      { "texto": "O MFA decide um novo golpe", "porque": "24 de março, oito dias depois do falhanço." },
+      { "texto": "Passa E Depois do Adeus", "porque": "22h55 de 24 de abril: é o sinal para preparar." },
+      { "texto": "Passa Grândola, Vila Morena", "porque": "Já depois da meia-noite: a operação está em marcha." }
+    ] },
+    { "tipo": "multipla", "pergunta": "O que é verdade sobre as duas senhas?", "fontes": ["aljube", "rtp-cronologia"], "opcoes": [
+      { "texto": "Passaram em estações de rádio diferentes", "certa": true, "porque": "A primeira nos Emissores Associados de Lisboa, a segunda na Rádio Renascença." },
+      { "texto": "Passaram as duas antes da meia-noite", "porque": "A segunda só passou depois da meia-noite, já a 25 de abril." },
+      { "texto": "A segunda confirmava a operação", "certa": true, "porque": "A primeira punha todos a postos. A segunda dizia que era mesmo para avançar." }
+    ] }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fotossintese",
+  "titulo": "Fotossíntese",
+  "descricao": "Como uma folha transforma luz, água e ar em açúcar. Segue a energia desde o Sol até à molécula, um passo de cada vez.",
+  "idioma": "pt-PT",
+  "nivel": "Iniciante",
+  "icone": "leaf",
+  "atualizado": "2026-12-12",
+  "modulos": [
+    { "id": "a-folha", "titulo": "A folha", "cor": "verde", "aulas": ["a-receita", "dentro-da-folha"] },
+    { "id": "as-duas-etapas", "titulo": "As duas etapas", "cor": "ocre", "aulas": ["reacoes-da-luz", "ciclo-de-calvin"] }
+  ],
+  "fontes": [
+    { "id": "os81", "titulo": "Biology 2e, 8.1: Overview of Photosynthesis", "autor": "OpenStax, Biology 2e (8.1)", "tipo": "verificada", "url": "https://openstax.org/books/biology-2e/pages/8-1-overview-of-photosynthesis", "consultada": "2026-12-12" },
+    { "id": "os82", "titulo": "Biology 2e, 8.2: The Light-Dependent Reactions of Photosynthesis", "autor": "OpenStax, Biology 2e (8.2)", "tipo": "verificada", "url": "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis", "consultada": "2026-12-12" },
+    { "id": "os83", "titulo": "Biology 2e, 8.3: Using Light Energy to Make Organic Molecules", "autor": "OpenStax, Biology 2e (8.3)", "tipo": "verificada", "url": "https://openstax.org/books/biology-2e/pages/8-3-using-light-energy-to-make-organic-molecules", "consultada": "2026-12-12" }
+  ],
+  "pesquisas": ["água", "oxigénio", "clorofila", "ATP", "estomas", "glucose"]
+}

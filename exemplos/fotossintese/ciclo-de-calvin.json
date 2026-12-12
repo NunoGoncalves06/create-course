@@ -1,0 +1,128 @@
+{
+  "id": "ciclo-de-calvin",
+  "titulo": "O ciclo de Calvin",
+  "resumo": "No estroma, o ATP e o NADPH são gastos para prender carbono do ar e construir açúcar.",
+  "minutos": 8,
+  "nivel": "Intermédio",
+  "objetivos": [
+    { "texto": "Onde o CO₂ se torna matéria viva", "passo": 2 },
+    { "texto": "As três fases do ciclo", "passo": 4 },
+    { "texto": "Quantas voltas custa uma glucose", "passo": 5 },
+    { "texto": "Porque é que precisa da luz", "passo": 6 }
+  ],
+  "indicadores": [
+    { "id": "voltas", "rotulo": "Voltas do ciclo", "icone": "refresh-cw" },
+    { "id": "fixo", "rotulo": "Carbonos fixados", "icone": "anchor" },
+    { "id": "g3p", "rotulo": "G3P que saem", "icone": "package" }
+  ],
+  "legenda": [
+    { "texto": "CO₂", "icone": "wind", "tom": "cinza" },
+    { "texto": "energia (ATP, NADPH)", "icone": "zap", "tom": "ocre" },
+    { "texto": "açúcar (G3P)", "icone": "triangle", "tom": "laranja" }
+  ],
+  "cena": {
+    "elementos": {
+      "co2": { "forma": "esfera", "em": [12, 34], "rotulo": "CO₂ do ar", "tom": "cinza", "texto": "CO₂" },
+      "rubisco": { "forma": "azulejo", "em": [38, 38], "rotulo": "RuBisCO", "tom": "azul", "icone": "magnet" },
+      "pga": { "forma": "bloco", "em": [64, 38], "rotulo": "3-PGA", "tom": "azul", "icone": "boxes" },
+      "g3p": { "forma": "bloco", "em": [64, 84], "rotulo": "G3P", "tom": "laranja", "icone": "triangle" },
+      "rubp": { "forma": "bloco", "em": [38, 84], "rotulo": "RuBP", "tom": "roxo", "icone": "pentagon" },
+      "pilhas": { "forma": "moeda", "em": [90, 50], "rotulo": "ATP e NADPH", "tom": "ocre", "texto": "⚡" },
+      "glucose": { "forma": "azulejo", "em": [90, 92], "rotulo": "glucose", "tom": "laranja", "icone": "hexagon" },
+      "luz": { "forma": "sol", "em": [90, 22], "rotulo": "reações da luz", "tom": "ocre", "escala": 0.8 }
+    },
+    "ligacoes": {
+      "l-co2": { "de": "co2", "para": "rubisco", "fluxo": { "icone": "wind", "tom": "cinza" } },
+      "l-fixa": { "de": "rubisco", "para": "pga", "tom": "azul", "rotulo": "1. fixar" },
+      "l-reduz": { "de": "pga", "para": "g3p", "tom": "laranja", "rotulo": "2. reduzir" },
+      "l-regen": { "de": "g3p", "para": "rubp", "tom": "roxo", "rotulo": "3. regenerar" },
+      "l-volta": { "de": "rubp", "para": "rubisco", "tom": "roxo" },
+      "l-energia": { "de": "pilhas", "para": "pga", "tom": "ocre", "fluxo": { "icone": "zap", "tom": "ocre" } },
+      "l-sai": { "de": "g3p", "para": "glucose", "tom": "laranja", "fluxo": { "icone": "triangle", "tom": "laranja" } },
+      "l-luz": { "de": "luz", "para": "pilhas", "tom": "ocre" }
+    }
+  },
+  "passos": [
+    {
+      "curto": "O problema", "tipo": "contexto", "titulo": "Duas pilhas cheias e nenhum açúcar",
+      "texto": ["As reações da luz deixaram ATP e NADPH carregados. Falta o carbono.", "Ele está no ar, como CO₂, e já chegou ao **estroma**, o líquido do cloroplasto. É preciso agarrá-lo."],
+      "fontes": ["os83"],
+      "cena": { "mostra": ["co2", "pilhas"] },
+      "indicadores": { "voltas": { "valor": "0" }, "fixo": { "valor": "0" }, "g3p": { "valor": "0" } }
+    },
+    {
+      "curto": "1. Fixar", "tipo": "tecnica", "titulo": "Prender o carbono",
+      "texto": ["Uma enzima, a **RuBisCO**, junta o CO₂ a uma molécula de cinco carbonos, a **RuBP**.", "O resultado parte-se em duas moléculas de três carbonos, chamadas 3-PGA. O carbono deixou de ser gás: está **fixado** numa molécula orgânica."],
+      "nota": { "tipo": "ideia", "texto": "É aqui que o ar se transforma em planta. O carbono de uma árvore entrou por esta porta." },
+      "fontes": ["os83"],
+      "mudancas": [{ "op": "+", "texto": "RuBisCO e RuBP" }, { "op": "+", "texto": "3-PGA" }],
+      "cena": { "mostra": ["rubisco", "rubp", "pga", "l-co2", "l-fixa", "l-volta"] },
+      "indicadores": { "voltas": { "valor": "1", "tom": "azul" }, "fixo": { "valor": "1", "tom": "azul" } }
+    },
+    {
+      "curto": "2. Reduzir", "tipo": "tecnica", "titulo": "Gastar as pilhas",
+      "texto": ["O 3-PGA ainda tem pouca energia. O ATP e o NADPH entregam-lhe a sua, e ele passa a **G3P**, um açúcar de três carbonos.", "Chama-se **redução** porque a molécula ganha eletrões, trazidos pelo NADPH."],
+      "fontes": ["os83"],
+      "mudancas": [{ "op": "+", "texto": "G3P" }, { "op": "~", "texto": "ATP e NADPH descarregam" }],
+      "cena": { "mostra": ["g3p", "l-reduz", "l-energia"], "altera": { "pilhas": { "etiqueta": { "texto": "a gastar", "icone": "battery-low", "tom": "ocre" } } } }
+    },
+    {
+      "curto": "3. Regenerar", "tipo": "tecnica", "titulo": "Preparar a volta seguinte",
+      "texto": ["Quase todo o G3P fica no ciclo. Com mais ATP, volta a formar **RuBP**, a molécula que agarra o CO₂.", "Por isso é um ciclo: acaba onde começou, pronto para outro carbono."],
+      "fontes": ["os83"],
+      "mudancas": [{ "op": "+", "texto": "o regresso a RuBP" }],
+      "cena": { "mostra": ["l-regen"] }
+    },
+    {
+      "curto": "Faz as contas", "tipo": "exemplo", "titulo": "Seis voltas para uma glucose",
+      "texto": ["Cada volta fixa **um** carbono. Ao fim de **três** voltas formaram-se seis G3P: cinco ficam a regenerar o ciclo e **um** sai.", "Esse G3P tem três carbonos. A glucose tem seis, por isso precisa de dois G3P, ou seja, de **seis** voltas."],
+      "fontes": ["os83", "os81"],
+      "mudancas": [{ "op": "+", "texto": "glucose, feita de dois G3P" }],
+      "cena": { "mostra": ["glucose", "l-sai"] },
+      "indicadores": { "voltas": { "valor": "6", "tom": "azul" }, "fixo": { "valor": "6", "tom": "azul" }, "g3p": { "valor": "2", "tom": "verde" } },
+      "cartao": { "titulo": "Voltas necessárias", "icone": "refresh-cw", "barras": [
+        { "rotulo": "1 carbono", "valor": 1, "tom": "cinza" },
+        { "rotulo": "1 G3P", "valor": 3, "tom": "laranja" },
+        { "rotulo": "1 glucose", "valor": 6, "tom": "verde" }
+      ] }
+    },
+    {
+      "curto": "E de noite?", "tipo": "problema", "titulo": "Não usa luz, mas precisa dela",
+      "texto": ["O ciclo de Calvin não gasta luz diretamente. Há quem lhe chame fase escura, e o nome engana.", "Sem luz deixa de haver ATP e NADPH novos, e o ciclo para. Além disso, várias das suas enzimas só se ativam com luz."],
+      "nota": { "tipo": "aviso", "texto": "Os catos parecem contrariar isto: abrem os estomas de noite e guardam o CO₂. Mas só o usam na fotossíntese durante o dia." },
+      "fontes": ["os81", "os83"],
+      "mudancas": [{ "op": "+", "texto": "a ligação às reações da luz" }],
+      "cena": { "mostra": ["luz", "l-luz"], "altera": { "pilhas": { "etiqueta": null } } }
+    },
+    {
+      "curto": "Resumo", "tipo": "resumo", "titulo": "Do ar ao açúcar",
+      "texto": ["**Fixar** o carbono, **reduzi-lo** com a energia das pilhas e **regenerar** a molécula de partida.", "As duas etapas precisam uma da outra: a luz enche as pilhas, o ciclo gasta-as e devolve-as vazias para voltarem a carregar."],
+      "cartao": { "titulo": "As duas etapas", "icone": "list-checks", "tabela": [
+        { "rotulo": "Reações da luz", "valor": "tilacoides", "tom": "ocre" },
+        { "rotulo": "Ciclo de Calvin", "valor": "estroma", "tom": "azul" }
+      ] }
+    }
+  ],
+  "questionario": [
+    { "tipo": "ordenar", "pergunta": "Põe por ordem as fases do ciclo, a partir da entrada do CO₂.", "fontes": ["os83"], "itens": [
+      { "texto": "Fixação", "porque": "A RuBisCO junta o CO₂ à RuBP." },
+      { "texto": "Redução", "porque": "O ATP e o NADPH transformam o 3-PGA em G3P." },
+      { "texto": "Regeneração", "porque": "A maior parte do G3P volta a formar RuBP." }
+    ] },
+    { "tipo": "unica", "pergunta": "Quantas voltas do ciclo são precisas para fixar o carbono de duas glucoses?", "fontes": ["os83"], "opcoes": [
+      { "texto": "2", "porque": "Seria uma volta por glucose, mas cada volta só fixa um carbono e a glucose tem seis." },
+      { "texto": "6", "porque": "Seis voltas dão para uma glucose. Para duas é o dobro." },
+      { "texto": "12", "certa": true, "porque": "Cada glucose tem 6 carbonos e cada volta fixa 1. Duas glucoses são 12 voltas." }
+    ] },
+    { "tipo": "unica", "pergunta": "Apaga-se a luz de repente. Porque é que o ciclo de Calvin acaba por parar?", "fontes": ["os81"], "opcoes": [
+      { "texto": "Porque deixa de receber ATP e NADPH", "certa": true, "porque": "Essas moléculas são feitas pelas reações da luz. Sem elas não há energia para reduzir o 3-PGA." },
+      { "texto": "Porque o CO₂ desaparece do ar", "porque": "O CO₂ continua no ar. O que falta é energia para o usar." },
+      { "texto": "Não para, porque é a fase escura", "porque": "O nome engana. O ciclo não gasta luz diretamente, mas depende do que ela produz." }
+    ] },
+    { "tipo": "multipla", "pergunta": "O que acontece aos seis G3P formados em três voltas?", "fontes": ["os83"], "opcoes": [
+      { "texto": "Um sai do ciclo", "certa": true, "porque": "Segue para fora do cloroplasto e serve para construir outras moléculas." },
+      { "texto": "Cinco regeneram a RuBP", "certa": true, "porque": "Sem eles, o ciclo ficava sem a molécula que agarra o CO₂." },
+      { "texto": "Todos se transformam em glucose", "porque": "Se todos saíssem, o ciclo parava por falta de RuBP." }
+    ] }
+  ]
+}

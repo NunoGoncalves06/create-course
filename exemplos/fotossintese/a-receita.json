@@ -1,0 +1,133 @@
+{
+  "id": "a-receita",
+  "titulo": "A receita da folha",
+  "resumo": "O que entra numa folha, o que sai, e porque é que quase toda a vida depende dessa troca.",
+  "minutos": 6,
+  "nivel": "Iniciante",
+  "objetivos": [
+    { "texto": "O que a planta vai buscar ao meio", "passo": 3 },
+    { "texto": "O que produz e o que liberta", "passo": 4 },
+    { "texto": "Como ler a equação química", "passo": 5 },
+    { "texto": "Quem depende da fotossíntese", "passo": 6 }
+  ],
+  "indicadores": [
+    { "id": "entra", "rotulo": "Entra", "icone": "log-in" },
+    { "id": "sai", "rotulo": "Sai", "icone": "log-out" },
+    { "id": "energia", "rotulo": "Energia guardada em", "icone": "battery-charging" }
+  ],
+  "legenda": [
+    { "texto": "luz", "icone": "sun", "tom": "ocre" },
+    { "texto": "água", "icone": "droplet", "tom": "azul" },
+    { "texto": "dióxido de carbono", "icone": "wind", "tom": "cinza" },
+    { "texto": "oxigénio", "icone": "circle-dot", "tom": "turquesa" },
+    { "texto": "açúcar", "icone": "hexagon", "tom": "laranja" }
+  ],
+  "cena": {
+    "elementos": {
+      "planta": { "forma": "planta", "em": [48, 62], "rotulo": "a planta", "tom": "verde", "escala": 1.5 },
+      "sol": { "forma": "sol", "em": [17, 34], "rotulo": "Sol", "tom": "ocre" },
+      "agua": { "forma": "gota", "em": [30, 92], "rotulo": "água do solo", "tom": "azul", "texto": "H₂O" },
+      "co2": { "forma": "esfera", "em": [14, 70], "rotulo": "dióxido de carbono", "tom": "cinza", "texto": "CO₂" },
+      "o2": { "forma": "esfera", "em": [82, 32], "rotulo": "oxigénio", "tom": "turquesa", "texto": "O₂" },
+      "acucar": { "forma": "azulejo", "em": [82, 78], "rotulo": "açúcar", "tom": "laranja", "icone": "hexagon" },
+      "animais": { "forma": "azulejo", "em": [66, 34], "rotulo": "animais e fungos", "tom": "roxo", "icone": "rabbit" }
+    },
+    "ligacoes": {
+      "l-sol": { "de": "sol", "para": "planta", "tom": "ocre", "fluxo": { "icone": "sun", "tom": "ocre" } },
+      "l-agua": { "de": "agua", "para": "planta", "tom": "azul", "fluxo": { "icone": "droplet", "tom": "azul" } },
+      "l-co2": { "de": "co2", "para": "planta", "fluxo": { "icone": "wind", "tom": "cinza" } },
+      "l-o2": { "de": "planta", "para": "o2", "tom": "turquesa", "fluxo": { "icone": "circle-dot", "tom": "turquesa" } },
+      "l-acucar": { "de": "planta", "para": "acucar", "tom": "laranja", "fluxo": { "icone": "hexagon", "tom": "laranja" } }
+    }
+  },
+  "passos": [
+    {
+      "curto": "Sem comer", "tipo": "contexto", "titulo": "Uma planta que nunca almoça",
+      "texto": ["Uma couve cresce semanas a fio sem comer nada. Não caça, não pasta, não tem boca.", "Mesmo assim ganha folhas, caule e peso. De onde vem a energia e a matéria para isso?"],
+      "fontes": ["os81"],
+      "cena": { "mostra": ["planta"] }
+    },
+    {
+      "curto": "A luz", "tipo": "ideia", "titulo": "A energia vem do Sol",
+      "texto": ["A planta usa a luz para fabricar o próprio alimento. Os seres que fazem isto chamam-se **fotoautotróficos**: alimentam-se a si próprios, com luz.", "Só as plantas, as algas e um grupo de bactérias, as cianobactérias, o conseguem fazer."],
+      "nota": { "tipo": "saber", "texto": "Um lagarto ao sol também aproveita a energia da luz, mas só para se aquecer. A fotossíntese faz mais: guarda essa energia em moléculas." },
+      "fontes": ["os81"],
+      "mudancas": [{ "op": "+", "texto": "o Sol, fonte de energia" }],
+      "cena": { "mostra": ["sol", "l-sol"] },
+      "indicadores": { "entra": { "valor": "luz", "tom": "ocre" } }
+    },
+    {
+      "curto": "Ingredientes", "tipo": "tecnica", "titulo": "Dois ingredientes simples",
+      "texto": ["A luz é energia, não é matéria. Para construir algo, a planta precisa de mais dois ingredientes:", { "lista": ["**água**, com a fórmula H₂O", "**dióxido de carbono** (CO₂), um gás do ar, pobre em energia"] }],
+      "fontes": ["os81"],
+      "mudancas": [{ "op": "+", "texto": "água" }, { "op": "+", "texto": "dióxido de carbono" }],
+      "cena": { "mostra": ["agua", "co2", "l-agua", "l-co2"] },
+      "indicadores": { "entra": { "valor": "luz, água, CO₂", "tom": "ocre" } }
+    },
+    {
+      "curto": "Produtos", "tipo": "resultado", "titulo": "Sai açúcar e sobra oxigénio",
+      "texto": ["Com luz, água e CO₂, a planta constrói **hidratos de carbono**: açúcares ricos em energia.", "O **oxigénio** é libertado como um resto do processo. Para nós é indispensável. Para a fotossíntese, é o que sobra."],
+      "nota": { "tipo": "ideia", "texto": "A energia do Sol fica guardada nas ligações químicas do açúcar. É uma bateria feita de átomos." },
+      "fontes": ["os81"],
+      "mudancas": [{ "op": "+", "texto": "açúcar" }, { "op": "+", "texto": "oxigénio" }],
+      "cena": { "mostra": ["acucar", "o2", "l-acucar", "l-o2"] },
+      "indicadores": { "sai": { "valor": "açúcar, O₂", "tom": "turquesa" }, "energia": { "valor": "açúcar", "tom": "verde" } }
+    },
+    {
+      "curto": "A equação", "tipo": "exemplo", "titulo": "Contar os átomos da receita",
+      "texto": ["A receita completa, para uma molécula de glucose, é `6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂`.", "Confere tu: à esquerda há 6 átomos de carbono, 12 de hidrogénio e 18 de oxigénio. À direita há exatamente os mesmos. Nada aparece nem desaparece, só muda de lugar."],
+      "nota": { "tipo": "aviso", "texto": "A equação parece um só passo, mas esconde muitos. As próximas aulas abrem essa caixa." },
+      "fontes": ["os81"],
+      "cena": { "foco": ["co2", "agua", "acucar", "o2"] },
+      "cartao": { "titulo": "Átomos de cada lado", "icone": "scale", "tabela": [
+        { "rotulo": "Carbono", "valor": "6 = 6", "tom": "verde" },
+        { "rotulo": "Hidrogénio", "valor": "12 = 12", "tom": "verde" },
+        { "rotulo": "Oxigénio", "valor": "18 = 18", "tom": "verde" }
+      ] }
+    },
+    {
+      "curto": "Quem depende", "tipo": "ideia", "titulo": "Quase toda a gente come luz",
+      "texto": ["Animais, fungos e a maioria das bactérias não fazem fotossíntese. Dependem dos açúcares que outros fabricaram.", "Quando um predador come um veado, recebe parte da energia das plantas que o veado comeu. No início dessa cadeia está quase sempre a luz do Sol."],
+      "nota": { "tipo": "saber", "texto": "Há exceções: em fontes quentes no fundo do mar, certas bactérias tiram energia de compostos inorgânicos, sem luz." },
+      "fontes": ["os81"],
+      "mudancas": [{ "op": "+", "texto": "os que dependem da planta" }, { "op": "-", "texto": "os ingredientes, para simplificar" }],
+      "cena": { "esconde": ["agua", "co2", "l-agua", "l-co2"], "mostra": ["animais"] }
+    },
+    {
+      "curto": "Resumo", "tipo": "resumo", "titulo": "A receita numa frase",
+      "texto": ["Luz, água e dióxido de carbono entram. Açúcar e oxigénio saem.", "A luz dá a energia, a água e o CO₂ dão os átomos, e o açúcar guarda tudo para mais tarde."],
+      "nota": { "tipo": "seguinte", "texto": "Na próxima aula entramos na folha, para descobrir onde isto acontece." },
+      "cena": { "esconde": ["animais"], "mostra": ["agua", "co2", "l-agua", "l-co2"] },
+      "cartao": { "titulo": "Quem faz o quê", "icone": "list-checks", "tabela": [
+        { "rotulo": "Luz", "valor": "energia", "tom": "ocre" },
+        { "rotulo": "Água e CO₂", "valor": "matéria", "tom": "azul" },
+        { "rotulo": "Açúcar", "valor": "reserva", "tom": "laranja" },
+        { "rotulo": "Oxigénio", "valor": "sobra", "tom": "turquesa" }
+      ] }
+    }
+  ],
+  "questionario": [
+    { "tipo": "unica", "pergunta": "Uma planta passa uma semana às escuras, com água e ar à vontade. O que lhe falta para fabricar açúcar?", "fontes": ["os81"], "opcoes": [
+      { "texto": "Matéria para construir a molécula", "porque": "A matéria está lá: os átomos vêm da água e do CO₂ do ar, e a planta tem ambos." },
+      { "texto": "Energia", "certa": true, "porque": "A luz é a fonte de energia. Sem ela, os ingredientes ficam parados." },
+      { "texto": "Oxigénio", "porque": "O oxigénio é o que sobra da fotossíntese, não um ingrediente." }
+    ] },
+    { "tipo": "multipla", "pergunta": "Quais destes entram na fotossíntese?", "fontes": ["os81"], "opcoes": [
+      { "texto": "Dióxido de carbono", "certa": true, "porque": "É do CO₂ que vêm os átomos de carbono do açúcar." },
+      { "texto": "Glucose", "porque": "A glucose é fabricada a partir dos produtos da fotossíntese. Está do lado de saída." },
+      { "texto": "Água", "certa": true, "porque": "A água é um dos dois ingredientes de matéria." },
+      { "texto": "Luz", "certa": true, "porque": "A luz fornece a energia que move o processo." }
+    ] },
+    { "tipo": "unica", "pergunta": "Um lagarto ao sol e uma couve ao sol recebem a mesma luz. Qual é a grande diferença?", "fontes": ["os81"], "opcoes": [
+      { "texto": "A couve guarda a energia em moléculas, o lagarto só se aquece", "certa": true, "porque": "A fotossíntese transforma luz em energia química, que fica guardada e pode ser usada mais tarde." },
+      { "texto": "O lagarto recebe menos energia", "porque": "A pergunta diz que a luz é a mesma. A diferença está no que cada um faz com ela." },
+      { "texto": "Nenhuma, ambos fazem fotossíntese", "porque": "Os animais não fazem fotossíntese: dependem do açúcar que outros fabricam." }
+    ] },
+    { "tipo": "ordenar", "pergunta": "Segue a energia, da origem até ao predador.", "fontes": ["os81"], "itens": [
+      { "texto": "Sol", "porque": "É daqui que parte a energia." },
+      { "texto": "Planta", "porque": "Capta a luz e guarda a energia em açúcar." },
+      { "texto": "Veado", "porque": "Come a planta e fica com parte dessa energia." },
+      { "texto": "Predador do veado", "porque": "Recebe uma parte da energia que começou no Sol." }
+    ] }
+  ]
+}
