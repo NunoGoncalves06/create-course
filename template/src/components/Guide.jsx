@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Check, TriangleAlert, Lightbulb, Sparkles, Miles
 import { Button } from '@/components/ui/button'
 import { useT } from '@/lib/strings'
 import { RichText } from './RichText'
+import { termsInStep } from '@/lib/glossary'
 
 export const TYPE_TONE = { context: 'ochre', idea: 'purple', problem: 'red', technique: 'blue', example: 'turquoise', result: 'green', summary: 'gray' }
 const NOTES = { warning: ['red', TriangleAlert], tip: ['green', Lightbulb], idea: ['purple', Sparkles], next: ['blue', Milestone], uncertain: ['ochre', CircleHelp] }
@@ -14,6 +15,7 @@ export function Note({ type, text }) {
 
 export function Guide({ course, p, n, total }) {
   const t = useT()
+  const terms = termsInStep(course.glossary, p)
   return (
     <>
       <header className="mb-2.5 flex items-center justify-between"><span className="text-[14px] text-soft tabular-nums">{t.step(n + 1, total)}</span><span className={`badge tone-${TYPE_TONE[p.type]}`} data-type={p.type}>{t.types[p.type]}</span></header>
@@ -24,6 +26,7 @@ export function Guide({ course, p, n, total }) {
           {p.note && <Note {...p.note} />}
           {p.uncertain && <Note type="uncertain" text={p.uncertain} />}
           {p.changes && <section className="mt-4"><h3 className="text-[14px] font-semibold text-soft">{t.whatChanged}</h3><ul className="mt-1.5 space-y-1 text-[15px]">{p.changes.map((m, i) => <li key={i} className={`tone-${OPS[m.op][0]} flex gap-2`}><span className="tone-fill mt-0.5 grid size-5 shrink-0 place-items-center rounded font-bold" role="img" aria-label={t[OPS[m.op][1]]}>{m.op === '-' ? '−' : m.op}</span>{m.text}</li>)}</ul></section>}
+          {terms.length > 0 && <section className="mt-4 border-t border-line pt-2.5" data-terms><h3 className="text-[14px] font-semibold text-soft">{t.conceptsHere}</h3><dl lang={course.language} className="mt-1.5 space-y-1.5 text-[14px] leading-[1.5]">{terms.map((c) => <div key={c.term}><dt className="inline font-semibold">{c.term}: </dt><dd className="inline text-soft"><RichText>{c.definition}</RichText></dd></div>)}</dl></section>}
           {p.sources.length > 0 && <p className="mt-4 border-t border-line pt-2.5 pb-1 text-[13.5px] text-soft">{t.sources}: {p.sources.map((f, i) => { const s = course.sources.find((x) => x.id === f); return <span key={f}>{i > 0 && '; '}{s.url ? <a href={s.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">{s.author}<span className="sr-only"> ({t.newTab})</span></a> : s.author}</span> })}</p>}
         </div>
       </div>

@@ -21,6 +21,7 @@ In this page a number in brackets is the maximum length in characters.
 | `modules[]` | `{ id, title (40), color, lessons: [lesson ids in order] }` |
 | `sources[]` | `{ id, title, author, type, url, accessed }`. `type` is `provided` (given by the user) or `verified` (found and opened by you, `url` required). `accessed` is the date you opened it |
 | `searches[]` | up to 8 words suggested when a search finds nothing. They must appear in the text of the lessons |
+| `glossary[]` | `{ term, definition, aliases }`: the acronyms and concepts of the course. Each step lists below its text the terms that appear in it, and the *Glossary* view lists them all. `term` up to 40 characters, `definition` up to 240. `aliases` are the exact words to look for: an alias with capitals only counts written that way, an all-lowercase one ignores capitalisation. Do not use a short alias that is also a common word |
 
 ## `<lesson>.json` (one per lesson)
 

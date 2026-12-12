@@ -36,5 +36,21 @@
       "accessed": "2026-12-12"
     }
   ],
+  "glossary": [
+    {"term": "Chlorophyll", "definition": "The green pigment in the chloroplast that absorbs light energy.", "aliases": ["chlorophyll"]},
+    {"term": "Chloroplast", "definition": "The organelle of a plant cell where photosynthesis happens.", "aliases": ["chloroplast", "chloroplasts"]},
+    {"term": "Thylakoid", "definition": "A flattened sac inside the chloroplast; its membrane holds chlorophyll and hosts the light reactions.", "aliases": ["thylakoid", "thylakoids"]},
+    {"term": "Stroma", "definition": "The fluid around the thylakoids, where the Calvin cycle runs.", "aliases": ["stroma"]},
+    {"term": "Stomata", "definition": "Small pores on the leaf that let carbon dioxide in and oxygen out.", "aliases": ["stomata", "stoma"]},
+    {"term": "Mesophyll", "definition": "The middle layer of the leaf, where most chloroplasts are.", "aliases": ["mesophyll"]},
+    {"term": "ATP", "definition": "Adenosine triphosphate: the molecule that carries energy inside the cell.", "aliases": ["ATP"]},
+    {"term": "NADPH", "definition": "A molecule that carries high-energy electrons to the Calvin cycle.", "aliases": ["NADPH"]},
+    {"term": "Photosystem", "definition": "A group of pigments and proteins that captures light energy in the thylakoid membrane.", "aliases": ["photosystem", "photosystems", "Photosystem"]},
+    {"term": "Calvin cycle", "definition": "The reactions that use ATP and NADPH to build sugar from carbon dioxide.", "aliases": ["Calvin cycle"]},
+    {"term": "RuBisCO", "definition": "The enzyme that attaches carbon dioxide to RuBP at the start of the Calvin cycle.", "aliases": ["RuBisCO"]},
+    {"term": "RuBP", "definition": "Ribulose bisphosphate: the five-carbon molecule that receives the carbon dioxide.", "aliases": ["RuBP"]},
+    {"term": "G3P", "definition": "Glyceraldehyde 3-phosphate: the three-carbon sugar the Calvin cycle produces.", "aliases": ["G3P"]},
+    {"term": "Glucose", "definition": "A six-carbon sugar, the usual way of writing the product of photosynthesis.", "aliases": ["glucose"]}
+  ],
   "searches": ["water", "oxygen", "chlorophyll", "ATP", "stomata", "glucose"]
 }

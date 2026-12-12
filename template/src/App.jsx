@@ -15,7 +15,7 @@ import { Stage } from '@/components/Stage'
 import { SearchDialog } from '@/components/SearchDialog'
 import { QuizGuide, Quiz } from '@/components/Quiz'
 import { Tabs, TopBar } from '@/components/TopBar'
-import { Courses, Sources, Quizzes } from '@/components/Views'
+import { Courses, Glossary, Sources, Quizzes } from '@/components/Views'
 
 function useCourse(id) {
   const [data, setData] = useState({})
@@ -95,7 +95,7 @@ export function App() {
     if (!isRequested) location.replace(lessonUrl(course.id, lessonId, step))
     else if (step !== 'quiz') visit(course.id, lessonId, step, step === lesson.steps.length - 1)
   }, [lesson, route.view, isRequested, step, lessonId, course])
-  const viewName = { courses: t.courses, quizzes: t.quizzes, sources: t.sources }[route.view]
+  const viewName = { courses: t.courses, quizzes: t.quizzes, glossary: t.glossary, sources: t.sources }[route.view]
   useEffect(() => { document.title = [viewName ?? lesson?.title, 'Create Course'].filter(Boolean).join(' | ') }, [viewName, lesson])
 
   const keyHandler = useRef(null)
@@ -123,6 +123,7 @@ export function App() {
   else if (lessons === 'error') content = <div role="alert" className="panel p-8"><p>{t.loadError}</p><Button className="mt-4 h-11" onClick={() => location.reload()}>{t.reload}</Button></div>
   else if (!ready) content = <p role="status" className="p-8 text-soft">{t.loading}</p>
   else if (route.view === 'quizzes') content = <Quizzes course={course} />
+  else if (route.view === 'glossary') content = <Glossary course={course} lessons={lessons} />
   else if (route.view === 'sources') content = <Sources course={course} lessons={lessons} />
   else content = <Lesson key={course.id + lessonId} course={course} lessons={lessons} lesson={lesson} step={step} commands={commands} />
   return (

@@ -15,6 +15,7 @@ The skill writes courses in the language you speak to it. *Também funciona em p
 - **Lessons in short steps**, each with a diagram that changes to show the idea and links that show which way information moves.
 - **Quizzes** with single choice, multiple choice and ordering, and an explanation for every answer.
 - **Visible sources**: each step cites where its claims come from, and anything uncertain is marked.
+- **Glossary**: acronyms and concepts are explained under each step where they appear, and all together in their own tab.
 - **Progress without an account**, saved in the browser, with export and import.
 - **Several courses** in the same app, with search, keyboard shortcuts and light and dark themes.
 - **English and Portuguese interface**, following your browser. Courses can be in any left-to-right language.

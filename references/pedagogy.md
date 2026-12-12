@@ -5,7 +5,7 @@ Write for someone intelligent who has never seen the topic. Each lesson answers 
 ## Order of the course
 
 1. From concrete experience to the concept, and from the concept to the detail.
-2. A lesson only uses terms already explained in it or in earlier lessons. The first time, the term is in **bold** with its definition in the same sentence.
+2. A lesson only uses terms already explained in it or in earlier lessons. The first time, the term is in **bold** with its definition in the same sentence. Every such term and every acronym also goes in `glossary` in `course.json`, with the acronym spelled out.
 3. The step title states the idea ("The oxygen comes from water"), not the subject ("Origin of oxygen").
 
 ## Inside a lesson
