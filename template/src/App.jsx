@@ -132,7 +132,7 @@ export function App() {
         <TopBar view={route.view} courseId={course.id} openMenu={() => setMenu(true)} openSearch={ready ? () => setSearchOpen(true) : undefined} />
         <div className="grid min-w-0 min-h-0 flex-1 gap-4 p-4 desktop:grid-cols-[250px_minmax(0,1fr)]">
           <aside className="hidden min-h-0 desktop:block"><Sidebar {...sidebarProps} /></aside>
-          <main id="content" tabIndex={-1} className={`min-w-0 min-h-0 ${route.view === 'lesson' && lesson ? 'grid grid-cols-[minmax(0,1fr)_min(600px,52%)] desktop:grid-cols-[minmax(0,1fr)_min(600px,54%)] gap-4' : ''}`}><CourseLanguageContext value={course?.language}>{content}</CourseLanguageContext></main>
+          <main id="content" tabIndex={-1} className={`min-w-0 min-h-0 ${route.view === 'lesson' && lesson ? 'grid grid-cols-[minmax(0,1fr)_clamp(320px,calc(100vw-900px),600px)] gap-4' : ''}`}><CourseLanguageContext value={course?.language}>{content}</CourseLanguageContext></main>
         </div>
       </div>
       <Sheet open={menu} onOpenChange={setMenu}>

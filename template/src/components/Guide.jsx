@@ -51,7 +51,7 @@ export function Objectives({ course, lesson, step }) {
   return (
     <section className="panel px-5 py-3.5">
       <h2 className="subtitle mb-2">{t.youWillLearn}</h2>
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-2">{lesson.objectives.map((o, i) => { const ok = step + 1 >= o.step; return <li key={i} data-done={ok} className={`flex items-start gap-2 text-[14px] leading-snug ${ok ? '' : 'text-soft'}`}><Checkmark ok={ok} /><span lang={course.language}>{o.text}</span></li> })}</ul>
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(230px,1fr))] gap-x-4 gap-y-2">{lesson.objectives.map((o, i) => { const ok = step + 1 >= o.step; return <li key={i} data-done={ok} className={`flex items-start gap-2 text-[14px] leading-snug ${ok ? '' : 'text-soft'}`}><Checkmark ok={ok} /><span lang={course.language}>{o.text}</span></li> })}</ul>
     </section>
   )
 }

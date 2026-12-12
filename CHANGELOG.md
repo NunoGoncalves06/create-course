@@ -8,9 +8,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
-- Links in the diagrams show which way information moves, with running dashes and pulses; new ones stand out. Pause and reduced motion stop them.
-- The text panel of a lesson is wider (up to 600px) with larger type, and the diagram is more compact.
-- With more than six points, "In this lesson" takes two rows, and "You will learn" takes two columns.
+- Links in the diagrams show which way information moves, with pulses, and running highlights on solid links; new ones stand out. Pause and reduced motion stop them.
+- The text panel of a lesson grows with the screen (320px to 600px) with larger type, and the diagram is more compact.
+- With more than six points, "In this lesson" takes two rows where one does not fit, and "You will learn" takes two columns where there is room.
 - The diagram card goes below the diagram, not beside it, when that leaves the diagram larger.
 
 ## [0.3.0] - 2026-12-12

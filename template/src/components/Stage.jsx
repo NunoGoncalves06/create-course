@@ -45,8 +45,9 @@ function SceneLink({ l, els, k }) {
   )
   return (
     <g data-link={l.id} data-new={l.fresh || undefined} className={`pop-in-line tone-${l.tone}`} style={{ '--link': l.tone === 'gray' ? 'var(--soft)' : 'var(--t3)' }}>
-      <path d={forward} stroke="var(--link)" strokeWidth={active ? 3.2 : 2.4} strokeDasharray={l.dashed ? '7 6' : undefined} opacity={l.dashed ? 0.45 : 0.35} fill="none" />
-      <path d={forward} className={`flow-current${l.flow?.reverse ? ' flow-reverse' : ''}`} stroke={active ? flowColor : 'var(--link)'} strokeWidth={active ? 3 : 2.2} strokeDasharray="6 16" strokeLinecap="round" opacity={active ? 0.9 : 0.55} fill="none" />
+      <path d={forward} stroke="var(--link)" strokeWidth={active ? 3.2 : 2.4} strokeDasharray={l.dashed ? '7 6' : undefined} opacity={l.dashed ? 0.9 : 0.8} fill="none" />
+      {/* a dashed link gets no running overlay: it would hide the dashes, and the pulses already show direction */}
+      {!l.dashed && <path d={forward} className={`flow-current${l.flow?.reverse ? ' flow-reverse' : ''}`} stroke={flowColor} strokeWidth={active ? 2 : 1.4} strokeDasharray="6 16" strokeLinecap="round" opacity={active ? 1 : 0.8} fill="none" />}
       {arrowhead(t.x2, t.y2, t.x2 - t.x1, t.y2 - t.y1)}{l.both && arrowhead(t.x1, t.y1, t.x1 - t.x2, t.y1 - t.y2)}
       {!l.flow && (
         <g data-flow-comm>
@@ -70,8 +71,8 @@ function SceneLink({ l, els, k }) {
 }
 
 const Tool = ({ icon: I, children, ...p }) => (
-  <button type="button" {...p} className="flex h-8 items-center justify-center gap-1 rounded-md border border-soft bg-surface px-2 text-[12.5px] font-semibold hover:bg-accent">
-    <I size={15} aria-hidden="true" /><span className="sr-only desktop:not-sr-only">{children}</span>
+  <button type="button" title={children} {...p} className="flex h-8 items-center justify-center gap-1 rounded-md border border-soft bg-surface px-2 text-[12.5px] font-semibold hover:bg-accent">
+    <I size={15} aria-hidden="true" /><span className="sr-only @min-[620px]:not-sr-only">{children}</span>
   </button>
 )
 
@@ -131,7 +132,7 @@ export function Stage({ lesson, step, commands }) {
   )
 
   return (
-    <div ref={boxRef} data-testid="stage" data-paused={paused ? 'true' : undefined} className={`relative h-full min-h-0 overflow-hidden ${dragging ? 'dragging cursor-grabbing' : zoom.k > 1 ? 'cursor-grab' : ''}`} onPointerDown={onDown} onPointerMove={move} onPointerUp={onUp} onPointerCancel={onUp}>
+    <div ref={boxRef} data-testid="stage" data-paused={paused ? 'true' : undefined} className={`@container relative h-full min-h-0 overflow-hidden ${dragging ? 'dragging cursor-grabbing' : zoom.k > 1 ? 'cursor-grab' : ''}`} onPointerDown={onDown} onPointerMove={move} onPointerUp={onUp} onPointerCancel={onUp}>
       {cam && (
         <svg className="floor absolute inset-0 size-full" aria-hidden="true">
           <defs><pattern id="floor-tiles" width="104" height="60" patternUnits="userSpaceOnUse"><path d="M52 0L104 30L52 60L0 30Z" fill="none" stroke="var(--line)" strokeWidth="1.2" /><path d="M52 22L66 30L52 38L38 30Z" fill="var(--blue-f)" /><path d="M0 -8L14 0L0 8L-14 0ZM104 -8L118 0L104 8L90 0ZM0 52L14 60L0 68L-14 60ZM104 52L118 60L104 68L90 60Z" fill="var(--blue-f)" /></pattern></defs>
