@@ -1,6 +1,6 @@
 # O que muda e porquê
 
-<!-- Uma ou duas frases. Se resolve uma issue: "Fecha #123". -->
+<!-- Uma ou duas frases. Se resolve uma issue, escreve "Closes #123" fora deste comentário: o GitHub fecha-a sozinho. -->
 
 ## Como verificaste
 
