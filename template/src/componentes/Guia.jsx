@@ -19,7 +19,7 @@ export function Guia({ curso, p, n, total }) {
       <header className="mb-2 flex items-center justify-between"><span className="text-[14px] text-suave tabular-nums">{t.passo(n + 1, total)}</span><span className={`selo tom-${TOM_TIPO[p.tipo]}`} data-tipo={p.tipo}>{t.tipos[p.tipo]}</span></header>
       <div className="rolar min-h-0 flex-1" tabIndex={0} role="region" aria-label={p.titulo} key={n}>
         <div className="animate-in duration-300 fade-in">
-          <h2 className="mb-2 text-[21px] leading-[1.2] font-bold">{p.titulo}</h2>
+          <h2 lang={curso.idioma} className="mb-2 text-[21px] leading-[1.2] font-bold">{p.titulo}</h2>
           <div className="space-y-2.5 leading-[1.6]">{p.texto.map((x, i) => typeof x === 'string' ? <p key={i}><Rico>{x}</Rico></p> : <ul key={i} className="space-y-1.5 pl-4">{x.lista.map((l, j) => <li key={j} className="list-disc marker:text-[var(--azul-3)]"><Rico>{l}</Rico></li>)}</ul>)}</div>
           {p.nota && <Nota {...p.nota} />}
           {p.incerto && <Nota tipo="incerto" texto={p.incerto} />}
@@ -46,12 +46,12 @@ export function Atalhos() {
   return <p className="mt-2.5 flex items-center justify-center gap-1 text-[12.5px] whitespace-nowrap text-suave"><kbd className="tecla">←</kbd><kbd className="tecla">→</kbd>{t.atalhos[0]}<kbd className="tecla ml-1">R</kbd>{t.atalhos[1]}<kbd className="tecla ml-1">{t.espaco}</kbd>{t.atalhos[2]}</p>
 }
 
-export function Objetivos({ aula, passo }) {
+export function Objetivos({ curso, aula, passo }) {
   const t = useT()
   return (
     <section className="cartao p-4">
       <h2 className="titulo-menor mb-2">{t.vaisAprender}</h2>
-      <ul className="space-y-1.5">{aula.objetivos.map((o, i) => { const ok = passo + 1 >= o.passo; return <li key={i} data-feito={ok} className={`flex gap-2 text-[14.5px] leading-snug ${ok ? '' : 'text-suave'}`}><Caixinha ok={ok} />{o.texto}</li> })}</ul>
+      <ul className="space-y-1.5">{aula.objetivos.map((o, i) => { const ok = passo + 1 >= o.passo; return <li key={i} data-feito={ok} className={`flex gap-2 text-[14.5px] leading-snug ${ok ? '' : 'text-suave'}`}><Caixinha ok={ok} /><span lang={curso.idioma}>{o.texto}</span></li> })}</ul>
     </section>
   )
 }

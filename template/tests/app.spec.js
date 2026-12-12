@@ -4,7 +4,7 @@ import { expect, test as base } from '@playwright/test'
 import { lerCursos } from '../schema/ler.js'
 
 const cursos = lerCursos().map(({ curso, aulas }) => ({ ...curso, aulas, ordem: curso.modulos.flatMap((m) => m.aulas) }))
-if (!cursos.length) throw new Error('Não há cursos em cursos/ para testar.')
+if (!cursos.length) throw new Error('There are no courses in cursos/ to test.')
 const C = cursos[0], A = C.aulas[C.ordem[0]], N = A.passos.length
 const aulaUrl = (c, a, p = 1) => `/#/${c.id}/${a.id}/${p}`
 const simples = (s) => s.replace(/[*`]/g, '')
@@ -139,6 +139,12 @@ test.describe('computador', () => {
     await expect(page.getByRole('button', { name: 'Back' })).toBeVisible()
     await page.reload(); await expect(page.getByRole('button', { name: 'Back' })).toBeVisible(); await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   })
+
+  for (const [locale, botao, nivel] of [['pt-BR', 'Anterior', A.nivel], ['en-US', 'Back', { Iniciante: 'Beginner', Intermédio: 'Intermediate', Avançado: 'Advanced' }[A.nivel]], ['fr-FR', 'Back']])
+    test(`sem escolha guardada, a interface segue a língua do browser: ${locale}`, async ({ browser, baseURL }) => {
+      const p = await browser.newPage({ locale, baseURL }); await p.goto(aulaUrl(C, A))
+      await expect(p.getByRole('button', { name: botao })).toBeVisible(); if (nivel) await expect(p.locator('header').getByText(nivel, { exact: true })).toBeVisible(); await expect(p.locator('h1')).toHaveAttribute('lang', C.idioma); await expect(p.locator('main [role=region] p span[lang]').first()).toHaveAttribute('lang', C.idioma); await p.close()
+    })
 
   test('pesquisa: botão, atalhos, resultados, recentes e sem resultados', async ({ page }) => {
     await page.goto(aulaUrl(C, A, 3)); await noPasso(page, A, 2)

@@ -2,7 +2,9 @@
 import { useSyncExternalStore } from 'react'
 
 const CHAVE = 'sebenta:v1'
-const vazio = () => ({ tema: 'claro', idioma: 'pt', progressoAberto: false, ultimo: null, recentes: [], cursos: {} })
+// Sem escolha guardada, a interface segue a língua do browser: português ou, para todas as outras, inglês.
+const idiomaDoBrowser = () => (/^pt\b/i.test(globalThis.navigator?.language ?? '') ? 'pt' : 'en')
+const vazio = () => ({ tema: 'claro', idioma: idiomaDoBrowser(), progressoAberto: false, ultimo: null, recentes: [], cursos: {} })
 
 const eObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
 const int = (v, max = 1000) => (Number.isInteger(v) && v >= 0 && v <= max ? v : null)
@@ -32,7 +34,7 @@ const umCurso = (c) => (eObj(c) ? {
 
 // Aceita qualquer coisa e devolve só o que reconhece: serve para o localStorage e para ficheiros importados.
 export const limpar = (d) => ({
-  tema: d?.tema === 'escuro' ? 'escuro' : 'claro', idioma: d?.idioma === 'en' ? 'en' : 'pt', progressoAberto: d?.progressoAberto === true,
+  tema: d?.tema === 'escuro' ? 'escuro' : 'claro', idioma: ['pt', 'en'].includes(d?.idioma) ? d.idioma : idiomaDoBrowser(), progressoAberto: d?.progressoAberto === true,
   ultimo: lugar(d?.ultimo), recentes: (Array.isArray(d?.recentes) ? d.recentes : []).map(lugar).filter(Boolean).slice(0, 5), cursos: entradas(d?.cursos, umCurso),
 })
 

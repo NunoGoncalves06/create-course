@@ -14,6 +14,7 @@ const pt = {
   repetirPasso: 'Repetir', pausar: 'Pausar', retomar: 'Retomar', ajustar: 'Ajustar',
   atalhos: ['passo', 'repetir', 'pausar'], espaco: 'Espaço', diagrama: 'Diagrama', legenda: 'Legenda',
   tipos: { contexto: 'Contexto', ideia: 'Ideia', problema: 'Problema', tecnica: 'Técnica', exemplo: 'Exemplo', resultado: 'Resultado', resumo: 'Resumo' },
+  niveis: { Iniciante: 'Iniciante', Intermédio: 'Intermédio', Avançado: 'Avançado' },
   notas: { aviso: 'Atenção', saber: 'Bom saber', ideia: 'Ideia-chave', seguinte: 'A seguir', incerto: 'Incerto' },
   pergunta: (a, b) => `Pergunta ${a} de ${b}`, escolheUma: 'Escolhe uma resposta.', escolheVarias: 'Escolhe todas as respostas certas.', ordena: 'Põe por ordem, do primeiro para o último.',
   verificar: 'Verificar', perguntaSeguinte: 'Pergunta seguinte', verResultado: 'Ver resultado', certo: 'Certo', errado: 'Ainda não', subir: (t) => `Subir: ${t}`, descer: (t) => `Descer: ${t}`,
@@ -40,6 +41,7 @@ const en = {
   repetirPasso: 'Replay', pausar: 'Pause', retomar: 'Play', ajustar: 'Fit',
   atalhos: ['step', 'replay', 'pause'], espaco: 'Space', diagrama: 'Diagram', legenda: 'Legend',
   tipos: { contexto: 'Setup', ideia: 'Idea', problema: 'Problem', tecnica: 'Technique', exemplo: 'Example', resultado: 'Result', resumo: 'Recap' },
+  niveis: { Iniciante: 'Beginner', Intermédio: 'Intermediate', Avançado: 'Advanced' },
   notas: { aviso: 'Watch out', saber: 'Good to know', ideia: 'Key idea', seguinte: 'Up next', incerto: 'Uncertain' },
   pergunta: (a, b) => `Question ${a} of ${b}`, escolheUma: 'Choose one answer.', escolheVarias: 'Choose every correct answer.', ordena: 'Put these in order, first to last.',
   verificar: 'Check', perguntaSeguinte: 'Next question', verResultado: 'See result', certo: 'Correct', errado: 'Not yet', subir: (t) => `Move up: ${t}`, descer: (t) => `Move down: ${t}`,
@@ -56,3 +58,5 @@ export const TEXTOS = { pt, en }
 export const IDIOMAS = [{ id: 'pt', nome: 'Português', lang: 'pt-PT' }, { id: 'en', nome: 'English', lang: 'en' }]
 export const ContextoTextos = createContext(pt)
 export const useT = () => useContext(ContextoTextos)
+// Língua do curso aberto: os leitores de ecrã precisam dela quando a interface está noutra.
+export const ContextoIdiomaCurso = createContext(undefined)
