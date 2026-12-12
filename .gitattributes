@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+package-lock.json linguist-generated
+template/src/components/ui/** linguist-vendored

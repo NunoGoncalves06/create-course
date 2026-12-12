@@ -1,0 +1,16 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.vercel/
+fotos/
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env*
+
+# O modelo é distribuído sem cursos. Podes copiar os exemplos para aqui ao testar.
+template/cursos/*
+!template/cursos/.gitkeep
