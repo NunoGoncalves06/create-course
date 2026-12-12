@@ -25,26 +25,26 @@ test.each([
   ['campo desconhecido', (d) => { d.aulas.a.titlo = 'x' }, /titlo/],
   ['campo em falta', (d) => { delete d.curso.titulo }, /titulo/],
   ['ícone inventado', (d) => { d.curso.icone = 'nao-existe-mesmo' }, /nao-existe-mesmo/],
-  ['ícone com caminho', (d) => { d.curso.icone = '../../vite' }, /ícone/],
-  ['duas respostas certas', (d) => { d.aulas.a.questionario[0].opcoes[1].certa = true }, /exatamente uma/],
-  ['nenhuma resposta certa', (d) => { d.aulas.a.questionario[1].opcoes[1].certa = false }, /pelo menos uma/],
+  ['ícone com caminho', (d) => { d.curso.icone = '../../vite' }, /icon/],
+  ['duas respostas certas', (d) => { d.aulas.a.questionario[0].opcoes[1].certa = true }, /exactly one/],
+  ['nenhuma resposta certa', (d) => { d.aulas.a.questionario[1].opcoes[1].certa = false }, /at least one/],
   ['opção sem explicação', (d) => { delete d.aulas.a.questionario[0].opcoes[2].porque }, /opcoes\[2\]\.porque/],
-  ['fonte que não existe', (d) => { d.aulas.a.passos[0].fontes = ['g'] }, /"g" não existe/],
-  ['fonte verificada sem url', (d) => { d.curso.fontes[0].tipo = 'verificada' }, /precisa de url/],
+  ['fonte que não existe', (d) => { d.aulas.a.passos[0].fontes = ['g'] }, /"g" does not exist/],
+  ['fonte verificada sem url', (d) => { d.curso.fontes[0].tipo = 'verificada' }, /needs a url/],
   ['url perigoso', (d) => { d.curso.fontes[0].url = 'javascript:alert(1)' }, /fontes\[0\]\.url/],
-  ['ligação para o vazio', (d) => { d.aulas.a.cena.ligacoes.l.para = 'z' }, /"z" não existe/],
-  ['elemento inexistente num passo', (d) => { d.aulas.a.passos[0].cena.mostra = ['z'] }, /"z" não existe na cena/],
-  ['objetivo fora da aula', (d) => { d.aulas.a.objetivos[0].passo = 9 }, /só tem 5 passos/],
+  ['ligação para o vazio', (d) => { d.aulas.a.cena.ligacoes.l.para = 'z' }, /"z" does not exist/],
+  ['elemento inexistente num passo', (d) => { d.aulas.a.passos[0].cena.mostra = ['z'] }, /"z" does not exist in the scene/],
+  ['objetivo fora da aula', (d) => { d.aulas.a.objetivos[0].passo = 9 }, /only has 5 steps/],
   ['sem exemplo', (d) => { d.aulas.a.passos[1].tipo = 'ideia' }, /"exemplo"/],
   ['sem resumo no fim', (d) => { d.aulas.a.passos[4].tipo = 'ideia' }, /"resumo"/],
-  ['aula sem ficheiro', (d) => { d.curso.modulos[0].aulas.push('b') }, /falta o ficheiro b\.json/],
-  ['ficheiro fora dos módulos', (d) => { d.aulas.b = { ...d.aulas.a, id: 'b' } }, /não está em nenhum módulo/],
-  ['id reservado', (d) => { d.curso.id = 'cursos' }, /reservado/],
-  ['cartão com dois formatos', (d) => { d.aulas.a.passos[0].cartao = { titulo: 'C', icone: 'sun', linhas: [{ texto: 'a' }], barras: [{ rotulo: 'a', valor: 1 }, { rotulo: 'b', valor: 2 }] } }, /só um dos três/],
+  ['aula sem ficheiro', (d) => { d.curso.modulos[0].aulas.push('b') }, /b\.json is missing/],
+  ['ficheiro fora dos módulos', (d) => { d.aulas.b = { ...d.aulas.a, id: 'b' } }, /not in any module/],
+  ['id reservado', (d) => { d.curso.id = 'cursos' }, /reserved/],
+  ['cartão com dois formatos', (d) => { d.aulas.a.passos[0].cartao = { titulo: 'C', icone: 'sun', linhas: [{ texto: 'a' }], barras: [{ rotulo: 'a', valor: 1 }, { rotulo: 'b', valor: 2 }] } }, /only one of the three/],
 ])('rejeita: %s', (_, estraga, esperado) => { const d = bom(); estraga(d); expect(validarCurso(d).erros.join('\n')).toMatch(esperado) })
 
-test('avisa quando dois elementos se sobrepõem', () => { const d = bom(); d.aulas.a.cena.elementos.y.em = [24, 60]; expect(validarCurso(d).avisos.join()).toMatch(/sobrepõem-se/) })
-test('avisa quando o rótulo de uma ligação tapa um elemento', () => { const d = bom(); d.aulas.a.cena.elementos.y.em = [42, 60]; d.aulas.a.cena.ligacoes.l.rotulo = 'um rótulo comprido'; expect(validarCurso(d).avisos.join()).toMatch(/rótulo da ligação "l" tapa/) })
+test('avisa quando dois elementos se sobrepõem', () => { const d = bom(); d.aulas.a.cena.elementos.y.em = [24, 60]; expect(validarCurso(d).avisos.join()).toMatch(/overlap/) })
+test('avisa quando o rótulo de uma ligação tapa um elemento', () => { const d = bom(); d.aulas.a.cena.elementos.y.em = [42, 60]; d.aulas.a.cena.ligacoes.l.rotulo = 'um rótulo comprido'; expect(validarCurso(d).avisos.join()).toMatch(/label of link "l" covers/) })
 test('ícones usados', () => expect(iconesUsados(bom())).toEqual(['leaf', 'sun']))
 test('todas as formas do esquema têm desenho', () => expect([...FORMAS_DESENHADAS].sort()).toEqual(Object.keys(FORMAS).sort()))
 

@@ -1,4 +1,4 @@
-// Esquema dos dados de um curso. É a fonte única: o build, `npm run validar` e os testes usam este ficheiro.
+// Esquema dos dados de um curso. É a fonte única: o build, `npm run validate` e os testes usam este ficheiro.
 import { z } from 'zod'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -7,11 +7,11 @@ import { FORMAS, TONS, PALCO, caixa, estadoDaCena, larguraTexto, tracado } from 
 const iconeExiste = (n) => existsSync(new URL('../node_modules/lucide-react/dist/esm/icons/' + n + '.mjs', import.meta.url))
 export const pastaCursos = fileURLToPath(new URL('../cursos/', import.meta.url))
 
-const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'usa só minúsculas, números e hífenes')
+const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'use only lowercase letters, numbers and hyphens')
 const texto = z.string().trim().min(1)
 const tom = z.enum(TONS)
 const nivel = z.enum(['Iniciante', 'Intermédio', 'Avançado'])
-const icone = z.string().refine((n) => /^[a-z0-9-]+$/.test(n) && iconeExiste(n), { error: (i) => `o ícone "${i.input}" não existe em lucide.dev/icons` })
+const icone = z.string().refine((n) => /^[a-z0-9-]+$/.test(n) && iconeExiste(n), { error: (i) => `the icon "${i.input}" does not exist in lucide.dev/icons` })
 const obj = z.strictObject // um campo mal escrito é um erro, não é ignorado
 
 export const Curso = obj({
@@ -20,7 +20,7 @@ export const Curso = obj({
   fontes: z.array(obj({
     id, titulo: texto, autor: texto, tipo: z.enum(['fornecida', 'verificada']),
     url: z.url({ protocol: /^https?$/ }).optional(), consultada: z.iso.date().optional(),
-  }).refine((f) => f.tipo === 'fornecida' || f.url, 'uma fonte verificada precisa de url')).min(1),
+  }).refine((f) => f.tipo === 'fornecida' || f.url, 'a source of type "verificada" needs a url')).min(1),
   pesquisas: z.array(texto).max(8).default([]),
 })
 
@@ -46,7 +46,7 @@ const Cartao = obj({
   linhas: z.array(obj({ texto: texto.max(46), tom: tom.optional() })).min(1).max(6).optional(),
   tabela: z.array(obj({ rotulo: texto.max(34), valor: texto.max(18), icone: icone.optional(), tom })).min(1).max(6).optional(),
   barras: z.array(obj({ rotulo: texto.max(20), valor: z.number().min(0), texto: texto.max(12).optional(), tom: tom.optional() })).min(2).max(7).optional(),
-}).refine((c) => [c.linhas, c.tabela, c.barras].filter(Boolean).length === 1, 'um cartão tem linhas, tabela ou barras (só um dos três)')
+}).refine((c) => [c.linhas, c.tabela, c.barras].filter(Boolean).length === 1, 'a card has linhas, tabela or barras (only one of the three)')
 
 export const TIPOS = ['contexto', 'ideia', 'problema', 'tecnica', 'exemplo', 'resultado', 'resumo']
 const Passo = obj({
@@ -63,13 +63,13 @@ const Passo = obj({
 const opcoes = z.array(obj({ texto: texto.max(220), certa: z.boolean().default(false), porque: texto.max(420) })).min(2).max(6)
 const pergunta = { pergunta: texto.max(320), fontes: z.array(id).default([]) }
 const Pergunta = z.discriminatedUnion('tipo', [
-  obj({ tipo: z.literal('unica'), ...pergunta, opcoes: opcoes.refine((o) => o.filter((x) => x.certa).length === 1, 'tem de haver exatamente uma opção certa') }),
-  obj({ tipo: z.literal('multipla'), ...pergunta, opcoes: opcoes.refine((o) => o.filter((x) => x.certa).length >= 1, 'tem de haver pelo menos uma opção certa') }),
+  obj({ tipo: z.literal('unica'), ...pergunta, opcoes: opcoes.refine((o) => o.filter((x) => x.certa).length === 1, 'there must be exactly one correct option') }),
+  obj({ tipo: z.literal('multipla'), ...pergunta, opcoes: opcoes.refine((o) => o.filter((x) => x.certa).length >= 1, 'there must be at least one correct option') }),
   obj({ tipo: z.literal('ordenar'), ...pergunta, itens: z.array(obj({ texto: texto.max(160), porque: texto.max(320) })).min(3).max(6) }),
 ])
 
 export const Aula = obj({
-  id: id.refine((v) => !['questionarios', 'fontes'].includes(v), 'este id está reservado'), titulo: texto.max(48), resumo: texto.max(170), minutos: z.int().min(1).max(60), nivel,
+  id: id.refine((v) => !['questionarios', 'fontes'].includes(v), 'this id is reserved'), titulo: texto.max(48), resumo: texto.max(170), minutos: z.int().min(1).max(60), nivel,
   objetivos: z.array(obj({ texto: texto.max(70), passo: z.int().min(1) })).min(3).max(5),
   indicadores: z.array(obj({ id, rotulo: texto.max(22), icone })).max(3).default([]),
   legenda: z.array(obj({ texto: texto.max(24), icone: icone.optional(), tom })).max(5).default([]),
@@ -80,81 +80,81 @@ export const Aula = obj({
 
 const caminho = (p) => p.map((s, i) => (typeof s === 'number' ? `[${s}]` : (i ? '.' : '') + s)).join('')
 
-// Recebe { curso, aulas: { id: dados } } e devolve { curso, aulas, erros, avisos }, com mensagens em português simples.
+// Recebe { curso, aulas: { id: dados } } e devolve { curso, aulas, erros, avisos }, com mensagens em inglês simples.
 export function validarCurso({ curso: cru, aulas: cruas }) {
   const erros = [], avisos = []
   const ler = (esquema, dados, onde) => {
     const r = esquema.safeParse(dados)
-    if (!r.success) for (const i of r.error.issues) erros.push(`${onde} › ${caminho(i.path) || 'raiz'}: ${i.message}`)
+    if (!r.success) for (const i of r.error.issues) erros.push(`${onde} › ${caminho(i.path) || 'root'}: ${i.message}`)
     return r.data
   }
   const curso = ler(Curso, cru, 'curso.json')
   const aulas = {}
   for (const [nome, dados] of Object.entries(cruas)) {
     const a = ler(Aula, dados, `${nome}.json`)
-    if (a) { aulas[nome] = a; if (a.id !== nome) erros.push(`${nome}.json › id: é "${a.id}" mas o ficheiro chama-se "${nome}.json"`) }
+    if (a) { aulas[nome] = a; if (a.id !== nome) erros.push(`${nome}.json › id: is "${a.id}" but the file is called "${nome}.json"`) }
   }
   if (!curso) return { erros, avisos }
-  if (curso.id === 'cursos') erros.push('curso.json › id: "cursos" está reservado')
+  if (curso.id === 'cursos') erros.push('curso.json › id: "cursos" is reserved')
 
   const repetidos = (l) => l.filter((v, i) => l.indexOf(v) !== i)
   const ordem = curso.modulos.flatMap((m) => m.aulas)
-  for (const r of repetidos(curso.modulos.map((m) => m.id))) erros.push(`curso.json › modulos: id repetido "${r}"`)
-  for (const r of repetidos(curso.fontes.map((f) => f.id))) erros.push(`curso.json › fontes: id repetido "${r}"`)
-  for (const r of repetidos(ordem)) erros.push(`curso.json › modulos: a aula "${r}" aparece duas vezes`)
-  for (const a of ordem) if (!(a in cruas)) erros.push(`curso.json › modulos: falta o ficheiro ${a}.json`)
-  for (const a of Object.keys(cruas)) if (!ordem.includes(a)) erros.push(`${a}.json: não está em nenhum módulo de curso.json`)
+  for (const r of repetidos(curso.modulos.map((m) => m.id))) erros.push(`curso.json › modulos: repeated id "${r}"`)
+  for (const r of repetidos(curso.fontes.map((f) => f.id))) erros.push(`curso.json › fontes: repeated id "${r}"`)
+  for (const r of repetidos(ordem)) erros.push(`curso.json › modulos: the lesson "${r}" appears twice`)
+  for (const a of ordem) if (!(a in cruas)) erros.push(`curso.json › modulos: the file ${a}.json is missing`)
+  for (const a of Object.keys(cruas)) if (!ordem.includes(a)) erros.push(`${a}.json: is not in any module of curso.json`)
 
   const fontes = new Set(curso.fontes.map((f) => f.id)), usadas = new Set()
   for (const [nome, a] of Object.entries(aulas)) {
     const erro = (onde, m) => erros.push(`${nome}.json › ${onde}: ${m}`), aviso = (onde, m) => avisos.push(`${nome}.json › ${onde}: ${m}`)
     const els = a.cena.elementos, ligs = a.cena.ligacoes
-    const citar = (onde, l) => l.forEach((f) => (fontes.has(f) ? usadas.add(f) : erro(onde, `a fonte "${f}" não existe em curso.json`)))
+    const citar = (onde, l) => l.forEach((f) => (fontes.has(f) ? usadas.add(f) : erro(onde, `the source "${f}" does not exist in curso.json`)))
     for (const k of Object.keys(ligs)) {
-      if (k in els) erro(`cena.ligacoes.${k}`, 'o id já é usado por um elemento')
-      for (const p of ['de', 'para']) if (!(ligs[k][p] in els)) erro(`cena.ligacoes.${k}.${p}`, `o elemento "${ligs[k][p]}" não existe`)
+      if (k in els) erro(`cena.ligacoes.${k}`, 'the id is already used by an element')
+      for (const p of ['de', 'para']) if (!(ligs[k][p] in els)) erro(`cena.ligacoes.${k}.${p}`, `the element "${ligs[k][p]}" does not exist`)
     }
-    a.objetivos.forEach((o, i) => { if (o.passo > a.passos.length) erro(`objetivos[${i}].passo`, `a aula só tem ${a.passos.length} passos`) })
-    if (a.passos.at(-1).tipo !== 'resumo') erro('passos', 'o último passo tem de ser do tipo "resumo"')
-    if (!a.passos.some((p) => p.tipo === 'exemplo')) erro('passos', 'falta pelo menos um passo do tipo "exemplo"')
+    a.objetivos.forEach((o, i) => { if (o.passo > a.passos.length) erro(`objetivos[${i}].passo`, `the lesson only has ${a.passos.length} steps`) })
+    if (a.passos.at(-1).tipo !== 'resumo') erro('passos', 'the last step must be of type "resumo"')
+    if (!a.passos.some((p) => p.tipo === 'exemplo')) erro('passos', 'at least one step of type "exemplo" is needed')
     const declarados = new Set(a.indicadores.map((i) => i.id))
     const vistos = new Set()
     let refsCertas = true
     a.passos.forEach((p, i) => {
       const onde = `passos[${i}]`
       citar(`${onde}.fontes`, p.fontes)
-      if (!p.fontes.length && p.tipo !== 'resumo') aviso(onde, `"${p.titulo}" não cita nenhuma fonte`)
-      for (const k of Object.keys(p.indicadores ?? {})) if (!declarados.has(k)) erro(`${onde}.indicadores`, `"${k}" não está declarado em indicadores`)
+      if (!p.fontes.length && p.tipo !== 'resumo') aviso(onde, `"${p.titulo}" does not cite any source`)
+      for (const k of Object.keys(p.indicadores ?? {})) if (!declarados.has(k)) erro(`${onde}.indicadores`, `"${k}" is not declared in indicadores`)
       const c = p.cena ?? {}
       for (const k of [...(c.mostra ?? []), ...(c.esconde ?? []), ...(c.foco ?? []), ...Object.keys(c.altera ?? {})])
-        if (!(k in els) && !(k in ligs)) { refsCertas = false; erro(`${onde}.cena`, `"${k}" não existe na cena`) }
+        if (!(k in els) && !(k in ligs)) { refsCertas = false; erro(`${onde}.cena`, `"${k}" does not exist in the scene`) }
       c.mostra?.forEach((k) => vistos.add(k))
     })
-    for (const k of [...Object.keys(els), ...Object.keys(ligs)]) if (!vistos.has(k)) aviso(`cena`, `"${k}" nunca é mostrado`)
+    for (const k of [...Object.keys(els), ...Object.keys(ligs)]) if (!vistos.has(k)) aviso(`cena`, `"${k}" is never shown`)
     if (refsCertas) a.passos.forEach((_, n) => sobreposicoes(estadoDaCena(a, n)).forEach((m) => aviso(`passos[${n}]`, m)))
     a.questionario.forEach((q, i) => citar(`questionario[${i}].fontes`, q.fontes))
     const certas = a.questionario.filter((q) => q.tipo === 'unica').map((q) => q.opcoes.findIndex((o) => o.certa))
-    if (certas.length > 2 && new Set(certas).size === 1) aviso('questionario', 'a resposta certa está sempre na mesma posição')
+    if (certas.length > 2 && new Set(certas).size === 1) aviso('questionario', 'the correct answer is always in the same position')
   }
-  for (const f of fontes) if (!usadas.has(f)) avisos.push(`curso.json › fontes: "${f}" nunca é citada`)
+  for (const f of fontes) if (!usadas.has(f)) avisos.push(`curso.json › fontes: "${f}" is never cited`)
   return { curso, aulas, erros, avisos: [...new Set(avisos)] }
 }
 
 function sobreposicoes({ elementos, ligacoes }) {
   const c = elementos.map((e) => ({ id: e.id, ...caixa(e) })), m = []
-  for (const b of c) if (b.x1 < -60 || b.x2 > PALCO[0] + 60) m.push(`"${b.id}" sai do palco na horizontal`)
+  for (const b of c) if (b.x1 < -60 || b.x2 > PALCO[0] + 60) m.push(`"${b.id}" goes off the stage horizontally`)
   for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) {
     const a = c[i], b = c[j]
     const lx = Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1), ly = Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1)
-    if (lx > 6 && ly > 6) m.push(`"${a.id}" e "${b.id}" sobrepõem-se no diagrama: afasta-os`)
+    if (lx > 6 && ly > 6) m.push(`"${a.id}" and "${b.id}" overlap in the diagram: move them apart`)
   }
   const els = Object.fromEntries(elementos.map((e) => [e.id, e]))
   for (const l of ligacoes) {
     const r = tracado(els[l.de], els[l.para])
-    if (!r) { m.push(`a ligação "${l.id}" não cabe entre "${l.de}" e "${l.para}": afasta-os`); continue }
+    if (!r) { m.push(`the link "${l.id}" does not fit between "${l.de}" and "${l.para}": move them apart`); continue }
     if (!l.rotulo) continue
     const x = (r.x1 + r.x2) / 2, y = (r.y1 + r.y2) / 2, meia = larguraTexto(l.rotulo) / 2
-    for (const b of c) if (Math.min(x + meia, b.x2) - Math.max(x - meia, b.x1) > 10 && Math.min(y + 13, b.y2) - Math.max(y - 13, b.y1) > 10) m.push(`o rótulo da ligação "${l.id}" tapa "${b.id}": encurta-o ou afasta os elementos`)
+    for (const b of c) if (Math.min(x + meia, b.x2) - Math.max(x - meia, b.x1) > 10 && Math.min(y + 13, b.y2) - Math.max(y - 13, b.y1) > 10) m.push(`the label of link "${l.id}" covers "${b.id}": shorten it or move the elements apart`)
   }
   return m
 }
