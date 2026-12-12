@@ -7,11 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ## [Unreleased]
 
 ### Added
+
 - Continuous directional flow animations and communication pulses on diagram links
 - Keyboard shortcuts: Pause/Space, Repeat/R
 - `prefers-reduced-motion` support for animations
 
 ### Changed
+
 - Responsive right panel up to 600px (`min(600px, 52%)` / `min(600px, 54%)`)
 - Increased text panel padding (p-5)
 - Lesson title size adjusted for narrower center panel (26px / 28px desktop)
