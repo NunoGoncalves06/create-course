@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  estrutura:
-    name: Lint e estrutura
+  structure:
+    name: Lint and structure
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,10 +27,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run verificar
+      - run: npm run check
 
-  testes:
-    name: Testes (Node ${{ matrix.node }})
+  tests:
+    name: Tests (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -50,10 +50,10 @@ jobs:
           cache: npm
           cache-dependency-path: template/package-lock.json
       - run: npm ci
-      - name: Compila sem cursos, como é distribuído
+      - name: Build without courses, as it ships
         run: npm run build
-      - name: Junta os cursos de exemplo
-        run: cp -r ../exemplos/* cursos/
-      - run: npm run validar
-      - name: Testes de lógica e no Chrome
+      - name: Add the example courses
+        run: cp -r ../examples/* cursos/
+      - run: npm run validate
+      - name: Logic and Chrome tests
         run: npm test

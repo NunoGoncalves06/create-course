@@ -2,12 +2,12 @@
   "name": "criar-curso",
   "private": true,
   "version": "0.1.0",
-  "description": "Ferramentas de manutenção do repositório. A skill não precisa disto para funcionar.",
+  "description": "Maintenance tools for this repository. The skill does not need them to work.",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "lint": "oxlint --deny-warnings template scripts && markdownlint-cli2",
-    "verificar": "node scripts/verificar.js"
+    "check": "node scripts/check.js"
   },
   "devDependencies": {
     "markdownlint-cli2": "^0.24.2",
