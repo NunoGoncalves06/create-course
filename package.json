@@ -10,8 +10,8 @@
     "check": "node scripts/check.js"
   },
   "devDependencies": {
-    "markdownlint-cli2": "^0.24.2",
-    "oxlint": "^1.97.0"
+    "markdownlint-cli2": "^0.25.0",
+    "oxlint": "^1.100.0"
   },
   "overrides": {
     "katex": "^0.18.2"
